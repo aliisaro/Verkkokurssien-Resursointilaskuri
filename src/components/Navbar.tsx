@@ -11,7 +11,7 @@ import { Link } from "react-router-dom"
 
 export function Navbar() {
   return (
-    <div className="flex flex-row items-center gap-20">
+    <div className="flex flex-row items-center gap-20 mb-20">
       <div className="h-20 w-20 overflow-hidden rounded-full shadow-md">
         <img src={metropolia} alt="Metropolia logo" />
       </div>
