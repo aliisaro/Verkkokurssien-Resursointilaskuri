@@ -57,7 +57,10 @@ export function Calculator() {
 
         <CardFooter className="grid grid-cols-3 gap-4 p-5">
           {index != 0 ? (
-            <Button onClick={() => previousTab()} variant='ghost'><ArrowLeft />Palaa edelliseen osioon</Button>
+            <Button onClick={() => previousTab()} variant='ghost'>
+              <ArrowLeft/>
+              <span className="hidden sm:block">Palaa edelliseen osioon</span>
+            </Button>
           ) : (
             <div></div>
           )}
@@ -70,7 +73,10 @@ export function Calculator() {
           </TabsList>
 
           {index != 3 && (
-            <Button onClick={() => nextTab()} variant='ghost'>Siirry seuraavaan osioon <ArrowRight /></Button>
+            <Button onClick={() => nextTab()} variant='ghost'>
+              <span className="hidden sm:block">Siirry seuraavaan osioon</span>
+              <ArrowRight />
+            </Button>
           )}
         </CardFooter>
       </Tabs>
