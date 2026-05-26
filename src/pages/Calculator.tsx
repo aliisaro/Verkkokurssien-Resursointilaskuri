@@ -1,13 +1,32 @@
-import { Card, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Button } from "@/components/ui/button"
 import { Tavoite } from "@/components/Tabs/Tavoite"
 import { Toteutus } from "@/components/Tabs/Toteutus"
 import { Skaalaus } from "@/components/Tabs/Skaalaus"
 import { Yhteenveto } from "@/components/Tabs/Yhteenveto"
 import { useState } from "react"
+import { ArrowLeft, ArrowRight } from "lucide-react"
 
 export function Calculator() {
   const [currentTab, setCurrentTab] = useState("Tavoite")
+
+  const navigationList: string[] = [
+    "Tavoite",
+    "Toteutus",
+    "Skaalaus",
+    "Yhteenveto",
+  ]
+
+  let index = navigationList.indexOf(currentTab)
+
+  function nextTab() {
+    setCurrentTab(navigationList[index + 1])
+  }
+
+  function previousTab() {
+    setCurrentTab(navigationList[index - 1])
+  }
 
   return (
     <Card className="h-auto w-full max-w-4xl p-0">
@@ -17,7 +36,7 @@ export function Calculator() {
 
       <Tabs
         defaultValue="Tavoite"
-        className="w-full "
+        className="w-full"
         value={currentTab}
         onValueChange={(value) => {
           setCurrentTab(value)
@@ -36,12 +55,24 @@ export function Calculator() {
           <Yhteenveto />
         </TabsContent>
 
-        <TabsList className="m-auto my-4">
-          <TabsTrigger value="Tavoite">1</TabsTrigger>
-          <TabsTrigger value="Toteutus">2</TabsTrigger>
-          <TabsTrigger value="Skaalaus">3</TabsTrigger>
-          <TabsTrigger value="Yhteenveto">4</TabsTrigger>
-        </TabsList>
+        <CardFooter className="grid grid-cols-3 gap-4 p-5">
+          {index != 0 ? (
+            <Button onClick={() => previousTab()} variant='ghost'><ArrowLeft />Palaa edelliseen osioon</Button>
+          ) : (
+            <div></div>
+          )}
+
+          <TabsList className="m-auto my-4">
+            <TabsTrigger value="Tavoite">1</TabsTrigger>
+            <TabsTrigger value="Toteutus">2</TabsTrigger>
+            <TabsTrigger value="Skaalaus">3</TabsTrigger>
+            <TabsTrigger value="Yhteenveto">4</TabsTrigger>
+          </TabsList>
+
+          {index != 3 && (
+            <Button onClick={() => nextTab()} variant='ghost'>Siirry seuraavaan osioon <ArrowRight /></Button>
+          )}
+        </CardFooter>
       </Tabs>
     </Card>
   )
