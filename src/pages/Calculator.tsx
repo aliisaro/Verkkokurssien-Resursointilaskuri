@@ -56,7 +56,6 @@ export function Calculator() {
 
         <Tabs
           defaultValue="Tavoite"
-          className="w-full"
           value={currentTab}
           onValueChange={(value) => {
             setCurrentTab(value)
@@ -67,10 +66,10 @@ export function Calculator() {
           <TabsContent value="Skaalaus"><Skaalaus /></TabsContent>
           <TabsContent value="Yhteenveto"><Yhteenveto /></TabsContent>
 
-          <CardFooter className="grid grid-cols-3 gap-4 p-5">
+          <CardFooter className="grid grid-cols-[1fr_auto_1fr] items-center my-6">
             {/*Show previous button if not on first tab */}
             {index != 0 ? (
-              <Button onClick={() => previousTab()} variant="ghost">
+              <Button onClick={() => previousTab()} variant="ghost" className="mr-auto ">
                 <ArrowLeft />
                 <span className="hidden sm:block">Palaa edelliseen osioon</span>
               </Button>
@@ -78,7 +77,7 @@ export function Calculator() {
               <div></div>
             )}
 
-            <TabsList className="m-auto my-4 bg-accent">
+            <TabsList className="bg-accent">
               <TabsTrigger className="data-active:bg-card" value="Tavoite">1</TabsTrigger>
               <TabsTrigger className="data-active:bg-card" value="Toteutus">2</TabsTrigger>
               <TabsTrigger className="data-active:bg-card" value="Skaalaus">3</TabsTrigger>
@@ -86,13 +85,13 @@ export function Calculator() {
             </TabsList>
 
             {/*Show next button if not on last tab */}
-            {index != 3 && (
-              <Button onClick={() => nextTab()} variant="ghost">
-                <span className="hidden sm:block">
-                  Siirry seuraavaan osioon
-                </span>
+            {index != 3 ? (
+              <Button onClick={() => nextTab()} variant="ghost" className="ml-auto">
+                <span className="hidden sm:block">Siirry seuraavaan osioon</span>
                 <ArrowRight />
               </Button>
+            ) : (
+              <div></div>
             )}
           </CardFooter>
         </Tabs>

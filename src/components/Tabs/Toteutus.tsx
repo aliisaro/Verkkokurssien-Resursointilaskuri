@@ -15,18 +15,18 @@ export function Toteutus() {
 
   return (
     <CardContent>
-      <div className="flex flex-col gap-10">
+      <div className="flex flex-col gap-6 sm:gap-10">
 
         {/* Buttons to adjust the base hours */}
-        <div className="grid grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2 sm:gap-0">
           <div>
-            <h1 className="text-xl font-semibold">Perustuntimäärä</h1>
-            <p className="text-muted-foreground">
+            <h1 className="font-semibold sm:text-xl text-lg ">Perustuntimäärä</h1>
+            <p className="text-muted-foreground text-xs sm:text-sm ">
               Voit muuttaa tätä arvoa tarpeen mukaan.
             </p>
           </div>
 
-          <ButtonGroup className="mt-auto">
+          <ButtonGroup className="mt-auto w-full">
             <Button
               variant="outline"
               onClick={() => {setToteutusData({...toteutusData, perustuntimäärä: toteutusData.perustuntimäärä - 1})}}
@@ -34,7 +34,7 @@ export function Toteutus() {
               <MinusIcon className="size-4" />
             </Button>
 
-            <ButtonGroupText className="min-w-20 justify-center bg-card">{`${toteutusData.perustuntimäärä}h`}</ButtonGroupText>
+            <ButtonGroupText className="justify-center bg-card w-full sm:w-20 ">{`${toteutusData.perustuntimäärä}h`}</ButtonGroupText>
 
             <Button
               variant="outline"
@@ -46,10 +46,10 @@ export function Toteutus() {
         </div>
 
         {/*Go through a list of categories and their subcategories, give each subcategory a slider for rating */}
-        <div className="flex flex-col gap-10">
+        <div className="flex flex-col gap-6 sm:gap-10">
           {toteutusOsaAlueet.map((item) => (
             <div key={item.pääluokka}>
-              <h1 className="mb-4 text-xl font-semibold sm:text-2xl">
+              <h1 className="font-semibold text-xl mb-2 sm:text-2xl sm:mb-4">
                 {item.pääluokka}
               </h1>
 
@@ -58,15 +58,14 @@ export function Toteutus() {
               {item.osaAlueet.map((osaAlue) => (
                 <div
                   key={osaAlue.osaAlue}
-                  className="mx-4 mt-4 mb-10 flex flex-col gap-6"
+                  className="flex-col sm:mx-4 mt-4 mb-10 gap-10"
                 >
-                  <div className="grid grid-cols-2 justify-between">
-                    <h2 className="text-lg">{osaAlue.osaAlue}</h2>
-
-                    <p className="text-muted-foreground">{osaAlue.kuvaus}</p>
+                  <div className="grid gap-2 mb-2 sm:grid-cols-2 sm:gap-0 sm:mb-6">
+                    <h2 className="sm:text-lg">{osaAlue.osaAlue}</h2>
+                    <p className="text-muted-foreground text-xs sm:text-sm ">{osaAlue.kuvaus}</p>
                   </div>
 
-                  <div className="flex flex-col gap-4 text-center">
+                  <div className="flex flex-col text-center gap-2 sm:gap-4">
                     <span className="text-center text-sm">
                       {toteutusData.arviot[osaAlue.osaAlue] ?? 3}
                     </span>

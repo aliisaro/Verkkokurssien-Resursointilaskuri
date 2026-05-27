@@ -4,7 +4,7 @@ import { Navbar } from "./Navbar"
 
 export default function Layout() {
   return (
-    <div className="flex min-h-svh flex-col items-center p-10">
+    <div className="flex min-h-svh flex-col items-center p-6">
       <Toaster />
       <Navbar />
       <main className="flex w-full flex-1 items-center justify-center">
