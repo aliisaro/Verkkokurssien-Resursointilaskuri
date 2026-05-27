@@ -7,6 +7,10 @@ import { Skaalaus } from "@/components/Tabs/Skaalaus"
 import { Yhteenveto } from "@/components/Tabs/Yhteenveto"
 import { useState } from "react"
 import { ArrowLeft, ArrowRight } from "lucide-react"
+import {
+  CalculatorContext,
+  type TavoiteData,
+} from "@/contexts/CalculatorContext"
 
 export function Calculator() {
   const [currentTab, setCurrentTab] = useState("Tavoite")
@@ -28,59 +32,75 @@ export function Calculator() {
     setCurrentTab(navigationList[index - 1])
   }
 
+  // Initial state for tavoite tab
+  const [tavoiteData, setTavoiteData] = useState<TavoiteData>({
+    laatutavoite: 2,
+    perustelut: "",
+    päivämäärä: undefined,
+    osallistujat: [],
+  })
+
   return (
-    <Card className="h-auto w-full max-w-4xl p-0">
-      <CardHeader className="m-2 rounded-md bg-muted-foreground">
-        <CardTitle className="p-2 text-3xl text-white">{currentTab}</CardTitle>
-      </CardHeader>
+    <CalculatorContext.Provider value={{ tavoiteData, setTavoiteData }}>
+      <Card className="h-auto w-full max-w-4xl p-0">
+        <CardHeader className="m-2 rounded-md bg-muted-foreground">
+          <CardTitle className="p-2 text-3xl text-white">
+            {currentTab}
+          </CardTitle>
+        </CardHeader>
 
-      <Tabs
-        defaultValue="Tavoite"
-        className="w-full"
-        value={currentTab}
-        onValueChange={(value) => {
-          setCurrentTab(value)
-        }}
-      >
-        <TabsContent value="Tavoite">
-          <Tavoite />
-        </TabsContent>
-        <TabsContent value="Toteutus">
-          <Toteutus />
-        </TabsContent>
-        <TabsContent value="Skaalaus">
-          <Skaalaus />
-        </TabsContent>
-        <TabsContent value="Yhteenveto">
-          <Yhteenveto />
-        </TabsContent>
+        <Tabs
+          defaultValue="Tavoite"
+          className="w-full"
+          value={currentTab}
+          onValueChange={(value) => {
+            setCurrentTab(value)
+          }}
+        >
+          <TabsContent value="Tavoite">
+            <Tavoite />
+          </TabsContent>
+          <TabsContent value="Toteutus">
+            <Toteutus />
+          </TabsContent>
+          <TabsContent value="Skaalaus">
+            <Skaalaus />
+          </TabsContent>
+          <TabsContent value="Yhteenveto">
+            <Yhteenveto />
+          </TabsContent>
 
-        <CardFooter className="grid grid-cols-3 gap-4 p-5">
-          {index != 0 ? (
-            <Button onClick={() => previousTab()} variant='ghost'>
-              <ArrowLeft/>
-              <span className="hidden sm:block">Palaa edelliseen osioon</span>
-            </Button>
-          ) : (
-            <div></div>
-          )}
+          <CardFooter className="grid grid-cols-3 gap-4 p-5">
+            {/*Show previous button if not on first tab */}
+            {index != 0 ? (
+              <Button onClick={() => previousTab()} variant="ghost">
+                <ArrowLeft />
+                <span className="hidden sm:block">Palaa edelliseen osioon</span>
+              </Button>
+            ) : (
+              <div></div>
+            )}
 
-          <TabsList className="m-auto my-4">
-            <TabsTrigger value="Tavoite">1</TabsTrigger>
-            <TabsTrigger value="Toteutus">2</TabsTrigger>
-            <TabsTrigger value="Skaalaus">3</TabsTrigger>
-            <TabsTrigger value="Yhteenveto">4</TabsTrigger>
-          </TabsList>
+            <TabsList className="m-auto my-4">
+              <TabsTrigger value="Tavoite">1</TabsTrigger>
+              <TabsTrigger value="Toteutus">2</TabsTrigger>
+              <TabsTrigger value="Skaalaus">3</TabsTrigger>
+              <TabsTrigger value="Yhteenveto">4</TabsTrigger>
+            </TabsList>
 
-          {index != 3 && (
-            <Button onClick={() => nextTab()} variant='ghost'>
-              <span className="hidden sm:block">Siirry seuraavaan osioon</span>
-              <ArrowRight />
-            </Button>
-          )}
-        </CardFooter>
-      </Tabs>
-    </Card>
+            {/*Show next button if not on last tab */}
+            {index != 3 && (
+              <Button onClick={() => nextTab()} variant="ghost">
+                <span className="hidden sm:block">
+                  Siirry seuraavaan osioon
+                </span>
+                <ArrowRight />
+              </Button>
+            )}
+          </CardFooter>
+        </Tabs>
+      </Card>
+    </CalculatorContext.Provider>
   )
 }
 

@@ -2,15 +2,16 @@ import { CardContent } from "@/components/ui/card"
 import { Slider } from "@/components/ui/slider"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
+import {InputGroup, InputGroupAddon, InputGroupInput} from "@/components/ui/input-group"
 import { Calendar as CalendarIcon, MailIcon, Plus, Minus } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { Popover, PopoverContent, PopoverTrigger,} from "@/components/ui/popover"
 import { Badge } from "@/components/ui/badge"
 import { fi } from "date-fns/locale"
 import { toast } from "sonner"
-import { useState } from "react"
+import { useState, useContext } from "react"
+import { CalculatorContext } from "@/contexts/CalculatorContext"
 
 // Helper function to show the correct text for each number
 const getSliderValue = (tavoite: number) => {
@@ -27,11 +28,10 @@ const getSliderValue = (tavoite: number) => {
 }
 
 export function Tavoite() {
-  const [tavoite, setTavoite] = useState([3])
-  const [date, setDate] = useState<Date | undefined>(undefined)
+  const { tavoiteData, setTavoiteData } = useContext(CalculatorContext)!
+
+  const { number, label } = getSliderValue(tavoiteData.laatutavoite)
   const [email, setEmail] = useState("")
-  const [osallistujat, setOsallistujat] = useState<string[]>([])
-  const { number, label } = getSliderValue(tavoite[0])
 
   const addOsallistuja = (email: string) => {
     if (email === "") {
@@ -39,13 +39,16 @@ export function Tavoite() {
         position: "bottom-center",
       })
     } else {
-      setOsallistujat([...osallistujat, email])
+      setTavoiteData({...tavoiteData, osallistujat: [...tavoiteData.osallistujat, email]})
       setEmail("")
     }
   }
 
   const removeOsallistuja = (id: string) => {
-    setOsallistujat(osallistujat.filter((item) => item !== id))
+    setTavoiteData({
+      ...tavoiteData,
+      osallistujat: tavoiteData.osallistujat.filter((item) => item !== id),
+    })
   }
 
   return (
@@ -60,8 +63,8 @@ export function Tavoite() {
             min={1}
             max={3}
             step={1}
-            value={tavoite}
-            onValueChange={setTavoite}
+            value={[tavoiteData.laatutavoite]}
+            onValueChange={(value) => setTavoiteData({ ...tavoiteData, laatutavoite: value[0] })}
           />
           <span className="text-center text-sm">{label}</span>
         </div>
@@ -72,6 +75,8 @@ export function Tavoite() {
           <Textarea
             className="h-50 text-sm"
             placeholder="Miksi taso valittiin (pedagokiset/strategiset syyt)."
+            value={[tavoiteData.perustelut]}
+            onChange={(e) => setTavoiteData({ ...tavoiteData, perustelut: e.target.value })}
           ></Textarea>
         </div>
 
@@ -87,11 +92,11 @@ export function Tavoite() {
                 <PopoverTrigger asChild>
                   <Button
                     variant="outline"
-                    data-empty={!date}
+                    data-empty={!tavoiteData.päivämäärä}
                     className="w-auto justify-between text-left font-normal data-[empty=true]:text-muted-foreground"
                   >
-                    {date
-                      ? date.toLocaleDateString("fi-FI")
+                    {tavoiteData.päivämäärä
+                      ? tavoiteData.päivämäärä.toLocaleDateString("fi-FI")
                       : "Valitse päivämäärä"}
                     <CalendarIcon />
                   </Button>
@@ -99,9 +104,9 @@ export function Tavoite() {
                 <PopoverContent className="w-auto p-0" align="start">
                   <Calendar
                     mode="single"
-                    selected={date}
-                    onSelect={setDate}
-                    defaultMonth={date}
+                    selected={tavoiteData.päivämäärä}
+                    onSelect={(date) => setTavoiteData({ ...tavoiteData, päivämäärä: date })}
+                    defaultMonth={tavoiteData.päivämäärä}
                     locale={fi}
                   />
                 </PopoverContent>
@@ -134,23 +139,23 @@ export function Tavoite() {
           </div>
 
           {/*List of participants*/}
-          <div className="flex h-50 flex-col rounded-lg border-1 p-2">
+          <div className="flex h-50 flex-col rounded-lg border p-2">
             <ul>
-              {osallistujat.map((item) => (
+              {tavoiteData.osallistujat.map((osallistuja) => (
                 <Badge
-                  key={item}
+                  key={osallistuja}
                   variant="secondary"
-                  onClick={() => removeOsallistuja(item)}
+                  onClick={() => removeOsallistuja(osallistuja)}
                   className="mr-2 cursor-pointer"
                 >
-                  {item}
+                  {osallistuja}
                   <Minus />
                 </Badge>
               ))}
             </ul>
 
             <span className="mt-auto ml-auto text-muted-foreground">
-              Osallistujamäärä: {osallistujat.length}
+              Osallistujamäärä: {tavoiteData.osallistujat.length}
             </span>
           </div>
         </div>
