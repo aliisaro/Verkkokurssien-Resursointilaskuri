@@ -81,11 +81,11 @@ export function Calculator() {
               <div></div>
             )}
 
-            <TabsList className="m-auto my-4">
-              <TabsTrigger value="Tavoite">1</TabsTrigger>
-              <TabsTrigger value="Toteutus">2</TabsTrigger>
-              <TabsTrigger value="Skaalaus">3</TabsTrigger>
-              <TabsTrigger value="Yhteenveto">4</TabsTrigger>
+            <TabsList className="m-auto my-4 bg-accent ">
+              <TabsTrigger className="data-active:bg-card" value="Tavoite">1</TabsTrigger>
+              <TabsTrigger className="data-active:bg-card" value="Toteutus">2</TabsTrigger>
+              <TabsTrigger className="data-active:bg-card" value="Skaalaus">3</TabsTrigger>
+              <TabsTrigger className="data-active:bg-card" value="Yhteenveto">4</TabsTrigger>
             </TabsList>
 
             {/*Show next button if not on last tab */}

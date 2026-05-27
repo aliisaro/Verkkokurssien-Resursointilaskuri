@@ -93,7 +93,7 @@ export function Tavoite() {
                   <Button
                     variant="outline"
                     data-empty={!tavoiteData.päivämäärä}
-                    className="w-auto justify-between text-left font-normal data-[empty=true]:text-muted-foreground"
+                    className="w-auto justify-between font-normal data-[empty=true]:text-muted-foreground"
                   >
                     {tavoiteData.päivämäärä
                       ? tavoiteData.päivämäärä.toLocaleDateString("fi-FI")
