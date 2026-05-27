@@ -1,6 +1,6 @@
 import * as React from "react"
 
-// Data collected in the Tavoite tab
+// Data collected from the Tavoite tab
 export interface TavoiteData {
   laatutavoite: number
   perustelut: string
@@ -8,10 +8,18 @@ export interface TavoiteData {
   osallistujat: string[]
 }
 
+// Data collected from the Toteutus tab
+export interface ToteutusData {
+  perustuntimäärä: number
+  arviot: Record<string, number>
+}
+
 // All data and update functions available through the context
 export type CalculatorContextType = {
   tavoiteData: TavoiteData
   setTavoiteData: (data: TavoiteData) => void
+  toteutusData: ToteutusData
+  setToteutusData: (data: ToteutusData) => void
 }
 
 // Shared context for the calculator

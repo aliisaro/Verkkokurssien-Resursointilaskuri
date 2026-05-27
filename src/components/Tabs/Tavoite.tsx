@@ -14,23 +14,17 @@ import { useState, useContext } from "react"
 import { CalculatorContext } from "@/contexts/CalculatorContext"
 
 // Helper function to show the correct text for each number
-const getSliderValue = (tavoite: number) => {
-  if (tavoite === 1)
-    return { number: "1", label: "Luentopainotteinen, vähän ohjausta." }
-  if (tavoite === 2)
-    return { number: "3", label: "Vuorovaikutteinen, harjotteita." }
-  if (tavoite === 3)
-    return {
-      number: "5",
-      label: "Projekti- ja työelämäpohjainen, intensiivinen ohjaus.",
-    }
-  return { number: "1", label: "Luentopainotteinen, vähän ohjausta." }
+const getSliderLabel = (tavoite: number) => {
+  if (tavoite <= 2)
+    return "Luentopainotteinen, vähän ohjausta." 
+  if (tavoite <= 4)
+    return "Vuorovaikutteinen, harjotteita." 
+  return "Projekti- ja työelämäpohjainen, intensiivinen ohjaus."
 }
 
 export function Tavoite() {
   const { tavoiteData, setTavoiteData } = useContext(CalculatorContext)!
 
-  const { number, label } = getSliderValue(tavoiteData.laatutavoite)
   const [email, setEmail] = useState("")
 
   const addOsallistuja = (email: string) => {
@@ -57,16 +51,16 @@ export function Tavoite() {
         {/*Section 1: Laatutavoite */}
         <div className="flex flex-col gap-4">
           <h1 className="text-xl font-semibold sm:text-2xl">Laatutavoite</h1>
-          <span className="text-center text-sm">{number}</span>
+          <span className="text-center text-sm">{tavoiteData.laatutavoite}</span>
           <Slider
             defaultValue={[3]}
             min={1}
-            max={3}
+            max={5}
             step={1}
             value={[tavoiteData.laatutavoite]}
             onValueChange={(value) => setTavoiteData({ ...tavoiteData, laatutavoite: value[0] })}
           />
-          <span className="text-center text-sm">{label}</span>
+          <span className="text-center text-sm">{getSliderLabel(tavoiteData.laatutavoite)}</span>
         </div>
 
         {/*Section 2: Perustelut */}

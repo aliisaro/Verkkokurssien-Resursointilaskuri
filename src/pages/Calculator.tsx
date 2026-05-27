@@ -7,10 +7,7 @@ import { Skaalaus } from "@/components/Tabs/Skaalaus"
 import { Yhteenveto } from "@/components/Tabs/Yhteenveto"
 import { useState } from "react"
 import { ArrowLeft, ArrowRight } from "lucide-react"
-import {
-  CalculatorContext,
-  type TavoiteData,
-} from "@/contexts/CalculatorContext"
+import { CalculatorContext, type TavoiteData, type ToteutusData} from "@/contexts/CalculatorContext"
 
 export function Calculator() {
   const [currentTab, setCurrentTab] = useState("Tavoite")
@@ -34,15 +31,23 @@ export function Calculator() {
 
   // Initial state for tavoite tab
   const [tavoiteData, setTavoiteData] = useState<TavoiteData>({
-    laatutavoite: 2,
+    laatutavoite: 3,
     perustelut: "",
     päivämäärä: undefined,
     osallistujat: [],
   })
 
+  // Initial state for toteutus tab
+  const [toteutusData, setToteutusData] = useState<ToteutusData>({
+    perustuntimäärä: 9,
+    arviot: {},
+  })
+
   return (
-    <CalculatorContext.Provider value={{ tavoiteData, setTavoiteData }}>
+    <CalculatorContext.Provider value={{ tavoiteData, setTavoiteData, toteutusData, setToteutusData }}>
+
       <Card className="h-auto w-full max-w-4xl p-0">
+
         <CardHeader className="m-2 rounded-md bg-muted-foreground">
           <CardTitle className="p-2 text-3xl text-white">
             {currentTab}
@@ -57,18 +62,10 @@ export function Calculator() {
             setCurrentTab(value)
           }}
         >
-          <TabsContent value="Tavoite">
-            <Tavoite />
-          </TabsContent>
-          <TabsContent value="Toteutus">
-            <Toteutus />
-          </TabsContent>
-          <TabsContent value="Skaalaus">
-            <Skaalaus />
-          </TabsContent>
-          <TabsContent value="Yhteenveto">
-            <Yhteenveto />
-          </TabsContent>
+          <TabsContent value="Tavoite"><Tavoite /></TabsContent>
+          <TabsContent value="Toteutus"><Toteutus /></TabsContent>
+          <TabsContent value="Skaalaus"><Skaalaus /></TabsContent>
+          <TabsContent value="Yhteenveto"><Yhteenveto /></TabsContent>
 
           <CardFooter className="grid grid-cols-3 gap-4 p-5">
             {/*Show previous button if not on first tab */}
@@ -81,7 +78,7 @@ export function Calculator() {
               <div></div>
             )}
 
-            <TabsList className="m-auto my-4 bg-accent ">
+            <TabsList className="m-auto my-4 bg-accent">
               <TabsTrigger className="data-active:bg-card" value="Tavoite">1</TabsTrigger>
               <TabsTrigger className="data-active:bg-card" value="Toteutus">2</TabsTrigger>
               <TabsTrigger className="data-active:bg-card" value="Skaalaus">3</TabsTrigger>
