@@ -39,10 +39,7 @@ export function Tavoite() {
   }
 
   const removeOsallistuja = (id: string) => {
-    setTavoiteData({
-      ...tavoiteData,
-      osallistujat: tavoiteData.osallistujat.filter((item) => item !== id),
-    })
+    setTavoiteData({...tavoiteData, osallistujat: tavoiteData.osallistujat.filter((item) => item !== id)})
   }
 
   return (
@@ -67,7 +64,7 @@ export function Tavoite() {
         <div className="flex flex-col gap-4">
           <h1 className="text-xl font-semibold sm:text-2xl">Perustelut</h1>
           <Textarea
-            className="h-50 text-sm"
+            className="h-50 text-xs sm:text-sm"
             placeholder="Miksi taso valittiin (pedagokiset/strategiset syyt)."
             value={[tavoiteData.perustelut]}
             onChange={(e) => setTavoiteData({ ...tavoiteData, perustelut: e.target.value })}
@@ -79,7 +76,7 @@ export function Tavoite() {
           <h1 className="text-xl font-semibold sm:text-2xl">Osallistujat</h1>
 
           <div className="flex flex-col gap-4 sm:flex-row">
-            {/*Date input*/}
+            {/*Date input with calendar popover*/}
             <div className="flex flex-col gap-2">
               <Label>Päivämäärä</Label>
               <Popover>
@@ -87,7 +84,7 @@ export function Tavoite() {
                   <Button
                     variant="outline"
                     data-empty={!tavoiteData.päivämäärä}
-                    className="w-auto justify-between font-normal data-[empty=true]:text-muted-foreground"
+                    className="w-auto justify-between font-normal data-[empty=true]:text-muted-foreground text-xs sm:text-sm"
                   >
                     {tavoiteData.päivämäärä
                       ? tavoiteData.päivämäärä.toLocaleDateString("fi-FI")
@@ -107,12 +104,12 @@ export function Tavoite() {
               </Popover>
             </div>
 
-            {/*Email input + button*/}
+            {/*Email input + add button*/}
             <div className="flex flex-1 flex-col gap-2">
               <Label>Sähköposti</Label>
               <InputGroup>
                 <InputGroupInput
-                  className="w-auto text-sm"
+                  className="w-auto text-xs sm:text-sm"
                   placeholder="Kirjoita osallistujan sähköposti"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -124,7 +121,7 @@ export function Tavoite() {
             </div>
 
             <Button
-              className="sm mt-auto ml-auto"
+              className="mt-auto ml-auto"
               onClick={() => addOsallistuja(email)}
             >
               Lisää osallistuja
@@ -132,15 +129,15 @@ export function Tavoite() {
             </Button>
           </div>
 
-          {/*List of participants*/}
-          <div className="flex h-50 flex-col rounded-lg border p-2">
+          {/* Map each participant to a removable badge */}
+          <div className="flex min-h-20 flex-col rounded-lg border p-2 sm:h-50">
             <ul>
               {tavoiteData.osallistujat.map((osallistuja) => (
                 <Badge
                   key={osallistuja}
                   variant="secondary"
                   onClick={() => removeOsallistuja(osallistuja)}
-                  className="mr-2 cursor-pointer"
+                  className="mr-2 mb-2 cursor-pointer"
                 >
                   {osallistuja}
                   <Minus />
@@ -148,9 +145,9 @@ export function Tavoite() {
               ))}
             </ul>
 
-            <span className="mt-auto ml-auto text-muted-foreground">
+            <p className="mt-auto ml-auto text-muted-foreground text-xs sm:text-sm">
               Osallistujamäärä: {tavoiteData.osallistujat.length}
-            </span>
+            </p>
           </div>
         </div>
       </div>

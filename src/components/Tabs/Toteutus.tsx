@@ -21,9 +21,7 @@ export function Toteutus() {
         <div className="grid gap-4 sm:grid-cols-2 sm:gap-0">
           <div>
             <h1 className="font-semibold sm:text-xl text-lg ">Perustuntimäärä</h1>
-            <p className="text-muted-foreground text-xs sm:text-sm ">
-              Voit muuttaa tätä arvoa tarpeen mukaan.
-            </p>
+            <p className="text-muted-foreground text-xs sm:text-sm ">Voit muuttaa tätä arvoa tarpeen mukaan.</p>
           </div>
 
           <ButtonGroup className="mt-auto w-full">
@@ -49,9 +47,7 @@ export function Toteutus() {
         <div className="flex flex-col gap-6 sm:gap-10">
           {toteutusOsaAlueet.map((item) => (
             <div key={item.pääluokka}>
-              <h1 className="font-semibold text-xl mb-2 sm:text-2xl sm:mb-4">
-                {item.pääluokka}
-              </h1>
+              <h1 className="font-semibold text-xl mb-2 sm:text-2xl sm:mb-4">{item.pääluokka}</h1>
 
               <Separator />
 
@@ -66,9 +62,7 @@ export function Toteutus() {
                   </div>
 
                   <div className="flex flex-col text-center gap-2 sm:gap-4">
-                    <span className="text-center text-sm">
-                      {toteutusData.arviot[osaAlue.osaAlue] ?? 3}
-                    </span>
+                    <span className="text-center text-sm">{toteutusData.arviot[osaAlue.osaAlue]}</span>
 
                     {/* If this is the 'laatutavoite' subcategory, show a disabled slider with the value from the previous tab */}
                     {osaAlue.osaAlue === "Tavoiteltu oppimiskokemus / laatutaso" ? 
@@ -86,13 +80,13 @@ export function Toteutus() {
                         min={1}
                         max={5}
                         step={1}
-                        value={[toteutusData.arviot[osaAlue.osaAlue] ?? 3]}
+                        value={[toteutusData.arviot[osaAlue.osaAlue]]}
                         onValueChange={(value) => setToteutusData({...toteutusData, arviot: {...toteutusData.arviot,[osaAlue.osaAlue]: value[0]}})}
                       />
                     }
 
                     <span className="text-center text-sm">
-                      Tuntivaikutus:{" "}{calculateTuntivaikutus(toteutusData.arviot[osaAlue.osaAlue] ?? 3,toteutusData.perustuntimäärä)}
+                      Tuntivaikutus:{" "}{calculateTuntivaikutus(toteutusData.arviot[osaAlue.osaAlue],toteutusData.perustuntimäärä)}
                     </span>
                   </div>
                 </div>
