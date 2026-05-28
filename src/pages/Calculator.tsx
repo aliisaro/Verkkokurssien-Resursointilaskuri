@@ -7,7 +7,9 @@ import { Skaalaus } from "@/components/Tabs/Skaalaus"
 import { Yhteenveto } from "@/components/Tabs/Yhteenveto"
 import { useState } from "react"
 import { ArrowLeft, ArrowRight } from "lucide-react"
-import { CalculatorContext, type TavoiteData, type ToteutusData} from "@/contexts/CalculatorContext"
+import { skaalaustekijät } from "@/data/skaalausTekijätData"
+import { toteutusOsaAlueet } from "@/data/osaAlueetData"
+import { CalculatorContext, type TavoiteData, type ToteutusData, type SkaalausData} from "@/contexts/CalculatorContext"
 
 export function Calculator() {
   const [currentTab, setCurrentTab] = useState("Tavoite")
@@ -37,17 +39,20 @@ export function Calculator() {
     osallistujat: [],
   })
 
-  // Initial state for toteutus tab
+  // Initial state for toteutus tab data
   const [toteutusData, setToteutusData] = useState<ToteutusData>({
     perustuntimäärä: 9,
-    arviot: {},
+    arviot: Object.fromEntries(toteutusOsaAlueet.flatMap(group => group.osaAlueet.map(item => [item.osaAlue, 3])))
+  })
+
+  // Initial state for toteutus tab data
+  const [skaalausData, setSkaalausData] = useState<SkaalausData>({
+    arviot: Object.fromEntries(skaalaustekijät.map(item => [item.skaalaustekijä, 3]))
   })
 
   return (
-    <CalculatorContext.Provider value={{ tavoiteData, setTavoiteData, toteutusData, setToteutusData }}>
-
+    <CalculatorContext.Provider value={{ tavoiteData, setTavoiteData, toteutusData, setToteutusData, skaalausData, setSkaalausData }}>
       <Card className="h-auto w-full max-w-4xl p-0">
-
         <CardHeader className="m-2 rounded-md bg-muted-foreground">
           <CardTitle className="p-2 text-3xl text-white">
             {currentTab}

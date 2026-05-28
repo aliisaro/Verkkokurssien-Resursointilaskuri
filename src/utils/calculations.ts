@@ -14,3 +14,11 @@ export function calculateTuntivaikutus(arvio: number, perustuntimäärä: number
       return perustuntimäärä
   }
 }
+
+export function calculateKeskiarvo(arviot: number[]) {
+  return Math.round((arviot.reduce((sum, current) => sum + current, 0) / arviot.length) * 10) / 10
+}
+
+export function calculateSkaalauskerroin(keskiarvo: number) {
+  return (1 - ((keskiarvo - 3) * 0.15)).toFixed(2)
+}

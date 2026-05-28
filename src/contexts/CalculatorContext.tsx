@@ -14,12 +14,19 @@ export interface ToteutusData {
   arviot: Record<string, number>
 }
 
+// Data collected from the Skaalaus tab
+export interface SkaalausData {
+  arviot: Record<string, number>
+}
+
 // All data and update functions available through the context
 export type CalculatorContextType = {
   tavoiteData: TavoiteData
   setTavoiteData: (data: TavoiteData) => void
   toteutusData: ToteutusData
   setToteutusData: (data: ToteutusData) => void
+  skaalausData: SkaalausData
+  setSkaalausData: (data: SkaalausData) => void
 }
 
 // Shared context for the calculator
