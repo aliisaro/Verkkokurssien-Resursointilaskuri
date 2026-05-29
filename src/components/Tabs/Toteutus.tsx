@@ -10,8 +10,7 @@ import { calculateTuntivaikutus } from "@/utils/calculations"
 import { toteutusOsaAlueet } from "@/data/osaAlueetData"
 
 export function Toteutus() {
-  const { toteutusData, setToteutusData } = useContext(CalculatorContext)!
-  const { tavoiteData } = useContext(CalculatorContext)!
+  const { toteutusData, setToteutusData, tavoiteData } = useContext(CalculatorContext)!
 
   return (
     <CardContent>
@@ -20,7 +19,7 @@ export function Toteutus() {
         {/* Buttons to adjust the base hours */}
         <div className="grid gap-4 sm:grid-cols-2 sm:gap-0">
           <div>
-            <h1 className="font-semibold sm:text-xl text-lg ">Perustuntimäärä</h1>
+            <h1 className="font-semibold sm:text-xl text-lg">Perustuntimäärä</h1>
             <p className="text-muted-foreground text-xs sm:text-sm ">Voit muuttaa tätä arvoa tarpeen mukaan.</p>
           </div>
 
@@ -57,7 +56,7 @@ export function Toteutus() {
                   className="flex-col sm:mx-4 mt-4 mb-10 gap-10"
                 >
                   <div className="grid gap-2 mb-2 sm:grid-cols-2 sm:gap-0 sm:mb-6">
-                    <h2 className="sm:text-lg">{osaAlue.osaAlue}</h2>
+                    <h1 className="sm:text-base">{osaAlue.osaAlue}</h1>
                     <p className="text-muted-foreground text-xs sm:text-sm ">{osaAlue.kuvaus}</p>
                   </div>
 
@@ -65,28 +64,18 @@ export function Toteutus() {
                     <span className="text-center text-sm">{toteutusData.arviot[osaAlue.osaAlue]}</span>
 
                     {/* If this is the 'laatutavoite' subcategory, show a disabled slider with the value from the previous tab */}
-                    {osaAlue.osaAlue === "Tavoiteltu oppimiskokemus / laatutaso" ? 
-                      <Slider
-                        defaultValue={[3]}
-                        min={1}
-                        max={5}
-                        step={1}
-                        value={[tavoiteData.laatutavoite]}
-                        disabled
-                      />
-                      :
-                      <Slider
-                        defaultValue={[3]}
-                        min={1}
-                        max={5}
-                        step={1}
-                        value={[toteutusData.arviot[osaAlue.osaAlue]]}
-                        onValueChange={(value) => setToteutusData({...toteutusData, arviot: {...toteutusData.arviot,[osaAlue.osaAlue]: value[0]}})}
-                      />
-                    }
+                    <Slider
+                      defaultValue={[3]}
+                      min={1}
+                      max={5}
+                      step={1}
+                      value={osaAlue.osaAlue === "Tavoiteltu oppimiskokemus / laatutaso" ? [tavoiteData.laatutavoite] : [toteutusData.arviot[osaAlue.osaAlue]]}
+                      disabled={osaAlue.osaAlue === "Tavoiteltu oppimiskokemus / laatutaso"}
+                      onValueChange={osaAlue.osaAlue === "Tavoiteltu oppimiskokemus / laatutaso" ? undefined : (value) => setToteutusData({...toteutusData, arviot: {...toteutusData.arviot,[osaAlue.osaAlue]: value[0]}})}
+                    />
 
                     <span className="text-center text-sm">
-                      Tuntivaikutus:{" "}{calculateTuntivaikutus(toteutusData.arviot[osaAlue.osaAlue],toteutusData.perustuntimäärä)}
+                      Tuntivaikutus:{" "}{calculateTuntivaikutus(toteutusData.arviot[osaAlue.osaAlue],toteutusData.perustuntimäärä).toFixed(2)}
                     </span>
                   </div>
                 </div>

@@ -1,24 +1,119 @@
-export function calculateTuntivaikutus(arvio: number, perustuntimäärä: number) {
+import { toteutusOsaAlueet } from "@/data/osaAlueetData"
+
+// Calculates the hourly effect for a single category
+// based on its evaluation value and the base hour amount
+export function calculateTuntivaikutus(arvio: number, perustuntimäärä: number): number {
   switch (arvio) {
     case 1:
-      return (Math.round(0.7 * perustuntimäärä * 10) / 10).toFixed(2)
+      return Math.round(0.7 * perustuntimäärä * 10) / 10  // arvio:1 = 0.7
     case 2:
-      return (Math.round(0.85 * perustuntimäärä * 10) / 10).toFixed(2)
+      return Math.round(0.85 * perustuntimäärä * 10) / 10 // arvio:2 = 0.85
     case 3:
-      return (Math.round(perustuntimäärä * 10) / 10).toFixed(2)
+      return Math.round(perustuntimäärä * 10) / 10        // arvio:3 = 1
     case 4:
-      return (Math.round(1.2 * perustuntimäärä * 10) / 10).toFixed(2)
+      return Math.round(1.2 * perustuntimäärä * 10) / 10  // arvio:4 = 1.2
     case 5:
-      return (Math.round(1.4 * perustuntimäärä * 10) / 10).toFixed(2)
+      return Math.round(1.4 * perustuntimäärä * 10) / 10  // arvio:5 = 1.4
     default:
       return perustuntimäärä
   }
 }
 
-export function calculateKeskiarvo(arviot: number[]) {
-  return Math.round((arviot.reduce((sum, current) => sum + current, 0) / arviot.length) * 10) / 10
+// Calculates the average value of all scaling factor evaluations
+export function calculateKeskiarvo(skaalaustekijät: number[]): number {
+  return (
+    Math.round(
+      (skaalaustekijät.reduce((sum, current) => sum + current, 0) /
+        skaalaustekijät.length) *
+        10
+    ) / 10
+  )
 }
 
-export function calculateSkaalauskerroin(keskiarvo: number) {
-  return (1 - ((keskiarvo - 3) * 0.15)).toFixed(2)
+// Converts the average scaling factor value into a scaling coefficient
+export function calculateSkaalauskerroin(keskiarvo: number): number {
+  return 1 - (keskiarvo - 3) * 0.15
+}
+
+// Calculates the total base effect by summing all the category hourly effects
+export function calculatePerusvaikutus(arviot: number[], perustuntimäärä: number): number {
+  let sum = 0
+
+  for (let i = 0; i < arviot.length; i++) {
+    sum += calculateTuntivaikutus(arviot[i], perustuntimäärä)
+  }
+
+  return sum
+}
+
+// Calculate estimated total hours by multiplying the total base effect with the scaling coefficient
+export function calculateKokonaistunnit(skaalauskerroin: number, perusvaikutus: number): number {
+  return skaalauskerroin * perusvaikutus
+}
+
+// Calculates the theoretical minimum hour estimate
+// Assumes:
+// - the lowest scaling coefficient (0.7)
+// - the lowest category evaluation multiplier (0.7)
+export function calculateMinTunnit(perusvaikutus: number): number {
+  return perusvaikutus * 0.7 * 0.7
+}
+
+// Calculates the theoretical maximum hour estimate
+// Assumes:
+// - the highest scaling coefficient (1.3)
+// - the highest category evaluation multiplier (1.4)
+export function calculateMaxTunnit(perusvaikutus: number): number {
+  return perusvaikutus * 1.3 * 1.4
+}
+
+// Calculates how far the total hours value is between the theoretical minimum and maximum values.
+// Returns a percentage between 0 and 100
+export function calculateMinMaxVälillä(min: number, max: number, kokonaistunnit: number): number {
+  return ((kokonaistunnit - min) / (max - min)) * 100
+}
+
+// Calculate how base effect divides into main categories
+export function calculateJakautuminenPääluokkiin(arviot: Record<string, number>, perustuntimäärä: number, osaAlueet: typeof toteutusOsaAlueet) {
+  let sumSisältö = 0
+  let sumOlosuhteet = 0
+  let sumLähtötilanne = 0
+
+  osaAlueet.forEach((pääluokka) => {
+    pääluokka.osaAlueet.forEach((osaAlue) => {
+      const arvio = arviot[osaAlue.osaAlue]
+      const tuntivaikutus = calculateTuntivaikutus(arvio, perustuntimäärä)
+      
+      if (pääluokka.pääluokka === "Sisältö ja vaativuus") {
+        sumSisältö += tuntivaikutus
+      } else if (pääluokka.pääluokka === "Toteutuksen olosuhteet") {
+        sumOlosuhteet += tuntivaikutus
+      } else {
+        sumLähtötilanne += tuntivaikutus
+      }
+    })
+  })
+
+  let pääluokat = [
+    {otsikko: "Sisältö ja vaativuus", arvo: sumSisältö},
+    {otsikko: "Toteutuksen olosuhteet", arvo: sumOlosuhteet},
+    {otsikko: "Lähtötilanne ja tuet", arvo: sumLähtötilanne}
+  ]
+  console.log(pääluokat)
+  return pääluokat
+}
+
+// Calculate how total hours are divided into stages of the teaching period
+export function calculateJakautuminenVaiheisiin(kokonaistunnit: number) {
+  let ennen = 0.4 * kokonaistunnit
+  let aikana = 0.5 * kokonaistunnit
+  let jälkeen = 0.1 * kokonaistunnit
+
+  let vaiheet = [
+    {otsikko: "Ennen toteutusta (40%)", arvo: ennen},
+    {otsikko: "Toteutuksen aikana (50%)", arvo: aikana}, 
+    {otsikko: "Toteutuksen jälkeen (10%)", arvo: jälkeen}
+  ]
+
+  return vaiheet
 }

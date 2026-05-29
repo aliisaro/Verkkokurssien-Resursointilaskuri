@@ -1,7 +1,6 @@
 import { CardContent } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import { Slider } from "@/components/ui/slider"
-import { Button } from "@/components/ui/button"
 import { TooltipProvider, Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { InfoIcon } from "lucide-react"
 import { CalculatorContext } from "@/contexts/CalculatorContext"
@@ -13,19 +12,20 @@ export function Skaalaus() {
   const { skaalausData, setSkaalausData } = useContext(CalculatorContext)!
 
   const keskiarvo = calculateKeskiarvo(Object.values(skaalausData.arviot))
+  const skaalauskerroin = calculateSkaalauskerroin(keskiarvo)
 
   return (
     <CardContent>
       <div className="flex flex-col gap-6 sm:gap-10">
 
         <div className="grid sm:grid-cols-2">
-          <h1 className="text-lg font-semibold sm:text-xl">Keskiarvo:{" "}{keskiarvo}</h1>
+          <h1 className="font-semibold text-md sm:text-lg">Keskiarvo:{" "}{keskiarvo.toFixed(1)}</h1>
 
-          <h1 className="text-lg font-semibold sm:text-xl">
-            Skaalauskerroin: {calculateSkaalauskerroin(keskiarvo)}{" "}
+          <h1 className="font-semibold text-md sm:text-lg">
+            Skaalauskerroin: {skaalauskerroin.toFixed(2)}{" "}
             <TooltipProvider>
               <Tooltip>
-                <TooltipTrigger asChild><Button className="rounded-full"><InfoIcon /></Button></TooltipTrigger>
+                <TooltipTrigger><InfoIcon size="18"/></TooltipTrigger>
                 <TooltipContent side='bottom'><p>Laskukaava: 1 - ((keskiarvo - 3) * 0.15)</p></TooltipContent>
               </Tooltip>
             </TooltipProvider>
@@ -41,7 +41,7 @@ export function Skaalaus() {
           {skaalaustekijät.map((item) => (
             <div key={item.skaalaustekijä} className="mt-4 mb-10 flex-col gap-10 sm:mx-4">
               <div className="mb-2 grid gap-2 sm:mb-6 sm:grid-cols-2 sm:gap-0">
-                <h2 className="sm:text-lg">{item.skaalaustekijä}</h2>
+                <h1 className="sm:text-base">{item.skaalaustekijä}</h1>
                 <p className="text-xs text-muted-foreground sm:text-sm">{item.kuvaus}</p>
               </div>
 
