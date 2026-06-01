@@ -2,11 +2,11 @@ import { CardContent } from "@/components/ui/card"
 import { Slider } from "@/components/ui/slider"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
-import {InputGroup, InputGroupAddon, InputGroupInput} from "@/components/ui/input-group"
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { Calendar as CalendarIcon, MailIcon, Plus, Minus } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
-import { Popover, PopoverContent, PopoverTrigger,} from "@/components/ui/popover"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Badge } from "@/components/ui/badge"
 import { fi } from "date-fns/locale"
 import { toast } from "sonner"
@@ -15,10 +15,8 @@ import { CalculatorContext } from "@/contexts/CalculatorContext"
 
 // Helper function to show the correct text for each number
 const getSliderLabel = (tavoite: number) => {
-  if (tavoite <= 2)
-    return "Luentopainotteinen, vähän ohjausta." 
-  if (tavoite <= 4)
-    return "Vuorovaikutteinen, harjotteita." 
+  if (tavoite <= 2) return "Luentopainotteinen, vähän ohjausta."
+  if (tavoite <= 4) return "Vuorovaikutteinen, harjotteita."
   return "Projekti- ja työelämäpohjainen, intensiivinen ohjaus."
 }
 
@@ -28,7 +26,9 @@ export function Tavoite() {
   const [email, setEmail] = useState("")
 
   const addOsallistuja = (email: string) => {
-    if (email === "") {
+    const emailRegex: RegExp = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+
+    if (!emailRegex.test(email)) {
       toast.error("Syötä kelvollinen sähköposti.", {
         position: "bottom-center",
       })
@@ -55,7 +55,9 @@ export function Tavoite() {
             max={5}
             step={1}
             value={[tavoiteData.laatutavoite]}
-            onValueChange={(value) => setTavoiteData({ ...tavoiteData, laatutavoite: value[0] })}
+            onValueChange={(value) =>
+              setTavoiteData({ ...tavoiteData, laatutavoite: value[0] })
+            }
           />
           <span className="text-center text-sm">{getSliderLabel(tavoiteData.laatutavoite)}</span>
         </div>
@@ -67,7 +69,9 @@ export function Tavoite() {
             className="h-50 text-xs sm:text-sm"
             placeholder="Miksi taso valittiin (pedagokiset/strategiset syyt)."
             value={[tavoiteData.perustelut]}
-            onChange={(e) => setTavoiteData({ ...tavoiteData, perustelut: e.target.value })}
+            onChange={(e) =>
+              setTavoiteData({ ...tavoiteData, perustelut: e.target.value })
+            }
           ></Textarea>
         </div>
 
@@ -84,7 +88,7 @@ export function Tavoite() {
                   <Button
                     variant="outline"
                     data-empty={!tavoiteData.päivämäärä}
-                    className="w-auto justify-between font-normal data-[empty=true]:text-muted-foreground text-xs sm:text-sm"
+                    className="w-full justify-between text-xs font-normal data-[empty=true]:text-muted-foreground sm:w-45 sm:text-sm"
                   >
                     {tavoiteData.päivämäärä
                       ? tavoiteData.päivämäärä.toLocaleDateString("fi-FI")
@@ -96,7 +100,9 @@ export function Tavoite() {
                   <Calendar
                     mode="single"
                     selected={tavoiteData.päivämäärä}
-                    onSelect={(date) => setTavoiteData({ ...tavoiteData, päivämäärä: date })}
+                    onSelect={(date) =>
+                      setTavoiteData({ ...tavoiteData, päivämäärä: date })
+                    }
                     defaultMonth={tavoiteData.päivämäärä}
                     locale={fi}
                   />
@@ -120,10 +126,7 @@ export function Tavoite() {
               </InputGroup>
             </div>
 
-            <Button
-              className="mt-auto ml-auto"
-              onClick={() => addOsallistuja(email)}
-            >
+            <Button className="mt-auto ml-auto" onClick={() => addOsallistuja(email)}>
               Lisää osallistuja
               <Plus />
             </Button>
@@ -145,7 +148,7 @@ export function Tavoite() {
               ))}
             </ul>
 
-            <p className="mt-auto ml-auto text-muted-foreground text-xs sm:text-sm">
+            <p className="mt-auto ml-auto text-xs text-muted-foreground sm:text-sm">
               Osallistujamäärä: {tavoiteData.osallistujat.length}
             </p>
           </div>

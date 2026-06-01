@@ -125,7 +125,7 @@ export function Calculator() {
         </Tabs>
       </Card>
 
-      {/*Progress bar that shows current hours if not on the first tab*/}
+      {/*If not on the tavoite tab, show the current estimated hours between theoretical minimum and maximum hours*/}
       {currentTab !== "Tavoite" && (
         <Card className="fixed right-4 bottom-4 sm:flex w-32 flex-col items-center gap-2 p-3 text-center hidden">
           <span className="text-base font-medium text-muted-foreground">Arvio</span>
@@ -138,7 +138,7 @@ export function Calculator() {
           <span className="text-sm text-muted-foreground">{minimi.toFixed(0)}h</span>
           <span className="text-lg font-bold">{kokonaistuntimäärä.toFixed(0)}h</span>
         </Card>
-        )}
+      )}
     </CalculatorContext.Provider>
   )
 }
