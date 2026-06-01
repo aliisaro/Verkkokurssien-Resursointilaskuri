@@ -22,11 +22,7 @@ export function calculateTuntivaikutus(arvio: number, perustuntimäärä: number
 // Calculates the average value of all scaling factor evaluations
 export function calculateKeskiarvo(skaalaustekijät: number[]): number {
   return (
-    Math.round(
-      (skaalaustekijät.reduce((sum, current) => sum + current, 0) /
-        skaalaustekijät.length) *
-        10
-    ) / 10
+    Math.round((skaalaustekijät.reduce((sum, current) => sum + current, 0) / skaalaustekijät.length) * 10) / 10
   )
 }
 
@@ -55,16 +51,16 @@ export function calculateKokonaistunnit(skaalauskerroin: number, perusvaikutus: 
 // Assumes:
 // - the lowest scaling coefficient (0.7)
 // - the lowest category evaluation multiplier (0.7)
-export function calculateMinTunnit(perusvaikutus: number): number {
-  return perusvaikutus * 0.7 * 0.7
+export function calculateMinTunnit(osaAlueetCount: number, perustuntimäärä: number): number {
+  return osaAlueetCount * perustuntimäärä * 0.7 * 0.7
 }
 
 // Calculates the theoretical maximum hour estimate
 // Assumes:
 // - the highest scaling coefficient (1.3)
 // - the highest category evaluation multiplier (1.4)
-export function calculateMaxTunnit(perusvaikutus: number): number {
-  return perusvaikutus * 1.3 * 1.4
+export function calculateMaxTunnit(osaAlueetCount: number, perustuntimäärä: number): number {
+  return osaAlueetCount * perustuntimäärä * 1.4 * 1.3
 }
 
 // Calculates how far the total hours value is between the theoretical minimum and maximum values.
@@ -95,11 +91,10 @@ export function calculateJakautuminenPääluokkiin(arviot: Record<string, number
   })
 
   let pääluokat = [
-    {otsikko: "Sisältö ja vaativuus", arvo: sumSisältö},
-    {otsikko: "Toteutuksen olosuhteet", arvo: sumOlosuhteet},
-    {otsikko: "Lähtötilanne ja tuet", arvo: sumLähtötilanne}
+    {otsikko: "Sisältö ja vaativuus (h)", arvo: sumSisältö},
+    {otsikko: "Toteutuksen olosuhteet (h)", arvo: sumOlosuhteet},
+    {otsikko: "Lähtötilanne ja tuet (h)", arvo: sumLähtötilanne}
   ]
-  console.log(pääluokat)
   return pääluokat
 }
 
@@ -110,9 +105,9 @@ export function calculateJakautuminenVaiheisiin(kokonaistunnit: number) {
   let jälkeen = 0.1 * kokonaistunnit
 
   let vaiheet = [
-    {otsikko: "Ennen toteutusta (40%)", arvo: ennen},
-    {otsikko: "Toteutuksen aikana (50%)", arvo: aikana}, 
-    {otsikko: "Toteutuksen jälkeen (10%)", arvo: jälkeen}
+    {otsikko: "Ennen toteutusta (h)", arvo: ennen, kuvaus: "Suunnittelu ja valmistelu ennen toteutusta (40%)."},
+    {otsikko: "Toteutuksen aikana (h)", arvo: aikana, kuvaus: "Toteutuksen aikainen opetus, ohjaus ja hallinnointi (50%)."}, 
+    {otsikko: "Toteutuksen jälkeen (h)", arvo: jälkeen, kuvaus: "Arviointi, palaute ja viimeistely (10%)."}
   ]
 
   return vaiheet
