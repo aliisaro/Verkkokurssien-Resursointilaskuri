@@ -91,9 +91,9 @@ export function calculateJakautuminenPääluokkiin(arviot: Record<string, number
   })
 
   let pääluokat = [
-    {otsikko: "Sisältö ja vaativuus (h)", arvo: sumSisältö},
-    {otsikko: "Toteutuksen olosuhteet (h)", arvo: sumOlosuhteet},
-    {otsikko: "Lähtötilanne ja tuet (h)", arvo: sumLähtötilanne}
+    {otsikko: "Sisältö ja vaativuus", arvo: sumSisältö},
+    {otsikko: "Olosuhteet", arvo: sumOlosuhteet},
+    {otsikko: "Lähtötilanne ja tuet", arvo: sumLähtötilanne}
   ]
   return pääluokat
 }
@@ -105,9 +105,9 @@ export function calculateJakautuminenVaiheisiin(kokonaistunnit: number) {
   let jälkeen = 0.1 * kokonaistunnit
 
   let vaiheet = [
-    {otsikko: "Ennen toteutusta (h)", arvo: ennen, kuvaus: "Suunnittelu ja valmistelu ennen toteutusta (40%)."},
-    {otsikko: "Toteutuksen aikana (h)", arvo: aikana, kuvaus: "Toteutuksen aikainen opetus, ohjaus ja hallinnointi (50%)."}, 
-    {otsikko: "Toteutuksen jälkeen (h)", arvo: jälkeen, kuvaus: "Arviointi, palaute ja viimeistely (10%)."}
+    {otsikko: "Ennen", arvo: ennen},
+    {otsikko: "Aikana", arvo: aikana}, 
+    {otsikko: "Jälkeen", arvo: jälkeen}
   ]
 
   return vaiheet

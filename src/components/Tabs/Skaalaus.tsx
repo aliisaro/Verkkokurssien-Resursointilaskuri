@@ -2,6 +2,7 @@ import { CardContent } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import { Slider } from "@/components/ui/slider"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import { Badge } from "@/components/ui/badge"
 import { InfoIcon } from "lucide-react"
 import { CalculatorContext } from "@/contexts/CalculatorContext"
 import { calculateSkaalauskerroin, calculateKeskiarvo } from "@/utils/calculations"
@@ -18,17 +19,17 @@ export function Skaalaus() {
     <CardContent>
       <div className="flex flex-col gap-6 sm:gap-10">
         <div className="grid gap-2 sm:grid-cols-2">
-          <h1 className="text-sm shadow-sm border rounded-xl p-2 sm:text-base sm:p-4">Keskiarvo:{" "}{keskiarvo.toFixed(1)}</h1>
-          <h1 className="text-sm shadow-sm border rounded-xl p-2 sm:text-base sm:p-4 inline-flex items-center gap-1">
-            <span>Skaalauskerroin: {skaalauskerroin.toFixed(2)}</span>
+          <h1 className="text-sm bg-accent rounded-xl p-3 sm:text-base">Keskiarvo{" "}<Badge variant="green">{keskiarvo.toFixed(1)}</Badge></h1>
+          <h1 className="text-sm bg-accent rounded-xl p-3 sm:text-base inline-flex items-center gap-1 justify-between">
+            <span>Skaalauskerroin <Badge variant="green">{skaalauskerroin.toFixed(2)}</Badge></span>
             <Tooltip>
               <TooltipTrigger asChild>
                 <button
                   type="button"
                   className="inline-flex items-center text-muted-foreground hover:text-foreground"
-                  aria-label="Näytä skaalauskertoimen laskukaava"
+                  aria-label="Kaava"
                 >
-                  <InfoIcon size={15} className="shrink-0" />
+                  <InfoIcon size={18} className="shrink-0" />
                 </button>
               </TooltipTrigger>
               <TooltipContent><p>Laskukaava: 1 - ((keskiarvo - 3) * 0.15)</p></TooltipContent>
