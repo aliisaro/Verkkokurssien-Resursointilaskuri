@@ -1,8 +1,6 @@
 import { CardContent } from "@/components/ui/card"
 import { Slider } from "@/components/ui/slider"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { Badge } from "@/components/ui/badge"
-import { InfoIcon } from "lucide-react"
 import { CalculatorContext } from "@/contexts/CalculatorContext"
 import { calculateSkaalauskerroin, calculateKeskiarvo } from "@/utils/calculations"
 import { skaalaustekijät } from "@/data/skaalausTekijätData"
@@ -16,28 +14,15 @@ export function Skaalaus() {
 
   return (
     <CardContent>
-      <div className="flex flex-col gap-8 sm:gap-10">
-        <div className="grid gap-2 sm:grid-cols-2">
-          <h1 className="text-sm bg-accent rounded-md  p-3 sm:text-base">Keskiarvo{" "}<Badge variant="green">{keskiarvo.toFixed(1)}</Badge></h1>
-          <h1 className="text-sm bg-accent rounded-md  p-3 sm:text-base inline-flex items-center gap-1 justify-between">
-            <span>Skaalauskerroin <Badge variant="green">{skaalauskerroin.toFixed(2)}</Badge></span>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button
-                  type="button"
-                  className="inline-flex items-center text-muted-foreground hover:text-foreground"
-                  aria-label="Kaava"
-                >
-                  <InfoIcon size={18} className="shrink-0" />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent><p>Laskukaava: 1 - ((keskiarvo - 3) * 0.15)</p></TooltipContent>
-            </Tooltip>
-          </h1>
-        </div>
-
+      <div className="flex flex-col gap-4">
         <div className="flex flex-col">
-          <h1 className="p-2 bg-accent text-base rounded-md font-semibold sm:text-xl">Tehokkuustekijät</h1>
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 border-b pb-2">
+            <h1 className="text-base font-semibold sm:text-xl">Tehokkuustekijät</h1>
+            <div className="flex items-center gap-3">
+              <span className="text-xs sm:text-sm text-muted-foreground">Keskiarvo <Badge variant="green">{keskiarvo.toFixed(1)}</Badge></span>
+              <span className="text-xs sm:text-sm text-muted-foreground">Skaalauskerroin <Badge variant="green">{skaalauskerroin.toFixed(2)}</Badge></span>
+            </div>
+          </div>
           
           {/*Go through a list and give each item a slider for rating */}
           {skaalaustekijät.map((item) => (

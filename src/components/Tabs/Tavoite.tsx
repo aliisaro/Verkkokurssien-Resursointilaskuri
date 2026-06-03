@@ -44,7 +44,7 @@ export function Tavoite() {
 
   return (
     <CardContent>
-      <div className="flex flex-col gap-8 sm:gap-10">
+      <div className="flex flex-col gap-8 sm:gap-15">
         {/*Section 1: Laatutavoite */}
         <div className="flex flex-col gap-4">
           <h1 className="text-base font-semibold sm:text-xl">Laatutavoite</h1>

@@ -80,7 +80,7 @@ export function Calculator() {
   return (
     <CalculatorContext.Provider value={{tavoiteData, setTavoiteData, toteutusData, setToteutusData, skaalausData, setSkaalausData}}>
       <Card className="h-auto w-full max-w-4xl p-0">
-        <CardHeader className="m-2 rounded-md bg-muted-foreground p-2">
+        <CardHeader className="m-2 mb-0 rounded-md bg-muted-foreground p-2">
           <CardTitle className="text-2xl sm:text-3xl text-white">{currentTab}</CardTitle>
         </CardHeader>
 

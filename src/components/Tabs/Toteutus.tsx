@@ -17,7 +17,7 @@ export function Toteutus() {
 
   return (
     <CardContent>
-      <div className="flex flex-col gap-8 sm:gap-10">
+      <div className="flex flex-col gap-8">
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="bg-accent rounded-md p-2 sm:p-4">
             <h1 className="text-sm font-semibold sm:text-base">Perustuntimäärä</h1>
@@ -52,7 +52,7 @@ export function Toteutus() {
         <div className="flex flex-col gap-6 sm:gap-10">
           {toteutusOsaAlueet.map((item) => (
             <div key={item.pääluokka}>
-              <h1 className="p-2 bg-accent text-base rounded-md font-semibold sm:text-xl">{item.pääluokka}</h1>  
+              <h1 className="border-b pb-2 text-base font-semibold sm:text-xl">{item.pääluokka}</h1>  
 
               {item.osaAlueet.map((osaAlue) => (
                 <div key={osaAlue.osaAlue} className="border-b last:border-b-0 pt-4 px-2 pb-8 sm:pt-6 sm:px-4">
