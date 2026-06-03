@@ -81,7 +81,7 @@ export function Calculator() {
     <CalculatorContext.Provider value={{tavoiteData, setTavoiteData, toteutusData, setToteutusData, skaalausData, setSkaalausData}}>
       <Card className="h-auto w-full max-w-4xl p-0">
         <CardHeader className="m-2 rounded-md bg-muted-foreground p-2">
-          <CardTitle className="text-3xl text-white">{currentTab}</CardTitle>
+          <CardTitle className="text-2xl sm:text-3xl text-white">{currentTab}</CardTitle>
         </CardHeader>
 
         <Tabs
@@ -96,7 +96,7 @@ export function Calculator() {
           <TabsContent value="Skaalaus"><Skaalaus /></TabsContent>
           <TabsContent value="Yhteenveto"><Yhteenveto /></TabsContent>
 
-          <CardFooter className="my-6 grid grid-cols-[1fr_auto_1fr] items-center">
+          <CardFooter className="my-8 mx-4 grid grid-cols-[1fr_auto_1fr] items-center sm:my-10">
             {/*Show previous button if not on first tab */}
             {index != 0 ? (
               <Button onClick={() => previousTab()} variant="ghost" className="mr-auto">

@@ -44,10 +44,10 @@ export function Tavoite() {
 
   return (
     <CardContent>
-      <div className="flex flex-col gap-10">
+      <div className="flex flex-col gap-8 sm:gap-10">
         {/*Section 1: Laatutavoite */}
         <div className="flex flex-col gap-4">
-          <h1 className="text-xl font-semibold sm:text-2xl">Laatutavoite</h1>
+          <h1 className="text-base font-semibold sm:text-xl">Laatutavoite</h1>
           <span className="text-center text-sm">{tavoiteData.laatutavoite}</span>
           <Slider
             defaultValue={[3]}
@@ -59,12 +59,12 @@ export function Tavoite() {
               setTavoiteData({ ...tavoiteData, laatutavoite: value[0] })
             }
           />
-          <span className="text-center text-sm">{getSliderLabel(tavoiteData.laatutavoite)}</span>
+          <span className="text-center text-xs sm:text-sm">{getSliderLabel(tavoiteData.laatutavoite)}</span>
         </div>
 
         {/*Section 2: Perustelut */}
         <div className="flex flex-col gap-4">
-          <h1 className="text-xl font-semibold sm:text-2xl">Perustelut</h1>
+          <h1 className="text-base font-semibold sm:text-xl">Perustelut</h1>
           <Textarea
             className="h-50 text-xs sm:text-sm"
             placeholder="Miksi taso valittiin (pedagokiset/strategiset syyt)."
@@ -77,7 +77,7 @@ export function Tavoite() {
 
         {/*Section 3: Osallistujat */}
         <div className="flex flex-col gap-4">
-          <h1 className="text-xl font-semibold sm:text-2xl">Osallistujat</h1>
+          <h1 className="border-b pb-2 text-base font-semibold sm:text-xl">Osallistujat</h1>
 
           <div className="flex flex-col gap-4 sm:flex-row">
             {/*Date input with calendar popover*/}
@@ -126,7 +126,7 @@ export function Tavoite() {
               </InputGroup>
             </div>
 
-            <Button className="mt-auto ml-auto" onClick={() => addOsallistuja(email)}>
+            <Button className="mt-auto ml-auto text-xs sm:text-sm" onClick={() => addOsallistuja(email)}>
               Lisää osallistuja
               <Plus />
             </Button>
@@ -134,7 +134,7 @@ export function Tavoite() {
 
           {/* Map each participant to a removable badge */}
           <div className="flex min-h-20 flex-col rounded-lg border p-2 sm:h-50">
-            <ul>
+            <div>
               {tavoiteData.osallistujat.map((osallistuja) => (
                 <Badge
                   key={osallistuja}
@@ -146,7 +146,7 @@ export function Tavoite() {
                   <Minus />
                 </Badge>
               ))}
-            </ul>
+            </div>
 
             <p className="mt-auto ml-auto text-xs text-muted-foreground sm:text-sm">
               Osallistujamäärä: {tavoiteData.osallistujat.length}

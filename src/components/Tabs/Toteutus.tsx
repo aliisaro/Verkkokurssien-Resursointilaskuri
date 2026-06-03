@@ -4,7 +4,6 @@ import { ButtonGroup, ButtonGroupText } from "@/components/ui/button-group"
 import { Badge } from "@/components/ui/badge"
 import { MinusIcon, PlusIcon } from "lucide-react"
 import { Slider } from "@/components/ui/slider"
-import { Separator } from "@/components/ui/separator"
 import { useContext } from "react"
 import { CalculatorContext } from "@/contexts/CalculatorContext"
 import { calculateTuntivaikutus, calculatePerusvaikutus} from "@/utils/calculations"
@@ -18,9 +17,9 @@ export function Toteutus() {
 
   return (
     <CardContent>
-      <div className="flex flex-col gap-10">
+      <div className="flex flex-col gap-8 sm:gap-10">
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-xl bg-accent p-2 sm:p-4">
+          <div className="bg-accent rounded-md p-2 sm:p-4">
             <h1 className="text-sm font-semibold sm:text-base">Perustuntimäärä</h1>
             <p className="text-xs text-muted-foreground sm:text-sm">Voit muuttaa tätä arvoa tarpeen mukaan.</p>
 
@@ -42,7 +41,7 @@ export function Toteutus() {
             </ButtonGroup>
           </div>
 
-          <div className="rounded-xl bg-accent p-2 sm:p-4">
+          <div className="bg-accent rounded-md p-2 sm:p-4">
             <h1 className="text-sm font-semibold sm:text-base">Perusvaikutus</h1>
             <p className="text-xs text-muted-foreground sm:text-sm">Summa kaikista arvioitavista osa-alueista.</p>
             <Badge variant="green" className="mt-2 sm:mt-4">{perusvaikutus.toFixed(1)} h</Badge>
@@ -53,25 +52,28 @@ export function Toteutus() {
         <div className="flex flex-col gap-6 sm:gap-10">
           {toteutusOsaAlueet.map((item) => (
             <div key={item.pääluokka}>
-              <h1 className="mb-2 text-xl font-semibold sm:mb-4 sm:text-2xl">
-                {item.pääluokka}
-              </h1>
-
-              <Separator />
+              <h1 className="p-2 bg-accent text-base rounded-md font-semibold sm:text-xl">{item.pääluokka}</h1>  
 
               {item.osaAlueet.map((osaAlue) => (
-                <div key={osaAlue.osaAlue} className="mt-4 mb-10 flex-col gap-10 sm:mx-4">
-                  <div className="mb-2 grid gap-2 sm:mb-6 sm:grid-cols-2 sm:gap-0">
+                <div key={osaAlue.osaAlue} className="border-b last:border-b-0 pt-4 px-2 pb-8 sm:pt-6 sm:px-4">
+                  <div className="grid gap-2 mb-6">
                     <h1 className="sm:text-base">{osaAlue.osaAlue}</h1>
-                    <p className="text-xs text-muted-foreground sm:text-sm">
-                      {osaAlue.kuvaus}
-                    </p>
+                    <p className="text-xs text-muted-foreground sm:max-w-[50%] sm:text-sm">{osaAlue.kuvaus}</p>
                   </div>
 
                   <div className="flex flex-col gap-2 text-center sm:gap-4">
-                    <span className="text-center text-sm">
-                      {toteutusData.arviot[osaAlue.osaAlue]}
-                    </span>
+                    <div className="relative flex items-center justify-center mb-1">
+                      <span className="text-sm">{toteutusData.arviot[osaAlue.osaAlue]}</span>
+                      <p className="absolute right-0 text-xs text-muted-foreground">
+                        Vaikutus:{" "}
+                        {calculateTuntivaikutus(
+                          osaAlue.osaAlue === "Tavoiteltu oppimiskokemus / laatutaso"
+                          ? tavoiteData.laatutavoite
+                          : toteutusData.arviot[osaAlue.osaAlue],
+                          toteutusData.perustuntimäärä
+                        ).toFixed(1)}h
+                      </p>
+                    </div>
 
                     {/* Display slider for rating - disabled for 'Tavoiteltu oppimiskokemus / laatutaso' (inherited from previous tab) */}
                     <Slider
@@ -91,17 +93,6 @@ export function Toteutus() {
                         : (value) => setToteutusData({...toteutusData, arviot: {...toteutusData.arviot, [osaAlue.osaAlue]: value[0]}})
                       }
                     />
-
-                    {/* For 'laatutavoite' subcategory, use the value from 'laatutavoite' to calculate hourly effect. */}
-                    <span className="text-center text-sm">
-                      <Badge variant="secondary">
-                        Vaikutus:{" "}
-                        {calculateTuntivaikutus(
-                          osaAlue.osaAlue === "Tavoiteltu oppimiskokemus / laatutaso"
-                          ? tavoiteData.laatutavoite
-                          : toteutusData.arviot[osaAlue.osaAlue], toteutusData.perustuntimäärä).toFixed(1)}h
-                      </Badge>
-                    </span>
                   </div>
                 </div>
               ))}

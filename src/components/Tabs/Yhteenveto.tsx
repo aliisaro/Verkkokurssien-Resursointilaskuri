@@ -2,7 +2,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle} from "@/comp
 import { Bar, BarChart, CartesianGrid, YAxis, XAxis, LabelList, Cell } from "recharts"
 import { Pie, PieChart } from "recharts"
 import { ChartContainer, type ChartConfig } from "@/components/ui/chart"
-import { Separator } from "@/components/ui/separator"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { InfoIcon } from "lucide-react"
 import { CalculatorContext } from "@/contexts/CalculatorContext"
@@ -62,11 +61,7 @@ export function Yhteenveto() {
 
   return (
     <CardContent>
-      <div className="flex flex-col gap-4 sm:gap-8">
-        <div>
-          <h1 className="font-semibold mb-2 text-xl sm:mb-4 sm:text-2xl">Tulokset</h1>
-          <Separator/>
-        </div>
+      <div className="flex flex-col gap-8 sm:gap-10">
 
         <div className="grid gap-2 sm:grid-cols-3 sm:mx-4">
           {/*Go through the array of calculations and give each calculation a title & tooltip, highlight kokonaistuntimäärä*/}
@@ -130,17 +125,12 @@ export function Yhteenveto() {
           </CardContent>
         </Card>
 
-        <div>
-          <h1 className="mb-2 text-xl font-semibold sm:mb-4 sm:text-2xl">Jakautuminen</h1>
-          <Separator/>
-        </div>
-
         {/*Pie charts */}
         <div className="grid gap-4 sm:grid-cols-2 sm:mx-4">
           <Card className="flex flex-col shadow-lg">
             <CardHeader className="items-center">
               <CardTitle>Osa-alueet</CardTitle>
-              <CardDescription>Miten tunnit jakautuvat toteutuksen osa-alueisiin.</CardDescription>
+              <CardDescription className="text-xs sm:text-sm">Miten tunnit jakautuvat toteutuksen osa-alueisiin.</CardDescription>
             </CardHeader>
             <CardContent className="flex-1">
               <ChartContainer
@@ -159,7 +149,7 @@ export function Yhteenveto() {
                   <LabelList 
                     dataKey="label"
                     position="inside" 
-                    fontSize={12}
+                    fontSize={14}
                     fill="white"
                   />
                   </Pie>
@@ -171,7 +161,7 @@ export function Yhteenveto() {
           <Card className="flex flex-col shadow-lg">
             <CardHeader className="items-center pb-0">
               <CardTitle>Vaiheet</CardTitle>
-              <CardDescription>Miten tunnit jakautuvat toteutuksen vaiheisiin.</CardDescription>
+              <CardDescription className="text-xs sm:text-sm">Miten tunnit jakautuvat toteutuksen vaiheisiin.</CardDescription>
             </CardHeader>
             <CardContent className="flex-1 pb-0">
               <ChartContainer
@@ -190,7 +180,7 @@ export function Yhteenveto() {
                   <LabelList 
                     dataKey="label" 
                     position="inside" 
-                    fontSize={12}
+                    fontSize={14}
                     fill="white"
                   />
                   </Pie>
