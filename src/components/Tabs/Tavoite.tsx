@@ -28,6 +28,7 @@ export function Tavoite() {
   const addOsallistuja = (email: string) => {
     const emailRegex: RegExp = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
 
+     // Check email when adding a participant to the array
     if (!emailRegex.test(email)) {
       toast.error("Syötä kelvollinen sähköposti.", {
         position: "bottom-center",
@@ -44,10 +45,11 @@ export function Tavoite() {
 
   return (
     <CardContent>
-      <div className="flex flex-col gap-8 sm:gap-15">
+      <div className="flex flex-col gap-8">
         {/*Section 1: Laatutavoite */}
-        <div className="flex flex-col gap-4">
-          <h1 className="text-base font-semibold sm:text-xl">Laatutavoite</h1>
+        <h1 className="text-base font-semibold sm:text-xl">Laatutavoite</h1>
+
+        <div className="flex flex-col gap-4 sm:mx-4">
           <span className="text-center text-sm">{tavoiteData.laatutavoite}</span>
           <Slider
             defaultValue={[3]}
@@ -55,9 +57,7 @@ export function Tavoite() {
             max={5}
             step={1}
             value={[tavoiteData.laatutavoite]}
-            onValueChange={(value) =>
-              setTavoiteData({ ...tavoiteData, laatutavoite: value[0] })
-            }
+            onValueChange={(value) => setTavoiteData({ ...tavoiteData, laatutavoite: value[0] })}
           />
           <span className="text-center text-xs sm:text-sm">{getSliderLabel(tavoiteData.laatutavoite)}</span>
         </div>
@@ -65,21 +65,21 @@ export function Tavoite() {
         {/*Section 2: Perustelut */}
         <div className="flex flex-col gap-4">
           <h1 className="text-base font-semibold sm:text-xl">Perustelut</h1>
-          <Textarea
-            className="h-50 text-xs sm:text-sm"
-            placeholder="Miksi taso valittiin (pedagokiset/strategiset syyt)."
-            value={[tavoiteData.perustelut]}
-            onChange={(e) =>
-              setTavoiteData({ ...tavoiteData, perustelut: e.target.value })
-            }
-          ></Textarea>
+          <div className="sm:mx-4">
+            <Textarea
+              className="h-50 text-xs sm:text-sm"
+              placeholder="Miksi taso valittiin (pedagokiset/strategiset syyt)."
+              value={[tavoiteData.perustelut]}
+              onChange={(e) => setTavoiteData({ ...tavoiteData, perustelut: e.target.value })}
+            ></Textarea>
+          </div>
         </div>
 
         {/*Section 3: Osallistujat */}
         <div className="flex flex-col gap-4">
           <h1 className="border-b pb-2 text-base font-semibold sm:text-xl">Osallistujat</h1>
 
-          <div className="flex flex-col gap-4 sm:flex-row">
+          <div className="flex flex-col gap-4 sm:mx-4 sm:flex-row">
             {/*Date input with calendar popover*/}
             <div className="flex flex-col gap-2">
               <Label>Päivämäärä</Label>
@@ -100,9 +100,7 @@ export function Tavoite() {
                   <Calendar
                     mode="single"
                     selected={tavoiteData.päivämäärä}
-                    onSelect={(date) =>
-                      setTavoiteData({ ...tavoiteData, päivämäärä: date })
-                    }
+                    onSelect={(date) => setTavoiteData({ ...tavoiteData, päivämäärä: date })}
                     defaultMonth={tavoiteData.päivämäärä}
                     locale={fi}
                   />
@@ -133,7 +131,7 @@ export function Tavoite() {
           </div>
 
           {/* Map each participant to a removable badge */}
-          <div className="flex min-h-20 flex-col rounded-lg border p-2 sm:h-50">
+          <div className="flex flex-col rounded-md shadow-xs border p-2 mb-2 h-40 sm:h-50 sm:mx-4">
             <div>
               {tavoiteData.osallistujat.map((osallistuja) => (
                 <Badge

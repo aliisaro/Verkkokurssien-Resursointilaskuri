@@ -19,6 +19,25 @@ export interface SkaalausData {
   arviot: Record<string, number>
 }
 
+// One row in a calculation distribution list
+export interface JakaumaRivi {
+  otsikko: string
+  arvo: number
+}
+
+// Shared calculated values
+export interface Calculations {
+  perusvaikutus: number
+  keskiarvo: number
+  skaalauskerroin: number
+  kokonaistuntimäärä: number
+  minimi: number
+  maksimi: number
+  sijoittuminenMinMaxVälillä: number
+  jakautuminenPääluokkiin: JakaumaRivi[]
+  jakautuminenVaiheisiin: JakaumaRivi[]
+}
+
 // All data and update functions available through the context
 export type CalculatorContextType = {
   tavoiteData: TavoiteData
@@ -27,6 +46,7 @@ export type CalculatorContextType = {
   setToteutusData: (data: ToteutusData) => void
   skaalausData: SkaalausData
   setSkaalausData: (data: SkaalausData) => void
+  calculations: Calculations
 }
 
 // Shared context for the calculator

@@ -16,7 +16,7 @@ export function Navbar() {
   ]
 
   return (
-    <div className="sm:mb-20 mb-10 flex w-full max-w-4xl flex-row items-center gap-20">
+    <div className="mb-6 flex w-full max-w-4xl flex-row items-center gap-20 sm:mb-15">
       <div className="h-20 w-20 overflow-hidden rounded-full shadow-md">
         <img src={metropolia} alt="Metropolia logo" />
       </div>

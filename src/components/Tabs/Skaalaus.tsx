@@ -2,25 +2,36 @@ import { CardContent } from "@/components/ui/card"
 import { Slider } from "@/components/ui/slider"
 import { Badge } from "@/components/ui/badge"
 import { CalculatorContext } from "@/contexts/CalculatorContext"
-import { calculateSkaalauskerroin, calculateKeskiarvo } from "@/utils/calculations"
 import { skaalaustekijät } from "@/data/skaalausTekijätData"
 import { useContext } from "react"
 
 export function Skaalaus() {
-  const { skaalausData, setSkaalausData } = useContext(CalculatorContext)!
-
-  const keskiarvo = calculateKeskiarvo(Object.values(skaalausData.arviot))
-  const skaalauskerroin = calculateSkaalauskerroin(keskiarvo)
+  const { skaalausData, setSkaalausData, calculations } = useContext(CalculatorContext)!
 
   return (
     <CardContent>
       <div className="flex flex-col gap-4">
         <div className="flex flex-col">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 border-b pb-2">
-            <h1 className="text-base font-semibold sm:text-xl">Tehokkuustekijät</h1>
-            <div className="flex items-center gap-3">
-              <span className="text-xs sm:text-sm text-muted-foreground">Keskiarvo <Badge variant="green">{keskiarvo.toFixed(1)}</Badge></span>
-              <span className="text-xs sm:text-sm text-muted-foreground">Skaalauskerroin <Badge variant="green">{skaalauskerroin.toFixed(2)}</Badge></span>
+          <div className="grid gap-3 rounded-xl border bg-card p-3 shadow-xs sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-center sm:p-4">
+            <div className="space-y-1">
+              <h1 className="text-base font-semibold sm:text-xl">Skaalaustekijät</h1>
+              <p className="text-xs text-muted-foreground sm:text-sm">Arvioi tekijöitä, jotka vaikuttavat työn tehokkuuteen.</p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2 sm:col-start-2 sm:col-end-4 sm:row-start-1">
+              <div className="rounded-lg bg-accent px-3 py-2 text-center w-full sm:w-25">
+                <div className="flex items-center justify-between sm:flex-col sm:gap-2">
+                  <p className="text-sm font-semibold">Keskiarvo</p>
+                  <Badge variant="green">{calculations.keskiarvo.toFixed(1)}</Badge>
+                </div>
+              </div>
+
+              <div className="rounded-lg bg-accent px-3 py-2 text-center w-full sm:w-25">
+                <div className="flex items-center justify-between sm:flex-col sm:gap-2">
+                  <p className="text-sm font-semibold">Kerroin</p>
+                  <Badge variant="green">{calculations.skaalauskerroin.toFixed(2)}</Badge>
+                </div>
+              </div>
             </div>
           </div>
           

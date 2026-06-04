@@ -2,48 +2,38 @@ import { CardContent } from  "@/components/ui/card"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { InfoIcon } from "lucide-react"
 import { CalculatorContext } from "@/contexts/CalculatorContext"
-import * as calculations from "@/utils/calculations"
 import { useContext } from "react"
-import { toteutusOsaAlueet } from "@/data/osaAlueetData"
 import { MinMaxBarChart } from "@/components/MinMaxBarChart"
 import { PääluokatPieChart } from "@/components/PääluokatPieChart"
 import { VaiheetPieChart } from "@/components/VaiheetPieChart"
 import { type ChartConfig } from "@/components/ui/chart"
 
 export function Yhteenveto() {
-  const { toteutusData, skaalausData } = useContext(CalculatorContext)!
-
-  const perusvaikutus = calculations.calculatePerusvaikutus(Object.values(toteutusData.arviot), toteutusData.perustuntimäärä)
-  const keskiarvo = calculations.calculateKeskiarvo(Object.values(skaalausData.arviot))
-  const skaalauskerroin = calculations.calculateSkaalauskerroin(keskiarvo)
-  const kokonaistuntimäärä = calculations.calculateKokonaistunnit(skaalauskerroin, perusvaikutus)
-  const minimi = calculations.calculateMinTunnit(Object.keys(toteutusData.arviot).length, toteutusData.perustuntimäärä)
-  const maksimi = calculations.calculateMaxTunnit(Object.keys(toteutusData.arviot).length, toteutusData.perustuntimäärä)
-
-  const jakautuminenPääluokkiin = calculations.calculateJakautuminenPääluokkiin(toteutusData.arviot, toteutusData.perustuntimäärä, toteutusOsaAlueet)
-  const jakautuminenVaiheisiin = calculations.calculateJakautuminenVaiheisiin(kokonaistuntimäärä)
+  const { calculations } = useContext(CalculatorContext)!
 
   const calculationsArray = [
-    {otsikko: "Kokonaistuntimäärä", lasku: `${kokonaistuntimäärä.toFixed(2)} h`, kaava: "Perusvaikutus * skaalauskerroin"},
-    {otsikko: "Perusvaikutus", lasku: `${perusvaikutus.toFixed(2)} h`, kaava: "Summa kaikista arvioitavista osa-alueista."},
-    {otsikko: "Skaalauskerroin", lasku: skaalauskerroin.toFixed(2), kaava: "1 - ((KESKIARVO - 3) × 0.15)."},
+    {otsikko: "Kokonaistuntimäärä arvio", lasku: `${calculations.kokonaistuntimäärä.toFixed(2)} h`, kaava: "Perusvaikutus * skaalauskerroin"},
+    {otsikko: "Perusvaikutus", lasku: `${calculations.perusvaikutus.toFixed(2)} h`, kaava: "Summa kaikista arvioitavista osa-alueista."},
+    {otsikko: "Skaalauskerroin", lasku: calculations.skaalauskerroin.toFixed(2), kaava: "1 - ((KESKIARVO - 3) × 0.15)."},
   ]
 
   const barChartData = [
-    { otsikko: "Minimi", tuntimäärä: minimi, kuvaus: "Kaikki arviot 1 ja skaalauskeskiarvo 5 → kerroin 0.7." },
-    { otsikko: "Nykyinen", tuntimäärä: kokonaistuntimäärä, kuvaus: "Nykyinen arvio" },
-    { otsikko: "Maksimi", tuntimäärä: maksimi, kuvaus: "Kaikki arviot 5 ja skaalauskeskiarvo 1 → kerroin 1.3." },
+    { otsikko: "Minimi", tuntimäärä: calculations.minimi, kuvaus: "Kaikki arviot 1 ja skaalauskeskiarvo 5 → kerroin 0.7." },
+    { otsikko: "Nykyinen", tuntimäärä: calculations.kokonaistuntimäärä, kuvaus: "Nykyinen arvio" },
+    { otsikko: "Maksimi", tuntimäärä: calculations.maksimi, kuvaus: "Kaikki arviot 5 ja skaalauskeskiarvo 1 → kerroin 1.3." },
   ]
 
+  const jakautuminenPääluokkiin = calculations.jakautuminenPääluokkiin
   const pääluokatChartData = jakautuminenPääluokkiin.map((item, index) => ({
-    name: item.otsikko,
+    title: item.otsikko,
     value: item.arvo,
     label: `${item.otsikko} (${item.arvo.toFixed(0)}h)`,
     fill: `var(--chart-${index + 1})`
   }))
 
+  const jakautuminenVaiheisiin = calculations.jakautuminenVaiheisiin
   const vaiheetChartData = jakautuminenVaiheisiin.map((item, index) => ({
-    name: item.otsikko,
+    title: item.otsikko,
     value: item.arvo,
     label: `${item.otsikko} (${item.arvo.toFixed(0)}h)`,
     fill: `var(--chart-${index + 1})`
@@ -60,15 +50,16 @@ export function Yhteenveto() {
     <CardContent>
       <div className="flex flex-col gap-4">
 
-      <div className="grid grid-cols-2 gap-2 sm:mx-4">
-        {/* Kokonaistuntimäärä large left */}
-        <div className="flex flex-col justify-between bg-linear-to-r from-chart-2 to-chart-3 text-white rounded-md p-4">
-          <h1 className="text-sm sm:text-base">{calculationsArray[0].otsikko}</h1>
-          <div className="flex flex-row gap-2 items-center">
-            <h1 className="text-2xl sm:text-3xl font-medium">{calculationsArray[0].lasku}</h1>
+      <div className="grid grid-cols-1 gap-3 sm:mx-4 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+        <div className="rounded-xl bg-linear-to-r from-chart-2 to-chart-3 p-4 text-white shadow-xs">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <h1 className="text-sm font-semibold sm:text-base">{calculationsArray[0].otsikko}</h1>
+              <p className="mt-1 text-2xl font-semibold sm:text-3xl">{calculationsArray[0].lasku}</p>
+            </div>
             <Tooltip>
               <TooltipTrigger asChild>
-                <button type="button" className="inline-flex items-center text-white hover:text-gray-200" aria-label="Kuvaus/kaava">
+                <button type="button" className="inline-flex items-center text-white/80 hover:text-white">
                   <InfoIcon size={20} className="shrink-0" />
                 </button>
               </TooltipTrigger>
@@ -77,13 +68,14 @@ export function Yhteenveto() {
           </div>
         </div>
 
-        {/* Perusvaikutus and Skaalauskerroin stacked right */}
         <div className="flex flex-col gap-2">
           {calculationsArray.slice(1, 3).map((item) => (
-            <div key={item.otsikko} className="flex flex-row justify-between bg-accent rounded-md p-2 flex-1">
-              <h1 className="text-xs sm:text-sm">{item.otsikko}</h1>
+            <div key={item.otsikko} className="flex flex-1 flex-row items-end justify-between rounded-xl border bg-card p-3 shadow-xs">
+              <div>
+                <h1 className="text-sm font-semibold sm:text-base">{item.otsikko}</h1>
+              </div>
               <div className="flex flex-row gap-2 items-center">
-                <h1 className="text-xs sm:text-sm">{item.lasku}</h1>
+                <h1 className="text-sm font-medium sm:text-base">{item.lasku}</h1>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <button type="button" className="inline-flex items-center text-muted-foreground hover:text-foreground" aria-label="Kuvaus/kaava">
@@ -102,7 +94,7 @@ export function Yhteenveto() {
       <MinMaxBarChart barChartData={barChartData} chartConfig={chartConfig} />
 
       {/*Pie charts */}
-      <div className="grid gap-4 sm:grid-cols-2 sm:mx-4">
+      <div className="grid gap-4 sm:grid-cols-2 mb-2 sm:mx-4">
         <PääluokatPieChart pieChartData={pääluokatChartData} chartConfig={chartConfig} />
         <VaiheetPieChart pieChartData={vaiheetChartData} chartConfig={chartConfig} />
       </div>

@@ -100,9 +100,9 @@ export function calculateJakautuminenPääluokkiin(arviot: Record<string, number
 
 // Calculate how total hours are divided into stages of the teaching period
 export function calculateJakautuminenVaiheisiin(kokonaistunnit: number) {
-  let ennen = 0.4 * kokonaistunnit
-  let aikana = 0.5 * kokonaistunnit
-  let jälkeen = 0.1 * kokonaistunnit
+  let ennen = 0.4 * kokonaistunnit   // 40%
+  let aikana = 0.5 * kokonaistunnit  // 50%
+  let jälkeen = 0.1 * kokonaistunnit // 10%
 
   let vaiheet = [
     {otsikko: "Ennen", arvo: ennen},

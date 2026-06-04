@@ -3,13 +3,13 @@ import { Pie, PieChart, LabelList } from "recharts"
 import { ChartContainer, type ChartConfig } from "@/components/ui/chart"
 
 interface pieChartProps {
-  pieChartData: { name: string; value: number; label: string }[]
+  pieChartData: { title: string; value: number; label: string }[]
   chartConfig: ChartConfig
 }
 
 export function PääluokatPieChart({pieChartData, chartConfig}: pieChartProps) {
   return (
-    <Card className="flex flex-col shadow-lg">
+    <Card className="flex flex-col shadow-md">
       <CardHeader className="items-center">
         <CardTitle>Pääluokat</CardTitle>
         <CardDescription className="text-xs sm:text-sm">Miten tunnit jakautuvat toteutuksen pääluokkiin.</CardDescription>
