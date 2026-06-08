@@ -1,7 +1,6 @@
 import { CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { ButtonGroup, ButtonGroupText } from "@/components/ui/button-group"
-import { Badge } from "@/components/ui/badge"
 import { MinusIcon, PlusIcon } from "lucide-react"
 import { Slider } from "@/components/ui/slider"
 import { useContext } from "react"
@@ -10,44 +9,32 @@ import { toteutusOsaAlueet } from "@/data/osaAlueetData"
 import { calculateTuntivaikutus } from "@/utils/calculations"
 
 export function Toteutus() {
-  const { toteutusData, setToteutusData, tavoiteData, calculations } = useContext(CalculatorContext)!
+  const { toteutusData, setToteutusData, tavoiteData } = useContext(CalculatorContext)!
 
   return (
     <CardContent>
       <div className="flex flex-col gap-8">
-        <div className="grid gap-3 rounded-xl border bg-card p-3 shadow-xs sm:grid-cols-[minmax(0,1.3fr)_minmax(0,0.9fr)] sm:p-4">
-          <div className="space-y-3">
-            <div className="space-y-1">
-              <h1 className="text-base font-semibold sm:text-xl">Perustuntimäärä</h1>
-              <p className="text-xs text-muted-foreground sm:text-sm">Voit muuttaa tätä arvoa tarpeen mukaan.</p>
-            </div>
-
-            <ButtonGroup className="w-full">
-              <ButtonGroupText className="w-full justify-center bg-card sm:w-50">{`${toteutusData.perustuntimäärä} h`}</ButtonGroupText>
-              <Button
-                variant="outline"
-                onClick={() => {setToteutusData({...toteutusData, perustuntimäärä: toteutusData.perustuntimäärä - 1})}}
-              >
-                <MinusIcon className="size-4" />
-              </Button>
-              <Button
-                variant="outline"
-                onClick={() => {setToteutusData({...toteutusData, perustuntimäärä: toteutusData.perustuntimäärä + 1})}}
-              >
-                <PlusIcon className="size-4" />
-              </Button>
-            </ButtonGroup>
+        <div className="grid rounded-xl border bg-card p-3 shadow-xs sm:grid-cols-2 sm:p-4 sm:w-[65%]">
+          <div className="space-y-1 mb-2">
+            <h1 className="text-base font-semibold sm:text-xl">Perustuntimäärä</h1>
+            <p className="text-xs text-muted-foreground sm:text-sm">Voit muuttaa tätä arvoa tarpeen mukaan.</p>
           </div>
 
-          <div className="rounded-lg bg-accent p-3 sm:p-4">
-            <div className="flex items-end justify-between gap-3">
-              <div>
-                <h2 className="text-sm font-semibold sm:text-base">Perusvaikutus</h2>
-                <p className="text-xs text-muted-foreground sm:text-sm">Summa kaikista arvioitavista osa-alueista.</p>
-              </div>
-              <Badge variant="green" className="shrink-0">{calculations.perusvaikutus.toFixed(1)} h</Badge>
-            </div>
-          </div>
+          <ButtonGroup className="w-full justify-end my-auto">
+            <ButtonGroupText className="w-full justify-center bg-card sm:w-30">{`${toteutusData.perustuntimäärä} h`}</ButtonGroupText>
+            <Button
+              variant="outline"
+              onClick={() => {setToteutusData({...toteutusData, perustuntimäärä: toteutusData.perustuntimäärä - 1})}}
+            >
+              <MinusIcon className="size-4" />
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => {setToteutusData({...toteutusData, perustuntimäärä: toteutusData.perustuntimäärä + 1})}}
+            >
+              <PlusIcon className="size-4" />
+            </Button>
+          </ButtonGroup>
         </div>
 
         <div className="flex flex-col gap-6 sm:gap-10">

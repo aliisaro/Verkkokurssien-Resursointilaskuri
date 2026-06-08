@@ -51,7 +51,7 @@ export function Yhteenveto() {
       <div className="flex flex-col gap-4">
 
       <div className="grid grid-cols-1 gap-3 sm:mx-4 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-        <div className="rounded-xl bg-linear-to-r from-chart-2 to-chart-3 p-4 text-white shadow-xs">
+        <div className="rounded-xl bg-linear-to-r from-chart-2 to-[#4e8a85] p-4 text-white shadow-xs">
           <div className="flex items-start justify-between gap-3">
             <div>
               <h1 className="text-sm font-semibold sm:text-base">{calculationsArray[0].otsikko}</h1>

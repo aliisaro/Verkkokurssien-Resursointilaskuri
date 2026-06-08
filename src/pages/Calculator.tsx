@@ -2,6 +2,7 @@ import { Card, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Progress } from "@/components/ui/progress"
 import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
 import { Tavoite } from "@/components/Tabs/Tavoite"
 import { Toteutus } from "@/components/Tabs/Toteutus"
 import { Skaalaus } from "@/components/Tabs/Skaalaus"
@@ -11,17 +12,12 @@ import { ArrowLeft, ArrowRight } from "lucide-react"
 import { skaalaustekijät } from "@/data/skaalausTekijätData"
 import { toteutusOsaAlueet } from "@/data/osaAlueetData"
 import * as calculations from "@/utils/calculations"
-import {
-  CalculatorContext,
-  type TavoiteData,
-  type ToteutusData,
-  type SkaalausData,
-} from "@/contexts/CalculatorContext"
+import { CalculatorContext, type TavoiteData, type ToteutusData, type SkaalausData} from "@/contexts/CalculatorContext"
 
 export function Calculator() {
   const [currentTab, setCurrentTab] = useState("Tavoite")
-  const showSummarySidebar =
-    currentTab !== "Tavoite" && currentTab !== "Yhteenveto"
+
+  const showSummarySidebar =currentTab !== "Tavoite" && currentTab !== "Yhteenveto"
 
   const navigationSteps = [
     { value: "Tavoite", label: "Tavoite", number: "1" },
@@ -78,18 +74,15 @@ export function Calculator() {
   })
 
   // Calculations
-  const arviotWithLaatutavoite = {
-    ...toteutusData.arviot,
-    "Tavoiteltu oppimiskokemus / laatutaso": tavoiteData.laatutavoite,
-  }
-  const perusvaikutus = calculations.calculatePerusvaikutus(Object.values(arviotWithLaatutavoite),toteutusData.perustuntimäärä)
+  const arviotWithLaatutavoite = {...toteutusData.arviot, "Tavoiteltu oppimiskokemus / laatutaso": tavoiteData.laatutavoite,}
+  const perusvaikutus = calculations.calculatePerusvaikutus(Object.values(arviotWithLaatutavoite), toteutusData.perustuntimäärä)
   const keskiarvo = calculations.calculateKeskiarvo(Object.values(skaalausData.arviot))
   const skaalauskerroin = calculations.calculateSkaalauskerroin(keskiarvo)
-  const kokonaistuntimäärä = calculations.calculateKokonaistunnit(skaalauskerroin,perusvaikutus)
-  const minimi = calculations.calculateMinTunnit(Object.keys(toteutusData.arviot).length,toteutusData.perustuntimäärä)
+  const kokonaistuntimäärä = calculations.calculateKokonaistunnit(skaalauskerroin, perusvaikutus)
+  const minimi = calculations.calculateMinTunnit(Object.keys(toteutusData.arviot).length, toteutusData.perustuntimäärä)
   const maksimi = calculations.calculateMaxTunnit(Object.keys(toteutusData.arviot).length,toteutusData.perustuntimäärä)
-  const sijoittuminenMinMaxVälillä = calculations.calculateMinMaxVälillä(minimi,maksimi,kokonaistuntimäärä)
-  const jakautuminenPääluokkiin = calculations.calculateJakautuminenPääluokkiin(arviotWithLaatutavoite,toteutusData.perustuntimäärä,toteutusOsaAlueet)
+  const sijoittuminenMinMaxVälillä = calculations.calculateMinMaxVälillä(minimi, maksimi, kokonaistuntimäärä)
+  const jakautuminenPääluokkiin = calculations.calculateJakautuminenPääluokkiin(arviotWithLaatutavoite, toteutusData.perustuntimäärä, toteutusOsaAlueet)
   const jakautuminenVaiheisiin = calculations.calculateJakautuminenVaiheisiin(kokonaistuntimäärä)
 
   const calculationValues = {
@@ -118,19 +111,18 @@ export function Calculator() {
     >
       <div className="mx-auto grid w-full max-w-[calc(80rem)] gap-4 xl:grid-cols-[9rem_minmax(0,1fr)_9rem] xl:items-start">
         <div className="hidden xl:block" />
-
-        <Card className="flex h-[calc(100vh-10rem)] w-full max-w-4xl flex-col gap-4 overflow-hidden p-0 sm:h-auto sm:gap-6 xl:max-w-none">
-          <CardHeader className="m-2 mb-0 shrink-0 rounded-md bg-muted-foreground p-2">
-            <div className="flex items-center justify-between gap-2">
-              <CardTitle className="text-xl text-white sm:text-3xl">{currentTab}</CardTitle>
-              {/* Show current total hours if not on first or last tab */}
-              {showSummarySidebar && (
-                <div className="flex items-center rounded-full bg-white/12 px-3 py-1 text-xs font-medium text-white xl:hidden">
-                  Tuntiarvio {kokonaistuntimäärä.toFixed(2)}h
-                </div>
-              )}
-            </div>
-          </CardHeader>
+          <Card className="flex h-[calc(100vh-10rem)] w-full max-w-4xl flex-col gap-4 overflow-hidden p-0 sm:h-auto sm:gap-6 xl:max-w-none">
+            <CardHeader className="m-2 mb-0 shrink-0 rounded-md bg-muted-foreground p-2">
+              <div className="flex items-center justify-between gap-2">
+                <CardTitle className="text-xl text-white sm:text-3xl">{currentTab}</CardTitle>
+                {/* Show current total hours if not on first or last tab */}
+                {showSummarySidebar && (
+                  <div className="flex items-center rounded-full bg-white/12 px-3 py-1 text-xs font-medium text-white xl:hidden">
+                    Tuntiarvio {kokonaistuntimäärä.toFixed(2)}h
+                  </div>
+                )}
+              </div>
+            </CardHeader>
 
           <Tabs
             defaultValue="Tavoite"
@@ -165,13 +157,11 @@ export function Calculator() {
                 {navigationSteps.map((step) => (
                   <TabsTrigger
                     key={step.value}
-                    className="min-w-8 px-2 data-active:bg-card md:min-w-20 md:px-3"
+                    className="min-w-8 px-2 md:min-w-20 md:px-3 data-active:bg-card"
                     value={step.value}
                   >
                     <span className="flex flex-col items-center gap-0.5 leading-none">
-                      <span className="text-[10px] font-medium text-muted-foreground">
-                        {step.number}
-                      </span>
+                      <span className="text-[10px] font-medium text-muted-foreground">{step.number}</span>
                       <span className="hidden text-xs lg:block">{step.label}</span>
                     </span>
                   </TabsTrigger>
@@ -195,23 +185,41 @@ export function Calculator() {
           </Tabs>
         </Card>
 
-        <div className="sticky top-4 hidden w-36 self-start xl:block">
+        <div className="sticky top-4 hidden w-48 self-start xl:block">
           {/* Desktop sticky summary sidebar for hour estimate */}
           {showSummarySidebar && (
-            <Card className="items-center gap-2 p-3 text-center">
-              <div className="text-sm font-medium text-foreground">Tuntiarvio</div>
-              <div className="text-2xl font-semibold text-foreground">{kokonaistuntimäärä.toFixed(2)}h</div>
+            <Card className="gap-3 p-3">
+              <div className="text-center text-sm font-medium text-foreground">Tuntiarvio</div>
+              <div className="text-center text-2xl font-semibold text-foreground">{kokonaistuntimäärä.toFixed(2)}h</div>
 
-              <span className="text-xs text-muted-foreground">{maksimi.toFixed(1)}h</span>
+              <div className="flex flex-col items-center gap-1">
+                <span className="text-xs text-muted-foreground">{maksimi.toFixed(1)}h</span>
 
-              <div className="relative flex h-28 w-4 items-center justify-center">
-                <Progress
-                  value={sijoittuminenMinMaxVälillä}
-                  className="absolute h-2 w-28 -rotate-90 fill-chart-3"
-                />
+                <div className="relative flex h-28 w-4 items-center justify-center">
+                  <Progress
+                    value={sijoittuminenMinMaxVälillä}
+                    className="absolute h-2 w-28 -rotate-90 fill-chart-3"
+                  />
+                </div>
+
+                <span className="text-xs text-muted-foreground">{minimi.toFixed(1)}h</span>
               </div>
 
-              <span className="text-xs text-muted-foreground">{minimi.toFixed(1)}h</span>
+              <div className="h-px w-full bg-border" />
+
+              <div className="space-y-2 rounded-md bg-accent p-2">
+                <div className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Laskennan arvot</div>
+
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-medium">Perusvaikutus</span>
+                  <Badge variant="green" className="shrink-0">{perusvaikutus.toFixed(1)} h</Badge>
+                </div>
+
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-medium">Skaalauskerroin</span>
+                  <Badge variant="green" className="shrink-0">{skaalauskerroin.toFixed(2)}</Badge>
+                </div>
+              </div>
             </Card>
           )}
         </div>
