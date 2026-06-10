@@ -17,7 +17,7 @@ import { CalculatorContext, type TavoiteData, type ToteutusData, type SkaalausDa
 export function Calculator() {
   const [currentTab, setCurrentTab] = useState("Tavoite")
 
-  const showSummarySidebar =currentTab !== "Tavoite" && currentTab !== "Yhteenveto"
+  const showSummarySidebar = currentTab !== "Tavoite" && currentTab !== "Yhteenveto"
 
   const navigationSteps = [
     { value: "Tavoite", label: "Tavoite", number: "1" },
@@ -144,6 +144,7 @@ export function Calculator() {
                 <Button
                   onClick={() => previousTab()}
                   variant="ghost"
+                  aria-label="Siirry edelliseen osioon"
                   className="mr-auto bg-accent lg:bg-transparent"
                 >
                   <ArrowLeft />
@@ -173,6 +174,7 @@ export function Calculator() {
                 <Button
                   onClick={() => nextTab()}
                   variant="ghost"
+                  aria-label="Siirry seuraavaan osioon"
                   className="ml-auto bg-accent lg:bg-transparent"
                 >
                   <span className="hidden lg:block">Siirry seuraavaan osioon</span>

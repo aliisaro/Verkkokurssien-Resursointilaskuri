@@ -6,14 +6,15 @@ export function ModeToggle() {
   const { setTheme, theme } = useTheme()
   return (
     <Button
+      aria-label="Vaihda teema"
       onClick={() =>
         setTheme(theme === "light" ? "dark" : "light")
       }
     >
       {useTheme().theme === "dark" ? (
-        <Moon className="h-4 w-4" />
-      ) : (
         <Sun className="h-4 w-4" />
+      ) : (
+        <Moon className="h-4 w-4" />
       )}
     </Button>
   )

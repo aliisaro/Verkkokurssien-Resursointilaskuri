@@ -59,7 +59,7 @@ export function Yhteenveto() {
             </div>
             <Tooltip>
               <TooltipTrigger asChild>
-                <button type="button" className="inline-flex items-center text-white/80 hover:text-white">
+                <button type="button" className="inline-flex items-center text-white/80 hover:text-white" aria-label="Näytä kokonaistuntimäärän kaava">
                   <InfoIcon size={20} className="shrink-0" />
                 </button>
               </TooltipTrigger>

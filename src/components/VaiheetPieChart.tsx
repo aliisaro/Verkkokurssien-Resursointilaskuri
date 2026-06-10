@@ -17,6 +17,7 @@ export function VaiheetPieChart({ pieChartData, chartConfig }: pieChartProps) {
       <CardContent className="flex-1">
         <ChartContainer
           config={chartConfig}
+          aria-label="Piirakkakaavio tuntien jakautumisesta vaiheisiin"
           className="mx-auto h-60 w-full sm:h-80"
         >
           <PieChart>
@@ -31,7 +32,7 @@ export function VaiheetPieChart({ pieChartData, chartConfig }: pieChartProps) {
               <LabelList
                 dataKey="label"
                 position="inside"
-                fontSize={14}
+                fontSize={13}
                 fill="white"
               />
             </Pie>

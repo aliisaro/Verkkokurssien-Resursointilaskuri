@@ -32,6 +32,7 @@ export function Skaalaus() {
                 <span className="text-center text-sm">{skaalausData.arviot[item.skaalaustekijä]}</span>
 
                 <Slider
+                  aria-label={item.skaalaustekijä}
                   defaultValue={[3]}
                   min={1}
                   max={5}

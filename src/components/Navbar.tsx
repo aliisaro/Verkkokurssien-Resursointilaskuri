@@ -23,24 +23,30 @@ export function Navbar() {
 
       <NavigationMenu className="h-14 max-w-full sm:justify-end justify-between rounded-lg border border-[--border] bg-card px-2 shadow-md">
         <NavigationMenuList className="gap-2 mr-2">
-          {/*Hidden menu*/}
+          {/* Hidden menu */}
           <NavigationMenuItem className="block sm:hidden">
             <NavigationMenuTrigger className="m-0">Menu</NavigationMenuTrigger>
-
             <NavigationMenuContent>
-              {navItems.map((item) => (
-                <NavigationMenuLink ><Link to={item.link}>{item.title}</Link></NavigationMenuLink>
-              ))}
+              <ul>
+                {navItems.map((item) => (
+                  <li key={item.link}>
+                    <NavigationMenuLink asChild>
+                      <Link to={item.link}>{item.title}</Link>
+                    </NavigationMenuLink>
+                  </li>
+                ))}
+              </ul>
             </NavigationMenuContent>
           </NavigationMenuItem>
 
-          {/*Desktop menu*/}
+          {/* Desktop menu */}
           {navItems.map((item) => (
-            <NavigationMenuItem asChild className="hidden text-lg sm:block">
-              <NavigationMenuLink><Link to={item.link}>{item.title}</Link></NavigationMenuLink>
+            <NavigationMenuItem key={item.link} className="hidden text-lg sm:block">
+              <NavigationMenuLink asChild>
+                <Link to={item.link}>{item.title}</Link>
+              </NavigationMenuLink>
             </NavigationMenuItem>
           ))}
-
         </NavigationMenuList>
 
         <ModeToggle />
