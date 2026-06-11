@@ -1,9 +1,9 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle} from "@/components/ui/card"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Pie, PieChart, LabelList } from "recharts"
-import { ChartContainer, type ChartConfig } from "@/components/ui/chart"
+import { ChartContainer, ChartLegend, ChartLegendContent, type ChartConfig } from "@/components/ui/chart"
 
 interface pieChartProps {
-  pieChartData: { title: string; value: number; label: string }[]
+  pieChartData: { otsikko: string; arvo: number; osuus: number }[]
   chartConfig: ChartConfig
 }
 
@@ -21,21 +21,28 @@ export function PääluokatPieChart({pieChartData, chartConfig}: pieChartProps) 
           className="mx-auto h-60 w-full sm:h-80"
         >
           <PieChart>
+            
             <Pie
               data={pieChartData}
-              dataKey="value"
-              nameKey="name"
+              dataKey="arvo"
+              nameKey="otsikko"
               cx="50%"
               cy="50%"
               outerRadius="100%"
             >
               <LabelList
-                dataKey="label"
+                dataKey={(entry: { arvo: number; osuus: number }) =>
+                  `${Math.round(entry.arvo)} h (${Math.round(entry.osuus)}%)`
+                }
                 position="inside"
                 fontSize={13}
                 fill="white"
               />
             </Pie>
+            <ChartLegend
+              content={<ChartLegendContent nameKey="otsikko" />}
+              className="-translate-y-2 flex-wrap gap-2 *:basis-1/4 *:justify-center"
+            />
           </PieChart>
         </ChartContainer>
       </CardContent>

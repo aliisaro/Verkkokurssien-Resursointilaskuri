@@ -7,7 +7,7 @@ import { Tavoite } from "@/components/Tabs/Tavoite"
 import { Toteutus } from "@/components/Tabs/Toteutus"
 import { Skaalaus } from "@/components/Tabs/Skaalaus"
 import { Yhteenveto } from "@/components/Tabs/Yhteenveto"
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { ArrowLeft, ArrowRight } from "lucide-react"
 import { skaalaustekijät } from "@/data/skaalausTekijätData"
 import { toteutusOsaAlueet } from "@/data/osaAlueetData"
@@ -16,6 +16,7 @@ import { CalculatorContext, type TavoiteData, type ToteutusData, type SkaalausDa
 
 export function Calculator() {
   const [currentTab, setCurrentTab] = useState("Tavoite")
+  const tabScrollContainerRef = useRef<HTMLDivElement>(null)
 
   const showSummarySidebar = currentTab !== "Tavoite" && currentTab !== "Yhteenveto"
 
@@ -30,10 +31,16 @@ export function Calculator() {
 
   let index = navigationList.indexOf(currentTab)
 
-  // Scroll to top when changing tab
   function changeTab(value: string) {
     setCurrentTab(value)
-    window.scrollTo({ top: 0, behavior: "smooth" })
+
+    // Scroll both the local tab container and the page to the top.
+    requestAnimationFrame(() => {
+      tabScrollContainerRef.current?.scrollTo({ top: 0, behavior: "smooth" })
+      window.scrollTo({ top: 0, behavior: "smooth" })
+      document.documentElement.scrollTo({ top: 0, behavior: "smooth" })
+      document.body.scrollTo({ top: 0, behavior: "smooth" })
+    })
   }
 
   function nextTab() {
@@ -130,7 +137,7 @@ export function Calculator() {
             onValueChange={changeTab}
             className="flex min-h-0 flex-1 flex-col"
           >
-            <div className="min-h-0 flex-1 overflow-y-auto">
+            <div ref={tabScrollContainerRef} className="min-h-0 flex-1 overflow-y-auto">
               {/*Imported tab components */}
               <TabsContent value="Tavoite"><Tavoite /></TabsContent>
               <TabsContent value="Toteutus"><Toteutus /></TabsContent>
@@ -160,6 +167,7 @@ export function Calculator() {
                     key={step.value}
                     className="min-w-8 px-2 md:min-w-20 md:px-3 data-active:bg-card"
                     value={step.value}
+                    aria-label={`Siirry osioon ${step.label}`}
                   >
                     <span className="flex flex-col items-center gap-0.5 leading-none">
                       <span className="text-[10px] font-medium text-muted-foreground">{step.number}</span>
@@ -214,12 +222,12 @@ export function Calculator() {
 
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-medium">Perusvaikutus</span>
-                  <Badge variant="green" className="shrink-0">{perusvaikutus.toFixed(1)} h</Badge>
+                  <Badge variant="orange" className="shrink-0">{perusvaikutus.toFixed(1)} h</Badge>
                 </div>
 
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-medium">Skaalauskerroin</span>
-                  <Badge variant="green" className="shrink-0">{skaalauskerroin.toFixed(2)}</Badge>
+                  <Badge variant="orange" className="shrink-0">{skaalauskerroin.toFixed(2)}</Badge>
                 </div>
               </div>
             </Card>

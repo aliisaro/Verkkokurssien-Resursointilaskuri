@@ -1,36 +1,15 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  YAxis,
-  XAxis,
-  LabelList,
-  Cell,
-} from "recharts"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Bar, BarChart, CartesianGrid, YAxis, XAxis, LabelList, Cell } from "recharts"
 import { ChartContainer, type ChartConfig } from "@/components/ui/chart"
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { InfoIcon } from "lucide-react"
 
 interface MinMaxBarChartProps {
-  barChartData: { otsikko: string; tuntimäärä: number; kuvaus: string }[]
+  barChartData: { otsikko: string; tuntimäärä: number;}[]
   chartConfig: ChartConfig
 }
 
-export function MinMaxBarChart({
-  barChartData,
-  chartConfig,
-}: MinMaxBarChartProps) {
+export function MinMaxBarChart({ barChartData, chartConfig }: MinMaxBarChartProps) {
   return (
     <Card className="shadow-md sm:mx-4">
       <CardHeader>
@@ -49,18 +28,17 @@ export function MinMaxBarChart({
             <TooltipContent className="flex flex-col gap-1">
               <p>
                 Minimi: <br></br>
-                {barChartData[0].kuvaus}
+                Kaikki arviot 1 ja skaalauskeskiarvo 5 → kerroin 0.7.
               </p>
               <p>
                 Maksimi: <br></br>
-                {barChartData[2].kuvaus}
+                Kaikki arviot 5 ja skaalauskeskiarvo 1 → kerroin 1.3.
               </p>
             </TooltipContent>
           </Tooltip>
         </div>
         <CardDescription className="text-xs sm:text-sm">
-          Mihin nykyinen arvio sijoittuu teoreettisen minimin ja maksimin
-          välillä.
+          Teoreettinen minimi- ja maksimituntiarvio sekä nykyinen arvio.
         </CardDescription>
       </CardHeader>
       <CardContent>

@@ -16,7 +16,7 @@ export function Skaalaus() {
             <h1 className="text-base font-semibold sm:text-xl">Skaalaustekijät</h1>
             <div className="flex items-center gap-2">
               <p className="text-sm font-semibold">Keskiarvo</p>
-              <Badge variant="green">{calculations.keskiarvo.toFixed(1)}</Badge>
+              <Badge variant="orange">{calculations.keskiarvo.toFixed(1)}</Badge>
             </div>
           </div>
           
