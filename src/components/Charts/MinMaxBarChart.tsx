@@ -14,7 +14,7 @@ export function MinMaxBarChart({ barChartData, chartConfig }: MinMaxBarChartProp
     <Card className="shadow-md sm:mx-4">
       <CardHeader>
         <div className="flex items-center gap-2">
-          <CardTitle>Min-nykyinen-max</CardTitle>
+          <CardTitle>Minimi-nykyinen-maksimi</CardTitle>
           <Tooltip>
             <TooltipTrigger asChild>
               <button
@@ -26,27 +26,22 @@ export function MinMaxBarChart({ barChartData, chartConfig }: MinMaxBarChartProp
               </button>
             </TooltipTrigger>
             <TooltipContent className="flex flex-col gap-1">
-              <p>
                 Minimi: <br></br>
                 Kaikki arviot 1 ja skaalauskeskiarvo 5 → kerroin 0.7.
-              </p>
-              <p>
                 Maksimi: <br></br>
                 Kaikki arviot 5 ja skaalauskeskiarvo 1 → kerroin 1.3.
-              </p>
             </TooltipContent>
           </Tooltip>
         </div>
-        <CardDescription className="text-xs sm:text-sm">
-          Teoreettinen minimi- ja maksimituntiarvio sekä nykyinen arvio.
-        </CardDescription>
+        <CardDescription className="text-xs sm:text-sm">Nykyinen arvio teoreettisen minimi- ja maksimituntiarvion välillä.</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer
           config={chartConfig}
           aria-label="Pylväskaavio minimi-, nykyinen- ja maksimituntiarviosta"
+          className="chart-mobile-labels"
         >
-          <BarChart accessibilityLayer data={barChartData}>
+          <BarChart accessibilityLayer data={barChartData} margin={{ top: 24, right: 8, bottom: 8, left: 0 }}>
             <CartesianGrid vertical={false} />
             <XAxis
               dataKey="otsikko"
@@ -72,6 +67,7 @@ export function MinMaxBarChart({ barChartData, chartConfig }: MinMaxBarChartProp
               <LabelList
                 dataKey="tuntimäärä"
                 position="top"
+                formatter={(value) => `${Number(value).toFixed(2)}`}
                 fontSize={14}
                 fill="var(--foreground)"
               />

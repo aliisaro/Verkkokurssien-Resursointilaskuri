@@ -5,7 +5,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { InfoIcon } from "lucide-react"
 
 interface SijoittuminenChartProps {
-  barChartData: { otsikko: string; prosentit: string; }[]
+  barChartData: { otsikko: string; prosentit: number; }[]
   chartConfig: ChartConfig
 }
 
@@ -25,19 +25,16 @@ export function SijoittuminenChart({ barChartData, chartConfig }: SijoittuminenC
                 <InfoIcon size={18} className="shrink-0" />
               </button>
             </TooltipTrigger>
-            <TooltipContent className="flex flex-col gap-1">
-              <p>0 = minimi, 100 = maksimi</p>
-            </TooltipContent>
+            <TooltipContent className="flex flex-col gap-1">0 = minimi, 100 = maksimi</TooltipContent>
           </Tooltip>
         </div>
-        <CardDescription className="text-xs sm:text-sm">
-          Nykyinen arvio prosentteina ja kuinka paljon on jäljellä maksimituntiarvioon.
-        </CardDescription>
+        <CardDescription className="text-xs sm:text-sm">Nykyinen arvio prosentteina ja kuinka paljon on jäljellä maksimituntiarvioon.</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer
           config={chartConfig}
           aria-label="Pylväskaavio sijoittumisesta minimi- ja maksimituntiarvion välillä"
+          className="chart-mobile-labels"
         >
           <BarChart accessibilityLayer data={barChartData} layout="vertical" margin={{ top: 5, right: 40, bottom: 20, left: 0 }}>
             <CartesianGrid vertical={true} />
@@ -46,9 +43,9 @@ export function SijoittuminenChart({ barChartData, chartConfig }: SijoittuminenC
               dataKey="otsikko"
               type="category"
               tickLine={false}
-              tickMargin={10}
+              tickMargin={6}
               axisLine={false}
-              width={140}
+              width="auto"
             />
             <XAxis
               type="number"
@@ -65,6 +62,7 @@ export function SijoittuminenChart({ barChartData, chartConfig }: SijoittuminenC
               <LabelList
                 dataKey="prosentit"
                 position="right"
+                formatter={(value) => `${Number(value).toFixed(2)}`}
                 fontSize={14}
                 fill="var(--foreground)"
               />

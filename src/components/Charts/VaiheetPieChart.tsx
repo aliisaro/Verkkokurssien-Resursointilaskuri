@@ -38,9 +38,9 @@ export function VaiheetPieChart({ pieChartData, chartConfig }: pieChartProps) {
         <ChartContainer
           config={chartConfig}
           aria-label="Piirakkakaavio tuntien jakautumisesta vaiheisiin"
-          className="mx-auto h-60 w-full sm:h-80"
+          className="chart-mobile-labels mx-auto h-60 w-full sm:h-80"
         >
-          <PieChart>
+          <PieChart margin={{ top: 8, right: 8, bottom: 24, left: 8 }}>
             <Pie
               data={pieChartData}
               dataKey="arvo"
@@ -54,14 +54,14 @@ export function VaiheetPieChart({ pieChartData, chartConfig }: pieChartProps) {
                   `${Math.round(Number(entry.arvo))} h (${Math.round(entry.osuus)}%)`
                 }
                 position="inside"
-                fontSize={13}
+                fontSize={14}
                 fill="white"
               />
             </Pie>
-            
             <ChartLegend
+              itemSorter={null}
               content={<ChartLegendContent nameKey="otsikko" />}
-              className="-translate-y-2 flex-wrap gap-2 *:basis-1/4 *:justify-center"
+              className="-translate-y-2 flex-wrap gap-2 mt-2 *:flex-1 *:basis-auto *:justify-center"
             />
           </PieChart>
         </ChartContainer>
