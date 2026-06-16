@@ -12,7 +12,11 @@ export function Navbar() {
     {
       title: "Laskuri",
       link: "/laskuri",
-    },
+    }, 
+    { 
+      title: "Kirjasto",
+      link: "kirjasto",
+    }
   ]
 
   return (
