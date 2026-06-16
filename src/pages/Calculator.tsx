@@ -8,7 +8,7 @@ import { Toteutus } from "@/components/Tabs/Toteutus"
 import { Skaalaus } from "@/components/Tabs/Skaalaus"
 import { Yhteenveto } from "@/components/Tabs/Yhteenveto"
 import { useRef, useState } from "react"
-import { ArrowLeft, ArrowRight, Download } from "lucide-react"
+import { ArrowLeft, ArrowRight, Download, Save} from "lucide-react"
 import { skaalaustekijät } from "@/data/skaalausTekijätData"
 import { toteutusOsaAlueet } from "@/data/osaAlueetData"
 import * as calculations from "@/utils/calculations"
@@ -16,10 +16,14 @@ import { CalculatorContext, type TavoiteData, type ToteutusData, type SkaalausDa
 import { PdfExport } from "@/components/PdfExport"
 import { Separator } from "@/components/ui/separator"
 import { downloadPDF } from "@/utils/downloadPDF"
+import { DialogModal } from "@/components/DialogModal"
 
 export function Calculator() {
   const [currentTab, setCurrentTab] = useState("Tavoite")
   const [isExportingPdf, setIsExportingPdf] = useState(false)
+  const [isSaving, setIsSaving] = useState(false)
+  const [showDownloadModal, setShowDownloadModal] = useState(false)
+  const [showSaveModal, setShowSaveModal] = useState(false)
   const tabScrollContainerRef = useRef<HTMLDivElement>(null)
 
   // Show summary sidebar on desktop when not on first or last tab
@@ -122,14 +126,11 @@ export function Calculator() {
         calculations: calculationValues,
       }}
     >
-      {/* Set is exporting PDF state when PDF export is in progress */}
-      {isExportingPdf && <PdfExport />} 
-      
-      <div className="mx-auto grid w-full max-w-[calc(80rem)] gap-4 xl:grid-cols-[9rem_minmax(0,1fr)_9rem] xl:items-start">
+      <div className="mx-auto grid w-full max-w-[calc(76rem)] gap-4 xl:grid-cols-[9rem_minmax(0,1fr)_9rem] xl:items-start">
         
         <div className="hidden xl:block" />
         
-        <Card className="flex h-auto w-full max-w-4xl flex-col gap-4 overflow-hidden p-0 sm:gap-6 xl:max-w-none">
+        <Card className="flex h-[calc(100vh-10rem)] w-full max-w-4xl flex-col gap-4 overflow-hidden p-0 sm:gap-6 xl:max-w-none sm:h-auto">
           <CardHeader className="m-2 mb-0 shrink-0 rounded-md bg-muted-foreground p-2">
             <div className="flex items-center justify-between gap-2">
               <CardTitle className="text-xl text-white sm:text-3xl">{currentTab}</CardTitle>
@@ -156,17 +157,17 @@ export function Calculator() {
               <TabsContent value="Yhteenveto"><Yhteenveto /></TabsContent>
             </div>
 
-            <CardFooter className="mx-4 my-6 grid shrink-0 grid-cols-[1fr_auto_1fr] items-center sm:my-10">
+            <CardFooter className="my-6 grid shrink-0 grid-cols-[1fr_auto_1fr] items-center sm:my-10 sm:mx-4">
               {/*Show previous button if not on first tab */}
               {index != 0 ? (
                 <Button
                   onClick={() => previousTab()}
                   variant="ghost"
                   aria-label="Siirry edelliseen osioon"
-                  className="mr-auto bg-accent lg:bg-transparent"
+                  className="mr-auto bg-accent sm:bg-transparent"
                 >
                   <ArrowLeft />
-                  <span className="hidden lg:block">Palaa edelliseen osioon</span>
+                  <span className="hidden sm:block">Palaa edelliseen osioon</span>
                 </Button>
               ) : (
                 <div></div>
@@ -176,7 +177,7 @@ export function Calculator() {
                 {navigationSteps.map((step) => (
                   <TabsTrigger
                     key={step.value}
-                    className="min-w-8 px-2 py-2 md:min-w-20 md:px-3 data-active:bg-card"
+                    className="min-w-6 px-2 py-2 lg:min-w-20 md:px-3 data-active:bg-card"
                     value={step.value}
                     aria-label={`Siirry osioon ${step.label}`}
                   >
@@ -194,22 +195,29 @@ export function Calculator() {
                   onClick={() => nextTab()}
                   variant="ghost"
                   aria-label="Siirry seuraavaan osioon"
-                  className="ml-auto bg-accent lg:bg-transparent"
+                  className="ml-auto bg-accent sm:bg-transparent"
                 >
-                  <span className="hidden lg:block">Siirry seuraavaan osioon</span>
+                  <span className="hidden sm:block">Siirry seuraavaan osioon</span>
                   <ArrowRight />
                 </Button>
               ) : (
-                <Button
-                  onClick={() => { downloadPDF(setIsExportingPdf)}}
-                  aria-label="Lataa PDF-tiedosto laskennasta"
-                  className="ml-auto"
-                >
-                  <span className="hidden lg:block">Lataa PDF</span>
-                  <Download />
-                </Button>
+                <div className="flex justify-end gap-1 sm:gap-2">
+                  <Button
+                    onClick={() => setShowDownloadModal(true)}
+                    aria-label="Lataa PDF-tiedosto laskennasta"
+                  >
+                    <span className="hidden sm:block">Lataa PDF</span>
+                    <Download />
+                  </Button>
+                  <Button
+                    onClick={() => setShowSaveModal(true)}
+                    aria-label="Tallenna laskenta"
+                  >
+                    <span className="hidden sm:block">Tallenna</span>
+                    <Save />
+                  </Button>
+                </div>
               )}
-
             </CardFooter>
           </Tabs>
         </Card>
@@ -253,6 +261,42 @@ export function Calculator() {
           )}
         </div>
       </div>
+
+      {/* Set is exporting PDF state when PDF export is in progress & render PdfExport component*/}
+      {isExportingPdf && <PdfExport />} 
+
+      {/* Show download modal when showDownloadModal state is true */}
+      {showDownloadModal && (
+        <DialogModal
+          open={showDownloadModal}
+          isOpen={(open) => setShowDownloadModal(open)}
+          description="Varmista, että kaikki tiedot ovat oikein ennen lataamista."
+          confirmText="Lataa PDF"
+          buttonIcon={<Download />}
+          defaultTitle="Laskenta"
+          onConfirm={(fileName) => {
+            downloadPDF(setIsExportingPdf, fileName).then(() => {
+              setShowDownloadModal(false)
+            })
+          }}
+          loading={isExportingPdf}
+          loadingText="PDF-tiedostoa luodaan..."
+        />
+      )}
+
+      {/* Show save modal when showSaveModal state is true */}
+      {showSaveModal && (
+        <DialogModal
+          open={showSaveModal}
+          isOpen={(open) => setShowSaveModal(open)}
+          description="Varmista, että kaikki tiedot ovat oikein ennen tallentamista."
+          confirmText="Tallenna"
+          buttonIcon={<Save />}
+          defaultTitle="Laskenta"
+          loading={isSaving}
+          loadingText="Laskentaa tallennetaan..."
+        />
+      )}
     </CalculatorContext.Provider>
   )
 }

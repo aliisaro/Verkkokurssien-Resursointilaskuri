@@ -52,7 +52,7 @@ export function Tavoite() {
 
   return (
     <CardContent>
-      <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-8 mt-2">
         {/*Section 1: Laatutavoite */}
         <h1 className="border-b pb-2 text-base font-semibold sm:text-xl">Laatutavoite</h1>
 
@@ -102,7 +102,7 @@ export function Tavoite() {
 
           <div className="flex flex-col gap-4 sm:mx-4 sm:flex-row">
             {/*Date input with calendar popover*/}
-            <div className="pdf-date-layout flex flex-col gap-2">
+            <div className="flex flex-col gap-2 pdf-date-layout">
               <Label>Päivämäärä </Label>
 
               {/* For PDF export preview */}
@@ -118,7 +118,7 @@ export function Tavoite() {
                     aria-label="Valitse päivämäärä"
                     variant="outline"
                     data-empty={!tavoiteData.päivämäärä}
-                    className="w-full justify-between text-xs font-normal data-[empty=true]:text-muted-foreground sm:w-45 sm:text-sm"
+                    className="w-full justify-between text-xs font-normal bg-card data-[empty=true]:text-muted-foreground sm:w-45 sm:text-sm"
                   >
                     {tavoiteData.päivämäärä
                       ? tavoiteData.päivämäärä.toLocaleDateString("fi-FI")
@@ -158,7 +158,7 @@ export function Tavoite() {
             </div>
 
             <Button
-            data-pdf-hide
+              data-pdf-hide
               className="mt-auto ml-auto text-xs sm:text-sm"
               onClick={() => addOsallistuja(email)}
             >
@@ -168,7 +168,7 @@ export function Tavoite() {
           </div>
 
           {/* Map each participant to a removable badge */}
-          <div className="mb-2 flex h-auto flex-col rounded-md border p-2 shadow-xs sm:mx-4 sm:min-h-50">
+          <div className="mb-2 flex h-auto min-h-20 flex-col rounded-md border p-2 shadow-xs sm:mx-4 sm:min-h-50">
             <div>
               {tavoiteData.osallistujat.map((osallistuja) => (
                 <Badge
