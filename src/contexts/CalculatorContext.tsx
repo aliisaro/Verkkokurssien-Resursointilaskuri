@@ -23,6 +23,7 @@ export interface SkaalausData {
 export interface JakaumaRivi {
   otsikko: string
   arvo: number
+  osuus: number
 }
 
 // Shared calculated values

@@ -90,10 +90,15 @@ export function calculateJakautuminenPääluokkiin(arviot: Record<string, number
     })
   })
 
+  const kokonaistuntimäärä = sumSisältö + sumOlosuhteet + sumLähtötilanne
+  const percentageSisältö = (sumSisältö / kokonaistuntimäärä) * 100
+  const percentageOlosuhteet = (sumOlosuhteet / kokonaistuntimäärä) * 100
+  const percentageLähtötilanne = (sumLähtötilanne / kokonaistuntimäärä) * 100
+
   let pääluokat = [
-    {otsikko: "Sisältö ja vaativuus", arvo: sumSisältö},
-    {otsikko: "Olosuhteet", arvo: sumOlosuhteet},
-    {otsikko: "Lähtötilanne ja tuet", arvo: sumLähtötilanne}
+    {otsikko: "Sisältö ja vaativuus", arvo: sumSisältö, osuus: percentageSisältö},
+    {otsikko: "Olosuhteet", arvo: sumOlosuhteet, osuus: percentageOlosuhteet},
+    {otsikko: "Lähtötilanne ja tuet", arvo: sumLähtötilanne, osuus: percentageLähtötilanne}
   ]
   return pääluokat
 }
@@ -105,9 +110,9 @@ export function calculateJakautuminenVaiheisiin(kokonaistunnit: number) {
   let jälkeen = 0.1 * kokonaistunnit // 10%
 
   let vaiheet = [
-    {otsikko: "Ennen", arvo: ennen},
-    {otsikko: "Aikana", arvo: aikana}, 
-    {otsikko: "Jälkeen", arvo: jälkeen}
+    {otsikko: "Ennen", arvo: ennen, osuus: 40},
+    {otsikko: "Aikana", arvo: aikana, osuus: 50}, 
+    {otsikko: "Jälkeen", arvo: jälkeen, osuus: 10}
   ]
 
   return vaiheet

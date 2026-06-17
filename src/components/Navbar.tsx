@@ -12,7 +12,11 @@ export function Navbar() {
     {
       title: "Laskuri",
       link: "/laskuri",
-    },
+    }, 
+    { 
+      title: "Kirjasto",
+      link: "kirjasto",
+    }
   ]
 
   return (
@@ -25,7 +29,7 @@ export function Navbar() {
         <NavigationMenuList className="gap-2 mr-2">
           {/* Hidden menu */}
           <NavigationMenuItem className="block sm:hidden">
-            <NavigationMenuTrigger className="m-0">Menu</NavigationMenuTrigger>
+            <NavigationMenuTrigger className="m-0">Valikko</NavigationMenuTrigger>
             <NavigationMenuContent>
               <ul>
                 {navItems.map((item) => (

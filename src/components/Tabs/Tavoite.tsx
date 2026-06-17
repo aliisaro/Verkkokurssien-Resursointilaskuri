@@ -2,19 +2,11 @@ import { CardContent } from "@/components/ui/card"
 import { Slider } from "@/components/ui/slider"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/components/ui/input-group"
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { Calendar as CalendarIcon, MailIcon, Plus, Minus } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Badge } from "@/components/ui/badge"
 import { fi } from "date-fns/locale"
 import { toast } from "sonner"
@@ -60,9 +52,9 @@ export function Tavoite() {
 
   return (
     <CardContent>
-      <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-8 mt-2">
         {/*Section 1: Laatutavoite */}
-        <h1 className="text-base font-semibold sm:text-xl">Laatutavoite</h1>
+        <h1 className="border-b pb-2 text-base font-semibold sm:text-xl">Laatutavoite</h1>
 
         <div className="flex flex-col gap-4 sm:mx-4">
           <span className="text-center text-sm">
@@ -86,8 +78,12 @@ export function Tavoite() {
 
         {/*Section 2: Perustelut */}
         <div className="flex flex-col gap-4">
-          <h1 className="text-base font-semibold sm:text-xl">Perustelut</h1>
+          <h1 className="border-b pb-2 text-base font-semibold sm:text-xl">Perustelut</h1>
           <div className="sm:mx-4">
+
+            {/* For PDF export preview */}
+            <p className="hidden pdf-export-only text-sm whitespace-pre-wrap">{tavoiteData.perustelut || "-"}</p>
+            
             <Textarea
               aria-label="Perustelut laatutavoitteelle"
               className="h-50 text-xs sm:text-sm"
@@ -102,21 +98,27 @@ export function Tavoite() {
 
         {/*Section 3: Osallistujat */}
         <div className="flex flex-col gap-4">
-          <h1 className="border-b pb-2 text-base font-semibold sm:text-xl">
-            Osallistujat
-          </h1>
+          <h1 className="border-b pb-2 text-base font-semibold sm:text-xl">Osallistujat</h1>
 
           <div className="flex flex-col gap-4 sm:mx-4 sm:flex-row">
             {/*Date input with calendar popover*/}
-            <div className="flex flex-col gap-2">
-              <Label>Päivämäärä</Label>
+            <div className="flex flex-col gap-2 pdf-date-layout">
+              <Label>Päivämäärä </Label>
+
+              {/* For PDF export preview */}
+              <div className="hidden pdf-export-only text-sm">
+                {tavoiteData.päivämäärä
+                  ? tavoiteData.päivämäärä.toLocaleDateString("fi-FI")
+                  : "(ei asetettu)"}
+              </div>
+
               <Popover>
                 <PopoverTrigger asChild>
                   <Button
                     aria-label="Valitse päivämäärä"
                     variant="outline"
                     data-empty={!tavoiteData.päivämäärä}
-                    className="w-full justify-between text-xs font-normal data-[empty=true]:text-muted-foreground sm:w-45 sm:text-sm"
+                    className="w-full justify-between text-xs font-normal bg-card data-[empty=true]:text-muted-foreground sm:w-45 sm:text-sm"
                   >
                     {tavoiteData.päivämäärä
                       ? tavoiteData.päivämäärä.toLocaleDateString("fi-FI")
@@ -139,7 +141,7 @@ export function Tavoite() {
             </div>
 
             {/*Email input + add button*/}
-            <div className="flex flex-1 flex-col gap-2">
+            <div className="flex flex-1 flex-col gap-2" data-pdf-hide>
               <Label>Sähköposti</Label>
               <InputGroup>
                 <InputGroupInput
@@ -156,6 +158,7 @@ export function Tavoite() {
             </div>
 
             <Button
+              data-pdf-hide
               className="mt-auto ml-auto text-xs sm:text-sm"
               onClick={() => addOsallistuja(email)}
             >
@@ -165,7 +168,7 @@ export function Tavoite() {
           </div>
 
           {/* Map each participant to a removable badge */}
-          <div className="mb-2 flex h-40 flex-col rounded-md border p-2 shadow-xs sm:mx-4 sm:h-50">
+          <div className="mb-2 flex h-auto min-h-20 flex-col rounded-md border p-2 shadow-xs sm:mx-4 sm:min-h-50">
             <div>
               {tavoiteData.osallistujat.map((osallistuja) => (
                 <Badge
@@ -176,7 +179,7 @@ export function Tavoite() {
                   className="mr-2 mb-2 cursor-pointer"
                 >
                   {osallistuja}
-                  <Minus />
+                  <Minus data-pdf-hide />
                 </Badge>
               ))}
             </div>

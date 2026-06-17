@@ -82,7 +82,7 @@
 }
 
 .dark {
-    --background: oklch(16.449% 0.02677 234.325);
+    --background:oklch(16.941% 0.02351 210.74);
     --foreground: oklch(0.987 0.002 197.1);
     --card: oklch(0.218 0.008 223.9);
     --card-foreground: oklch(0.987 0.002 197.1);
@@ -125,4 +125,104 @@
   html {
     @apply font-sans;
     }
+}
+
+/* Adjust chart label font sizes for mobile */
+@media (max-width: 640px) {
+  .chart-mobile-labels .recharts-label-list text {
+    font-size: 12px !important;
+  }
+}
+
+/* Use light color scheme for PDF export */
+#pdf-content {
+  color-scheme: light;
+  --background: oklch(0.93 0.01 220);
+  --foreground: oklch(0.148 0.004 228.8);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.148 0.004 228.8);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.148 0.004 228.8);
+  --primary: oklch(0.218 0.008 223.9);
+  --primary-foreground: oklch(0.987 0.002 197.1);
+  --secondary: oklch(0.963 0.002 197.1);
+  --secondary-foreground: oklch(0.218 0.008 223.9);
+  --muted: oklch(0.963 0.002 197.1);
+  --muted-foreground: oklch(0.56 0.021 213.5);
+  --accent: oklch(0.963 0.002 197.1);
+  --accent-foreground: oklch(0.218 0.008 223.9);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.925 0.005 214.3);
+  --input: oklch(0.925 0.005 214.3);
+  --ring: oklch(0.723 0.014 214.4);
+  --chart-1: oklch(69.42% 0.16234 333.774);
+  --chart-2: oklch(71.83% 0.08122 181.227);
+  --chart-3: oklch(72.689% 0.15142 60.511);
+  color: oklch(0.148 0.004 228.8);
+  background: white;
+}
+
+/* PDF export page styles */
+#pdf-content .pdf-page {
+  width: 794px;
+  box-sizing: border-box;
+  background: white;
+  padding: 24px;
+}
+
+/* Main title styles for PDF export pages */
+#pdf-content .pdf-page-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #d1d5db;
+}
+
+#pdf-content .pdf-export-only {
+  display: block !important;
+}
+
+/*Adjust date layout in Tavoite for PDF export */
+#pdf-content .pdf-date-layout {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Hide all interactive elements that are not relevant for PDF export */
+#pdf-content button,
+#pdf-content [role="button"],
+#pdf-content input,
+#pdf-content textarea,
+#pdf-content [data-slot="slider"],
+#pdf-content [data-slot="button-group"],
+#pdf-content [data-radix-popper-content-wrapper],
+#pdf-content [data-pdf-hide] {
+  display: none !important;
+}
+
+/* Hide all Toteutus categories by default */
+#pdf-content .pdf-page[data-toteutus-page] .flex-col.gap-6 > div {
+  display: none !important;
+}
+
+/* Show only the first category on page with data-toteutus-page="0" */
+#pdf-content .pdf-page[data-toteutus-page="0"] .flex-col.gap-6 > div:nth-child(1) {
+  display: block !important;
+}
+
+/* Show only the second category on page with data-toteutus-page="1" */
+#pdf-content .pdf-page[data-toteutus-page="1"] .flex-col.gap-6 > div:nth-child(2) {
+  display: block !important;
+}
+
+/* Show only the third category on page with data-toteutus-page="2" */
+#pdf-content .pdf-page[data-toteutus-page="2"] .flex-col.gap-6 > div:nth-child(3) {
+  display: block !important;
+}
+
+/* Hide base hours on Toteutus pages except on the first page */
+#pdf-content .pdf-page[data-toteutus-page]:not([data-toteutus-page="0"]) .flex-col.gap-8 > div:first-child {
+  display: none !important;
 }
