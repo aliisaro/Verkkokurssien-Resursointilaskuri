@@ -3,9 +3,9 @@ import { LogIn } from "lucide-react"
 
 export function Home() {
   return (
-    <div className="flex min-w-0 flex-col gap-5">
+    <div className="my-auto flex min-w-0 flex-col gap-5">
       <h1 className="text-4xl font-bold">
-        Tervetuloa <br></br>resursointilaskuriin!
+        Tervetuloa <br></br>resursointilaskuriin
       </h1>
       <h2>
         Verkkototeutusten suunnittelijalle, käsikirjoittajalle ja toteuttajalle

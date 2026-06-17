@@ -2,11 +2,11 @@ import { CardContent } from "@/components/ui/card"
 import { Slider } from "@/components/ui/slider"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
+import { InputGroup, InputGroupAddon, InputGroupInput} from "@/components/ui/input-group"
 import { Calendar as CalendarIcon, MailIcon, Plus, Minus } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { Popover, PopoverContent, PopoverTrigger} from "@/components/ui/popover"
 import { Badge } from "@/components/ui/badge"
 import { fi } from "date-fns/locale"
 import { toast } from "sonner"
@@ -26,40 +26,30 @@ export function Tavoite() {
   const [email, setEmail] = useState("")
 
   const addOsallistuja = (email: string) => {
-    const emailRegex: RegExp =
-      /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+    const emailRegex: RegExp = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
 
     // Check email when adding a participant to the array
     if (!emailRegex.test(email)) {
-      toast.error("Syötä kelvollinen sähköposti.", {
-        position: "bottom-center",
-      })
+      toast.error("Syötä kelvollinen sähköposti.", { position: "top-center" })
     } else {
-      setTavoiteData({
-        ...tavoiteData,
-        osallistujat: [...tavoiteData.osallistujat, email],
-      })
+      setTavoiteData({...tavoiteData, osallistujat: [...tavoiteData.osallistujat, email]})
       setEmail("")
     }
   }
 
   const removeOsallistuja = (id: string) => {
-    setTavoiteData({
-      ...tavoiteData,
-      osallistujat: tavoiteData.osallistujat.filter((item) => item !== id),
-    })
+    setTavoiteData({...tavoiteData, osallistujat: tavoiteData.osallistujat.filter((item) => item !== id)})
   }
 
   return (
     <CardContent>
-      <div className="flex flex-col gap-8 mt-2">
+      <div className="mt-2 flex flex-col gap-8">
         {/*Section 1: Laatutavoite */}
         <h1 className="border-b pb-2 text-base font-semibold sm:text-xl">Laatutavoite</h1>
 
         <div className="flex flex-col gap-4 sm:mx-4">
-          <span className="text-center text-sm">
-            {tavoiteData.laatutavoite}
-          </span>
+          <span className="text-center text-sm">{tavoiteData.laatutavoite}</span>
+
           <Slider
             aria-label="Laatutavoite"
             defaultValue={[3]}
@@ -71,19 +61,17 @@ export function Tavoite() {
               setTavoiteData({ ...tavoiteData, laatutavoite: value[0] })
             }
           />
-          <span className="text-center text-xs sm:text-sm">
-            {getSliderLabel(tavoiteData.laatutavoite)}
-          </span>
+
+          <span className="text-center text-xs sm:text-sm">{getSliderLabel(tavoiteData.laatutavoite)}</span>
         </div>
 
         {/*Section 2: Perustelut */}
         <div className="flex flex-col gap-4">
           <h1 className="border-b pb-2 text-base font-semibold sm:text-xl">Perustelut</h1>
           <div className="sm:mx-4">
-
             {/* For PDF export preview */}
-            <p className="hidden pdf-export-only text-sm whitespace-pre-wrap">{tavoiteData.perustelut || "-"}</p>
-            
+            <p className="pdf-export-only hidden text-sm whitespace-pre-wrap"> {tavoiteData.perustelut || "-"}</p>
+
             <Textarea
               aria-label="Perustelut laatutavoitteelle"
               className="h-50 text-xs sm:text-sm"
@@ -102,11 +90,11 @@ export function Tavoite() {
 
           <div className="flex flex-col gap-4 sm:mx-4 sm:flex-row">
             {/*Date input with calendar popover*/}
-            <div className="flex flex-col gap-2 pdf-date-layout">
-              <Label>Päivämäärä </Label>
+            <div className="pdf-date-layout flex flex-col gap-2">
+              <Label>Toteutuspäivä </Label>
 
               {/* For PDF export preview */}
-              <div className="hidden pdf-export-only text-sm">
+              <div className="pdf-export-only hidden text-sm">
                 {tavoiteData.päivämäärä
                   ? tavoiteData.päivämäärä.toLocaleDateString("fi-FI")
                   : "(ei asetettu)"}
@@ -115,10 +103,10 @@ export function Tavoite() {
               <Popover>
                 <PopoverTrigger asChild>
                   <Button
-                    aria-label="Valitse päivämäärä"
+                    aria-label="Aseta suunniteltu toteutuspäivämäärä"
                     variant="outline"
                     data-empty={!tavoiteData.päivämäärä}
-                    className="w-full justify-between text-xs font-normal bg-card data-[empty=true]:text-muted-foreground sm:w-45 sm:text-sm"
+                    className="w-full justify-between bg-card text-xs font-normal data-[empty=true]:text-muted-foreground sm:w-45 sm:text-sm"
                   >
                     {tavoiteData.päivämäärä
                       ? tavoiteData.päivämäärä.toLocaleDateString("fi-FI")
@@ -173,7 +161,7 @@ export function Tavoite() {
               {tavoiteData.osallistujat.map((osallistuja) => (
                 <Badge
                   key={osallistuja}
-                  variant="secondary"
+                  variant="orange"
                   aria-label={`Poista osallistuja ${osallistuja}`}
                   onClick={() => removeOsallistuja(osallistuja)}
                   className="mr-2 mb-2 cursor-pointer"

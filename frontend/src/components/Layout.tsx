@@ -7,7 +7,7 @@ export default function Layout() {
     <div className="flex min-h-svh flex-col items-center p-6">
       <Toaster />
       <Navbar />
-      <main className="flex w-full flex-1 items-center justify-center">
+      <main className="flex w-full flex-1 justify-center">
         <Outlet />
       </main>
     </div>

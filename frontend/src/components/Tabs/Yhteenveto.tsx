@@ -3,10 +3,10 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { InfoIcon } from "lucide-react"
 import { CalculatorContext } from "@/contexts/CalculatorContext"
 import { useContext } from "react"
-import { MinMaxBarChart } from "@/components/Charts/MinMaxBarChart"
-import { SijoittuminenChart } from "@/components/Charts/SijoittuminenChart"
-import { PääluokatPieChart } from "@/components/Charts/PääluokatPieChart"
-import { VaiheetPieChart } from "@/components/Charts/VaiheetPieChart"
+import { MinMaxBarChart } from "@/components/charts/MinMaxBarChart"
+import { SijoittuminenChart } from "@/components/charts/SijoittuminenChart"
+import { PääluokatPieChart } from "@/components/charts/PääluokatPieChart"
+import { VaiheetPieChart } from "@/components/charts/VaiheetPieChart"
 import { type ChartConfig } from "@/components/ui/chart"
 
 export function Yhteenveto() {
