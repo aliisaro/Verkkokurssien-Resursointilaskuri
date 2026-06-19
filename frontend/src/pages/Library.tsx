@@ -27,41 +27,31 @@ export function Library() {
   const [loading, setLoading] = useState(true)
   const [showDeleteModal, setShowDeleteModal] = useState(false)
   const [sorting, setSorting ] = useState("newest")
+  const [search, setSearch] = useState("")
   const [laskelmat, setLaskelmat] = useState<Laskenta[]>([])
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [page, setPage] = useState(1)
-  const [pageSize, setPageSize] = useState(1)
-
+  const [rowsPerPage, setRowsPerPage] = useState(1)
   const containerRef = useRef<HTMLDivElement>(null)
 
-  // update page size dynamically
-  useEffect(() => {
-    function updatePageSize() {
-      if (!containerRef.current) return
+  // Filter calculations by title (for the search bar)
+  const filteredLaskelmat = laskelmat.filter((l) =>
+    l.otsikko.toLowerCase().includes(search.toLowerCase())
+  )
 
-      const height = containerRef.current.clientHeight
-      const newPageSize = Math.max(1, Math.floor(height / 40))
-
-      setPageSize(newPageSize)
-    }
-
-    updatePageSize()
-    window.addEventListener("resize", updatePageSize)
-
-    return () => window.removeEventListener("resize", updatePageSize)
-  }, [])
-
-  // Sort the list of calculations by date
-  const sortedLaskelmat = [...laskelmat].sort((a: any, b: any) => {
+  // Sort filtered calculations by creation date
+  const sortedLaskelmat =  [...filteredLaskelmat].sort((a: any, b: any) => {
     if (sorting === "newest") {
       return new Date(b.luotu).getTime() - new Date(a.luotu).getTime()
     }
     return new Date(a.luotu).getTime() - new Date(b.luotu).getTime()
   })
 
-  const totalPages = Math.max(1, Math.ceil(sortedLaskelmat.length / pageSize))
-  const paginated = sortedLaskelmat.slice((page - 1) * pageSize, page * pageSize)
+  // Pagination data
+  const totalPages = Math.max(1, Math.ceil(sortedLaskelmat.length / rowsPerPage))
+  const paginated = sortedLaskelmat.slice((page - 1) * rowsPerPage, page * rowsPerPage)
 
+  // Pagination helper
   function getPageNumbers() {
     const pages = []
     const start = Math.max(1, page - 1)
@@ -73,6 +63,7 @@ export function Library() {
     return pages
   }
 
+  // Delete selected calculation
   async function handleDelete() {
     if (!selectedId) return
 
@@ -88,11 +79,12 @@ export function Library() {
     }
   }
 
+  // Navigate to the selected calculation
   function handleOpen(id: string) {
     navigate(`/resursointilaskuri/${id}`)
   }
 
-  // load all calculations
+  // Load calculations when the component mounts
   useEffect(() => {
     api.getCalculations().then((data) => {
       setLaskelmat(data)
@@ -100,7 +92,24 @@ export function Library() {
     })
   }, [])
 
-  // load total page number
+  // Calculate page size based on the available space and update it on window resize
+  useEffect(() => {
+    function updatePageSize() {
+      if (!containerRef.current) return
+
+      const height = containerRef.current.clientHeight
+      const newPageSize = Math.max(1, Math.floor(height / 40))
+
+      setRowsPerPage(newPageSize)
+    }
+
+    updatePageSize()
+    window.addEventListener("resize", updatePageSize)
+
+    return () => window.removeEventListener("resize", updatePageSize)
+  }, [])
+
+  // Keep the current page valid after filtering or deletion changes the page count
   useEffect(() => {
     setPage((p) => Math.min(p, totalPages))
   }, [totalPages])
@@ -110,7 +119,13 @@ export function Library() {
       <CardHeader className="flex flex-col p-0 gap-4 sm:flex-row">
         <CardTitle className="w-full text-xl sm:text-2xl">Selaa laskelmia</CardTitle>
         <InputGroup>
-          <InputGroupInput className="text-xs sm:text-sm" placeholder="Kirjoita laskennan otsikko..."></InputGroupInput>
+          <InputGroupInput 
+            className="text-xs sm:text-sm" 
+            placeholder="Kirjoita laskennan otsikko..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          >
+          </InputGroupInput>
           <InputGroupAddon align="inline-end"><Search/></InputGroupAddon>
         </InputGroup>
       </CardHeader>
@@ -138,7 +153,7 @@ export function Library() {
             </TableRow>
           </TableHeader>
 
-          {/*Show loading state while loading, else go through a list of paginated calculations */}
+          {/* Display loading state or the current page of calculations */}
           <TableBody>
            {loading ? (
             <TableRow>
