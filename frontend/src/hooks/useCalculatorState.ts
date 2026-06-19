@@ -1,0 +1,35 @@
+import { useState } from "react"
+import { toteutusOsaAlueet } from "@/data/osaAlueetData"
+import { skaalaustekijät } from "@/data/skaalausTekijätData"
+import type { TavoiteData, ToteutusData, SkaalausData } from "@/contexts/CalculatorContext"
+
+// Give the calculator inital values
+export function useCalculatorState() {
+  const [tavoiteData, setTavoiteData] = useState<TavoiteData>({
+    laatutavoite: 3,
+    perustelut: "",
+    toteutusPvm: undefined,
+    osallistujat: [],
+  })
+
+  const [toteutusData, setToteutusData] = useState<ToteutusData>({
+    perustuntimäärä: 9,
+    arviot: Object.fromEntries(
+      toteutusOsaAlueet.flatMap((group) =>
+        group.osaAlueet.map((item) => [item.osaAlue, 3])
+      )
+    ),
+  })
+
+  const [skaalausData, setSkaalausData] = useState<SkaalausData>({
+    arviot: Object.fromEntries(
+      skaalaustekijät.map((item) => [item.skaalaustekijä, 3])
+    ),
+  })
+
+  return {
+    tavoiteData, setTavoiteData,
+    toteutusData, setToteutusData,
+    skaalausData, setSkaalausData,
+  }
+}

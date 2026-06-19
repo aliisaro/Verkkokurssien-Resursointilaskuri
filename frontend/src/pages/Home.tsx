@@ -1,18 +1,18 @@
 import { Button } from "@/components/ui/button"
-import { LogIn } from "lucide-react"
+import { Calculator } from "lucide-react"
 
 export function Home() {
   return (
     <div className="my-auto flex min-w-0 flex-col gap-5">
-      <h1 className="text-4xl font-bold">
+      <h1 className="text-3xl font-bold sm:text-4xl">
         Tervetuloa <br></br>resursointilaskuriin
       </h1>
-      <h2>
+      <h1>
         Verkkototeutusten suunnittelijalle, käsikirjoittajalle ja toteuttajalle
-      </h2>
+      </h1>
       <Button className="max-w-max">
-        Kirjaudu sisään
-        <LogIn className="h-4 w-4" />
+        Luo uusi laskenta
+        <Calculator />
       </Button>
     </div>
   )

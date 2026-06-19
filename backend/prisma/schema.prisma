@@ -1,11 +1,5 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
@@ -16,11 +10,9 @@ model Laskenta {
   id         String   @id @default(uuid())
   otsikko    String
   luoja      String
-  osallistujat Json
-  perustelut String
-  paivays    DateTime?
-  arviot     Json
-  lasku      Json
+  tavoite    Json
+  toteutus   Json
+  skaalaus   Json
   luotu      DateTime @default(now())
   paivitetty DateTime @updatedAt
 }

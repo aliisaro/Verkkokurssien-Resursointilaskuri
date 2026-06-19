@@ -2,17 +2,65 @@ import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/componen
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious, } from "@/components/ui/pagination"
 import { InputGroup, InputGroupInput, InputGroupAddon} from "@/components/ui/input-group"
-import { Button } from "@/components/ui/button"
-import { Filter, Search } from "lucide-react"
-import { useEffect, useState } from "react"
-import { ChevronUpIcon, ChevronDownIcon } from "lucide-react"
+import { Search } from "lucide-react"
+import { useEffect, useRef, useState } from "react"
+import { ChevronUpIcon, ChevronDownIcon, EllipsisIcon, Trash} from "lucide-react"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger} from "@/components/ui/dropdown-menu"
+import { Modal } from "@/components/Modal"
+import * as api from "@/api/calculationsApi"
+import { calculateKokonaistuntimäärä } from "@/utils/calculations"
+import { toast } from "sonner"
+import { useNavigate  } from "react-router-dom"
+
+type Laskenta = {
+  id: string
+  otsikko: string
+  luoja: string
+  luotu: string
+  tavoite: any
+  toteutus: any
+  skaalaus: any
+}
 
 export function Library() {
-  const [laskelmat, setLaskelmat] = useState([])
+  const navigate = useNavigate()
+  const [loading, setLoading] = useState(true)
+  const [showDeleteModal, setShowDeleteModal] = useState(false)
+  const [sorting, setSorting ] = useState("newest")
+  const [laskelmat, setLaskelmat] = useState<Laskenta[]>([])
+  const [selectedId, setSelectedId] = useState<string | null>(null)
   const [page, setPage] = useState(1)
-  const pageSize = 5
-  const totalPages = Math.ceil(laskelmat.length / pageSize)
-  const paginated = laskelmat.slice((page - 1) * pageSize, page * pageSize)
+  const [pageSize, setPageSize] = useState(1)
+
+  const containerRef = useRef<HTMLDivElement>(null)
+
+  // update page size dynamically
+  useEffect(() => {
+    function updatePageSize() {
+      if (!containerRef.current) return
+
+      const height = containerRef.current.clientHeight
+      const newPageSize = Math.max(1, Math.floor(height / 40))
+
+      setPageSize(newPageSize)
+    }
+
+    updatePageSize()
+    window.addEventListener("resize", updatePageSize)
+
+    return () => window.removeEventListener("resize", updatePageSize)
+  }, [])
+
+  // Sort the list of calculations by date
+  const sortedLaskelmat = [...laskelmat].sort((a: any, b: any) => {
+    if (sorting === "newest") {
+      return new Date(b.luotu).getTime() - new Date(a.luotu).getTime()
+    }
+    return new Date(a.luotu).getTime() - new Date(b.luotu).getTime()
+  })
+
+  const totalPages = Math.max(1, Math.ceil(sortedLaskelmat.length / pageSize))
+  const paginated = sortedLaskelmat.slice((page - 1) * pageSize, page * pageSize)
 
   function getPageNumbers() {
     const pages = []
@@ -25,87 +73,137 @@ export function Library() {
     return pages
   }
 
+  async function handleDelete() {
+    if (!selectedId) return
+
+    try {
+      await api.deleteCalculation(selectedId)
+      setLaskelmat((prev: any[]) => prev.filter((l) => l.id !== selectedId))
+      setShowDeleteModal(false)
+      setSelectedId(null)
+      toast.success("Laskenta poistettu!", { position: "top-center" })
+    } catch (err) {
+      console.error(err)
+      toast.error("Laskennan poistaminen epäonnistui.", { position: "top-center" })
+    }
+  }
+
+  function handleOpen(id: string) {
+    navigate(`/resursointilaskuri/${id}`)
+  }
+
+  // load all calculations
   useEffect(() => {
-    fetch("http://localhost:3001/api/laskenta")
-      .then((res) => res.json())
-      .then(setLaskelmat)
+    api.getCalculations().then((data) => {
+      setLaskelmat(data)
+      setLoading(false)
+    })
   }, [])
 
+  // load total page number
+  useEffect(() => {
+    setPage((p) => Math.min(p, totalPages))
+  }, [totalPages])
+
   return (
-    <Card className="w-full max-w-5xl pt-8 px-10">
-      <CardHeader className="flex p-0">
-        <CardTitle className="w-full text-2xl">Selaa laskelmia</CardTitle>
+    <Card className="h-auto w-full max-w-5xl p-6 sm:pt-8 sm:px-10">
+      <CardHeader className="flex flex-col p-0 gap-4 sm:flex-row">
+        <CardTitle className="w-full text-xl sm:text-2xl">Selaa laskelmia</CardTitle>
         <InputGroup>
-          <InputGroupInput placeholder="Kirjoita laskelman otsikko..."></InputGroupInput>
-          <InputGroupAddon align="inline-end">
-            <Search />
-          </InputGroupAddon>
+          <InputGroupInput className="text-xs sm:text-sm" placeholder="Kirjoita laskennan otsikko..."></InputGroupInput>
+          <InputGroupAddon align="inline-end"><Search/></InputGroupAddon>
         </InputGroup>
-        <Button>
-          <Filter />
-        </Button>
       </CardHeader>
 
-      <CardContent className="border rounded-md flex-1 p-0">
-        <Table>
+      <CardContent className="flex-1 min-h-0 p-0" ref={containerRef}>
+        <Table className="table-fixed">
           <TableHeader className="bg-muted/50 w-full">
-            <TableRow>
+            <TableRow className="text-xs sm:text-sm">
               <TableHead>Otsikko</TableHead>
-              <TableHead>Luojan sähköposti</TableHead>
-              <TableHead>Luotu</TableHead>
-              <TableHead className="text-right">Tuntimääräarvio</TableHead>
+              <TableHead className="hidden sm:table-cell">Luojan sähköposti</TableHead>
+              <TableHead
+                onClick={() => setSorting((prev) => (prev === "newest" ? "oldest" : "newest"))}
+                className="cursor-pointer"
+              >
+                <div className="flex items-center gap-2">
+                  {sorting === "newest" ? (
+                    <ChevronUpIcon size={18} />
+                  ) : (
+                    <ChevronDownIcon size={18} />
+                  )}
+                  Luotu
+                </div>
+              </TableHead>
+              <TableHead>Tuntiarvio</TableHead>
             </TableRow>
           </TableHeader>
+
+          {/*Show loading state while loading, else go through a list of paginated calculations */}
           <TableBody>
-            {paginated.map((l: any) => (
-              <TableRow key={l.id}>
-                <TableCell className="font-medium">{l.otsikko}</TableCell>
-                <TableCell>{l.luoja}</TableCell>
-                <TableCell>
-                  {l.luotu
-                    ? new Date(l.luotu).toLocaleDateString("fi-FI")
-                    : "-"}
-                </TableCell>
-                <TableCell className="text-right">
-                  {l.lasku.kokonaistuntimäärä} h
+           {loading ? (
+            <TableRow>
+              <TableCell colSpan={4} className="h-32 text-center text-muted-foreground">
+                Ladataan...
+              </TableCell>
+            </TableRow>
+            ) : (
+            paginated.map((l) => (
+              <TableRow key={l.id} className="text-xs sm:text-sm">
+                <TableCell className="truncate overflow-hidden whitespace-nowrap">{l.otsikko}</TableCell>
+                <TableCell className="truncate overflow-hidden whitespace-nowrap hidden sm:block">{l.luoja}</TableCell>
+                <TableCell>{new Date(l.luotu).toLocaleDateString("fi-FI")}</TableCell>
+                <TableCell className=" flex gap-2 justify-between">{calculateKokonaistuntimäärä(l.tavoite, l.toteutus, l.skaalaus).toFixed(2)}
+                  <DropdownMenu>
+                    <DropdownMenuTrigger className="cursor-pointer" asChild><EllipsisIcon size="18" className='opacity-50'/></DropdownMenuTrigger>
+                    <DropdownMenuContent align='end'>
+                      <DropdownMenuItem
+                        onClick={() => {
+                          setSelectedId(l.id)
+                          setShowDeleteModal(true)
+                        }}
+                      >
+                        Poista
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => handleOpen(l.id)}>Avaa laskenta</DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                 </TableCell>
               </TableRow>
-            ))}
+            ))
+          )}
           </TableBody>
         </Table>
       </CardContent>
 
-      <CardFooter className="mt-auto grid grid-cols-[1fr_auto_1fr] items-center">
-        <p className='text-muted-foreground flex-1 text-sm whitespace-nowrap'>
-          Sivu {page} / {" "}{totalPages}
-        </p>
+      <CardFooter className="mt-auto grid grid-cols-[1fr_auto_1fr] items-center p-0">
+        <p className='text-muted-foreground flex-1 whitespace-nowrap text-xs sm:text-sm'>Sivu {page} / {" "}{totalPages}</p>
         <Pagination>
           <PaginationContent>
             <PaginationItem>
-              <PaginationPrevious
-                text="Edellinen"
-                onClick={() => setPage((p) => Math.max(1, p - 1))}
-              />
+              <PaginationPrevious text="Edellinen" className={page === 1 ? "pointer-events-none opacity-50" : ""} onClick={() => setPage((p) => Math.max(1, p - 1))}/>
             </PaginationItem>
             {getPageNumbers().map((p) => (
               <PaginationItem key={p}>
-                <PaginationLink
-                  isActive={page === p}
-                  onClick={() => setPage(p)}
-                >
-                  {p}
-                </PaginationLink>
+                <PaginationLink isActive={page === p} onClick={() => setPage(p)}>{p}</PaginationLink>
               </PaginationItem>
             ))}
             <PaginationItem>
-              <PaginationNext
-                text="Seuraava"
-                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              />
+              <PaginationNext text="Seuraava" className={page === totalPages ? "pointer-events-none opacity-50" : ""} onClick={() => setPage((p) => Math.min(totalPages, p + 1))}/>
             </PaginationItem>
           </PaginationContent>
         </Pagination>
       </CardFooter>
+
+      <Modal
+        open={showDeleteModal}
+        isOpen={setShowDeleteModal}
+        alertTitle="Haluatko varmasti poistaa laskennan?"
+        description="Toimintoa ei voi peruuttaa."
+        confirmText="Poista"
+        buttonIcon={<Trash/>}
+        onConfirm={handleDelete}
+        showInput={false}
+      />
     </Card>
   )
 }

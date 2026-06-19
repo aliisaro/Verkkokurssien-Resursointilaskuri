@@ -1,7 +1,7 @@
-import { Toteutus } from "@/components/Tabs/Toteutus"
-import { Tavoite } from "@/components/Tabs/Tavoite"
-import { Skaalaus } from "@/components/Tabs/Skaalaus"
-import { Yhteenveto } from "@/components/Tabs/Yhteenveto"
+import { Toteutus } from "@/components/tabs/Toteutus"
+import { Tavoite } from "@/components/tabs/Tavoite"
+import { Skaalaus } from "@/components/tabs/Skaalaus"
+import { Yhteenveto } from "@/components/tabs/Yhteenveto"
 import { toteutusOsaAlueet } from "@/data/osaAlueetData"
 
 export function PdfExport() {

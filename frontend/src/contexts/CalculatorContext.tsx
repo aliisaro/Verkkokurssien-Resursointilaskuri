@@ -4,7 +4,7 @@ import * as React from "react"
 export interface TavoiteData {
   laatutavoite: number
   perustelut: string
-  päivämäärä: Date | undefined
+  toteutusPvm: Date | undefined
   osallistujat: string[]
 }
 

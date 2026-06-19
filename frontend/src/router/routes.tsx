@@ -10,6 +10,7 @@ export const router = createBrowserRouter([
     children: [
       { path: "/", element: <Home /> },
       { path: "/resursointilaskuri", element: <Calculator /> },
+      { path: "/resursointilaskuri/:id", element: <Calculator /> },
       { path: "/laskelmat", element: <Library />}
     ],
   },

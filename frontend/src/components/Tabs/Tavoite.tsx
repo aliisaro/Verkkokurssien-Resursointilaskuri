@@ -86,17 +86,17 @@ export function Tavoite() {
 
         {/*Section 3: Osallistujat */}
         <div className="flex flex-col gap-4">
-          <h1 className="border-b pb-2 text-base font-semibold sm:text-xl">Osallistujat</h1>
+          <h1 className="border-b pb-2 text-base font-semibold sm:text-xl">Arvioinnin osallistujat</h1>
 
           <div className="flex flex-col gap-4 sm:mx-4 sm:flex-row">
             {/*Date input with calendar popover*/}
             <div className="pdf-date-layout flex flex-col gap-2">
-              <Label>Toteutuspäivä </Label>
+              <Label>Toteutuspäivämäärä</Label>
 
               {/* For PDF export preview */}
               <div className="pdf-export-only hidden text-sm">
-                {tavoiteData.päivämäärä
-                  ? tavoiteData.päivämäärä.toLocaleDateString("fi-FI")
+                {tavoiteData.toteutusPvm
+                  ? tavoiteData.toteutusPvm.toLocaleDateString("fi-FI")
                   : "(ei asetettu)"}
               </div>
 
@@ -105,11 +105,11 @@ export function Tavoite() {
                   <Button
                     aria-label="Aseta suunniteltu toteutuspäivämäärä"
                     variant="outline"
-                    data-empty={!tavoiteData.päivämäärä}
+                    data-empty={!tavoiteData.toteutusPvm}
                     className="w-full justify-between bg-card text-xs font-normal data-[empty=true]:text-muted-foreground sm:w-45 sm:text-sm"
                   >
-                    {tavoiteData.päivämäärä
-                      ? tavoiteData.päivämäärä.toLocaleDateString("fi-FI")
+                    {tavoiteData.toteutusPvm
+                      ? tavoiteData.toteutusPvm.toLocaleDateString("fi-FI")
                       : "Valitse päivämäärä"}
                     <CalendarIcon />
                   </Button>
@@ -117,11 +117,11 @@ export function Tavoite() {
                 <PopoverContent className="w-auto p-0" align="start">
                   <Calendar
                     mode="single"
-                    selected={tavoiteData.päivämäärä}
+                    selected={tavoiteData.toteutusPvm}
                     onSelect={(date) =>
-                      setTavoiteData({ ...tavoiteData, päivämäärä: date })
+                      setTavoiteData({ ...tavoiteData, toteutusPvm: date })
                     }
-                    defaultMonth={tavoiteData.päivämäärä}
+                    defaultMonth={tavoiteData.toteutusPvm}
                     locale={fi}
                   />
                 </PopoverContent>

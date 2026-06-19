@@ -5,11 +5,7 @@ const router = Router();
 
 // Get all calculations
 router.get("/", async (req, res) => {
-  const laskennat = await prisma.laskenta.findMany({
-    orderBy: { luotu: "desc" },
-  });
-
-  res.json(laskennat);
+  const calculations = await prisma.laskenta.findMany()
 });
 
 // Get a single calculation by id
@@ -29,34 +25,39 @@ router.get("/:id", async (req, res) => {
 
 // Create calculation
 router.post("/", async (req, res) => {
-  const { otsikko, luoja, osallistujat, perustelut, paivays, arviot, lasku } =
-    req.body;
+  const { otsikko, luoja, tavoite, toteutus, skaalaus } = req.body;
 
-  const uusi = await prisma.laskenta.create({
+  const newLaskenta = await prisma.laskenta.create({
     data: {
       otsikko,
       luoja,
-      osallistujat,
-      perustelut,
-      paivays,
-      arviot,
-      lasku,
+      tavoite,
+      toteutus,
+      skaalaus,
     },
   });
 
-  res.json(uusi);
+  res.json(newLaskenta);
 });
 
 //Update calculation
 router.put("/:id", async (req, res) => {
   const { id } = req.params;
 
-  const paivitetty = await prisma.laskenta.update({
+  const { otsikko, luoja, tavoite, toteutus, skaalaus } = req.body;
+
+  const updatedLaskenta = await prisma.laskenta.update({
     where: { id },
-    data: req.body,
+    data: {
+      otsikko,
+      luoja,
+      tavoite,
+      toteutus,
+      skaalaus,
+    },
   });
 
-  res.json(paivitetty);
+  res.json(updatedLaskenta);
 });
 
 // Delete calculation
