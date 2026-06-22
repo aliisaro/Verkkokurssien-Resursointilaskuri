@@ -24,7 +24,7 @@ Prototyyppisovellus opinnäytetyötä varten.
 
 ### 1. Kloonaa repositorio
 ```bash
-git clone <repositorio-url>
+git clone [<repositorio-url>](https://github.com/aliisaro/Resursointilaskuri)
 cd resursointilaskuri
 ```
 
