@@ -6,7 +6,7 @@ datasource db {
   provider = "postgresql"
 }
 
-model Laskenta {
+model Laskelma {
   id         String   @id @default(uuid())
   otsikko    String
   luoja      String

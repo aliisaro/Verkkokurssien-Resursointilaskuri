@@ -16,16 +16,18 @@ interface ModalProps {
   loading?: boolean
   loadingText?: string
   showInput?: boolean
-  inputLabel?: string
 }
 
 export function Modal(props: ModalProps) {
   const { open, isOpen, alertTitle, description, confirmText, buttonIcon, onConfirm, initialValue, placeholder, loading, loadingText, showInput } = props
   const [value, setValue] = useState(initialValue ?? "")
+  const [hasTriedConfirm, setHasTriedConfirm] = useState(false)
+  const trimmedValue = value.trim()
 
   useEffect(() => {
     if (open) {
       setValue(initialValue ?? "")
+      setHasTriedConfirm(false)
     }
   }, [open, initialValue])
 
@@ -44,12 +46,14 @@ export function Modal(props: ModalProps) {
               <AlertDialogTitle>{alertTitle}</AlertDialogTitle>
               <AlertDialogDescription className="mb-4">{description}</AlertDialogDescription>
 
-              {/*Show input and label if showInput is true */}
+              {/*Show input if showInput is true */}
               {showInput && (
                 <>
                   <Input
                     value={value}
                     placeholder={placeholder}
+                    aria-label={placeholder}
+                    aria-invalid={showInput && hasTriedConfirm && !trimmedValue}
                     onChange={(event) => setValue(event.target.value)}
                     className="mb-6"
                   />
@@ -59,7 +63,18 @@ export function Modal(props: ModalProps) {
 
             <AlertDialogFooter>
               <AlertDialogCancel>Peruuta</AlertDialogCancel>
-              <AlertDialogAction onClick={() => onConfirm?.(value)}>
+              <AlertDialogAction
+                onClick={(event) => {
+                  event.preventDefault()
+
+                  if (showInput && !trimmedValue) {
+                    setHasTriedConfirm(true)
+                    return
+                  }
+
+                  onConfirm?.(trimmedValue)
+                }}
+              >
                 {confirmText}
                 {buttonIcon && <span>{buttonIcon}</span>}
               </AlertDialogAction>

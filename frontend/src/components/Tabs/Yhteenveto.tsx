@@ -1,4 +1,5 @@
 import { Card, CardContent } from  "@/components/ui/card"
+import { Button } from "@/components/ui/button"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { InfoIcon } from "lucide-react"
 import { CalculatorContext } from "@/contexts/CalculatorContext"
@@ -29,21 +30,23 @@ export function Yhteenveto() {
     { otsikko: "Jäljellä (%)", prosentit: 100 - calculations.sijoittuminenMinMaxVälillä },
   ]
 
-  const jakautuminenPääluokkiin = calculations.jakautuminenPääluokkiin
-  const pääluokatChartData = jakautuminenPääluokkiin.map((item, index) => ({
-    otsikko: item.otsikko,
-    arvo: item.arvo,
-    osuus: item.osuus,
-    fill: `var(--chart-${index + 1})`
-  }))
+  const pääluokatChartData = calculations.jakautuminenPääluokkiin.map(
+    (item, index) => ({
+      otsikko: item.otsikko,
+      arvo: item.arvo,
+      osuus: item.osuus,
+      fill: `var(--chart-${index + 1})`,
+    })
+  )
 
-  const jakautuminenVaiheisiin = calculations.jakautuminenVaiheisiin
-  const vaiheetChartData = jakautuminenVaiheisiin.map((item, index) => ({
-    otsikko: item.otsikko,
-    arvo: item.arvo,
-    osuus: item.osuus,
-    fill: `var(--chart-${index + 1})`
-  }))
+  const vaiheetChartData = calculations.jakautuminenVaiheisiin.map(
+    (item, index) => ({
+      otsikko: item.otsikko,
+      arvo: item.arvo,
+      osuus: item.osuus,
+      fill: `var(--chart-${index + 1})`,
+    })
+  )
 
   const chartConfig = {} satisfies ChartConfig
 
@@ -111,7 +114,7 @@ export function Yhteenveto() {
         <SijoittuminenChart barChartData={barChartDataSijoittuminen} chartConfig={chartConfig} />
 
         {/*Pie charts */}
-        <div className="grid gap-4 sm:grid-cols-2 mb-2 sm:mx-4">
+        <div className="mb-2 grid items-start gap-4 sm:mx-4 sm:grid-cols-2">
           <PääluokatPieChart pieChartData={pääluokatChartData} chartConfig={pääluokatChartConfig} />
           <VaiheetPieChart pieChartData={vaiheetChartData} chartConfig={vaiheetChartConfig} />
         </div>

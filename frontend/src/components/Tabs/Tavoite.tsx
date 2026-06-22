@@ -6,10 +6,10 @@ import { InputGroup, InputGroupAddon, InputGroupInput} from "@/components/ui/inp
 import { Calendar as CalendarIcon, MailIcon, Plus, Minus } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
-import { Popover, PopoverContent, PopoverTrigger} from "@/components/ui/popover"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Badge } from "@/components/ui/badge"
 import { fi } from "date-fns/locale"
-import { toast } from "sonner"
+
 import { useState, useContext } from "react"
 import { CalculatorContext } from "@/contexts/CalculatorContext"
 
@@ -25,20 +25,27 @@ export function Tavoite() {
 
   const [email, setEmail] = useState("")
 
-  const addOsallistuja = (email: string) => {
-    const emailRegex: RegExp = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+  const trimmedEmail = email.trim()
+  const emailRegex: RegExp = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+  const isEmailInvalid = trimmedEmail.length > 0 && !emailRegex.test(trimmedEmail)
 
-    // Check email when adding a participant to the array
-    if (!emailRegex.test(email)) {
-      toast.error("Syötä kelvollinen sähköposti.", { position: "top-center" })
-    } else {
-      setTavoiteData({...tavoiteData, osallistujat: [...tavoiteData.osallistujat, email]})
-      setEmail("")
+  const addOsallistuja = () => {
+    // Email is optional. Only validate when user has entered something.
+    if (!trimmedEmail || isEmailInvalid) {
+      return
     }
+    setTavoiteData({
+      ...tavoiteData,
+      osallistujat: [...tavoiteData.osallistujat, trimmedEmail],
+    })
+    setEmail("")
   }
 
   const removeOsallistuja = (id: string) => {
-    setTavoiteData({...tavoiteData, osallistujat: tavoiteData.osallistujat.filter((item) => item !== id)})
+    setTavoiteData({
+      ...tavoiteData,
+      osallistujat: tavoiteData.osallistujat.filter((item) => item !== id),
+    })
   }
 
   return (
@@ -70,7 +77,9 @@ export function Tavoite() {
           <h1 className="border-b pb-2 text-base font-semibold sm:text-xl">Perustelut</h1>
           <div className="sm:mx-4">
             {/* For PDF export preview */}
-            <p className="pdf-export-only hidden text-sm whitespace-pre-wrap"> {tavoiteData.perustelut || "-"}</p>
+            <p className="pdf-export-only hidden text-sm whitespace-pre-wrap">
+              {tavoiteData.perustelut || "-"}
+            </p>
 
             <Textarea
               aria-label="Perustelut laatutavoitteelle"
@@ -133,14 +142,16 @@ export function Tavoite() {
               <Label>Sähköposti</Label>
               <InputGroup>
                 <InputGroupInput
-                  aria-label="Osallistujan sähköposti"
+                  type="email"
+                  aria-invalid={isEmailInvalid}
                   className="w-auto text-xs sm:text-sm"
                   placeholder="Kirjoita osallistujan sähköposti"
+                  aria-label="Kirjoita osallistujan sähköposti"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                 />
                 <InputGroupAddon align="inline-end">
-                  <MailIcon className="size-4" />
+                  <MailIcon size="4" />
                 </InputGroupAddon>
               </InputGroup>
             </div>
@@ -148,7 +159,7 @@ export function Tavoite() {
             <Button
               data-pdf-hide
               className="mt-auto ml-auto text-xs sm:text-sm"
-              onClick={() => addOsallistuja(email)}
+              onClick={addOsallistuja}
             >
               Lisää osallistuja
               <Plus />

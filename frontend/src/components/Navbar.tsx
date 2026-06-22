@@ -3,7 +3,7 @@ import { ModeToggle } from "@/components/ModeToggle"
 import { Link, useLocation } from "react-router-dom"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem,DropdownMenuTrigger} from "@/components/ui/dropdown-menu"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Menu } from "lucide-react"
 
 export function Navbar() {
@@ -45,11 +45,11 @@ export function Navbar() {
         </nav>
 
         {/* MOBILE DROPDOWN */}
-        <div className="sm:hidden flex gap-2">
+        <div className="flex gap-2 sm:hidden">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon">
-                <Menu className="h-5 w-5" />
+              <Button variant="ghost" aria-label="Avaa valikko">
+                <Menu />
               </Button>
             </DropdownMenuTrigger>
 

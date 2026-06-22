@@ -12,7 +12,7 @@ import { calculateKokonaistuntimäärä } from "@/utils/calculations"
 import { toast } from "sonner"
 import { useNavigate  } from "react-router-dom"
 
-type Laskenta = {
+type Laskelma = {
   id: string
   otsikko: string
   luoja: string
@@ -28,7 +28,7 @@ export function Library() {
   const [showDeleteModal, setShowDeleteModal] = useState(false)
   const [sorting, setSorting ] = useState("newest")
   const [search, setSearch] = useState("")
-  const [laskelmat, setLaskelmat] = useState<Laskenta[]>([])
+  const [laskelmat, setLaskelmat] = useState<Laskelma[]>([])
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [page, setPage] = useState(1)
   const [rowsPerPage, setRowsPerPage] = useState(1)
@@ -72,10 +72,10 @@ export function Library() {
       setLaskelmat((prev: any[]) => prev.filter((l) => l.id !== selectedId))
       setShowDeleteModal(false)
       setSelectedId(null)
-      toast.success("Laskenta poistettu!", { position: "top-center" })
+      toast.success("Laskelma poistettu!", { position: "top-center" })
     } catch (err) {
       console.error(err)
-      toast.error("Laskennan poistaminen epäonnistui.", { position: "top-center" })
+      toast.error(err instanceof Error ? err.message : "Laskelman poistaminen epäonnistui.", { position: "top-center" })
     }
   }
 
@@ -121,7 +121,7 @@ export function Library() {
         <InputGroup>
           <InputGroupInput 
             className="text-xs sm:text-sm" 
-            placeholder="Kirjoita laskennan otsikko..."
+            placeholder="Kirjoita laskelman otsikko..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           >
@@ -179,7 +179,7 @@ export function Library() {
                       >
                         Poista
                       </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => handleOpen(l.id)}>Avaa laskenta</DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => handleOpen(l.id)}>Avaa laskelma</DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </TableCell>
@@ -212,7 +212,7 @@ export function Library() {
       <Modal
         open={showDeleteModal}
         isOpen={setShowDeleteModal}
-        alertTitle="Haluatko varmasti poistaa laskennan?"
+        alertTitle="Haluatko varmasti poistaa laskelman?"
         description="Toimintoa ei voi peruuttaa."
         confirmText="Poista"
         buttonIcon={<Trash/>}

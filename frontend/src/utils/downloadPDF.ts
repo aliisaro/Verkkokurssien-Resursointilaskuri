@@ -1,14 +1,5 @@
 import html2PDF from "jspdf-html2canvas"
-
-function normalizePdfFileName(fileName?: string): string {
-  const trimmed = fileName?.trim()
-
-  if (!trimmed) {
-    return "Laskenta"
-  }
-
-  return trimmed.toLowerCase().endsWith(".pdf") ? trimmed : `${trimmed}.pdf`
-}
+import { toast } from "sonner"
 
 export async function downloadPDF(setIsExportingPdf: (value: boolean) => void, fileName?: string): Promise<void> {
   setIsExportingPdf(true)
@@ -21,14 +12,10 @@ export async function downloadPDF(setIsExportingPdf: (value: boolean) => void, f
         document.querySelectorAll<HTMLElement>("#pdf-content .pdf-page, #pdf-sisalto .pdf-page")
       )
 
-      if (!pages.length) {
-        return
-      }
-
       await document.fonts?.ready
 
       await html2PDF(pages, {
-        output: normalizePdfFileName(fileName),
+        output: (fileName),
         jsPDF: {
           format: "a4",
           unit: "pt",
@@ -47,6 +34,9 @@ export async function downloadPDF(setIsExportingPdf: (value: boolean) => void, f
           left: 24,
         },
       })
+    } catch (err) {
+      console.error(err)
+      toast.error("PDF-vienti epäonnistui.", { position: "top-center" })
     } finally {
       setIsExportingPdf(false)
     }

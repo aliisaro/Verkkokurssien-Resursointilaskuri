@@ -27,9 +27,9 @@ export function Calculator() {
   const [isExportingPdf, setIsExportingPdf] = useState(false)
   const tabScrollContainerRef = useRef<HTMLDivElement>(null)
 
-  const { tavoiteData, setTavoiteData, toteutusData, setToteutusData, skaalausData, setSkaalausData } = useCalculatorState()
+  const { tavoiteData, setTavoiteData, toteutusData, setToteutusData, skaalausData, setSkaalausData, vaiheSplit, setVaiheSplit} = useCalculatorState()
 
-  const calculationValues = calculateResults(tavoiteData, toteutusData, skaalausData)
+  const calculationValues = calculateResults(tavoiteData, toteutusData, skaalausData, vaiheSplit)
 
   const { setUnsavedChanges, skipNextChange, blocker } = useUnsavedChangesGuard([tavoiteData, toteutusData, skaalausData])
 
@@ -78,6 +78,7 @@ export function Calculator() {
         tavoiteData, setTavoiteData,
         toteutusData, setToteutusData,
         skaalausData, setSkaalausData,
+        vaiheSplit, setVaiheSplit,
         calculations: calculationValues,
       }}
     >
@@ -185,7 +186,6 @@ export function Calculator() {
           loading={isExportingPdf}
           loadingText="PDF-tiedostoa luodaan..."
           showInput={true}
-          inputLabel={"Tiedoston nimi"}
         />
       )}
 
@@ -193,12 +193,12 @@ export function Calculator() {
         <Modal
           open={showSaveModal}
           isOpen={(open) => setShowSaveModal(open)}
-          alertTitle="Tallenna laskenta"
+          alertTitle="Tallenna laskelma"
           description="Varmista, että kaikki tiedot ovat oikein ennen tallentamista."
           confirmText="Tallenna"
           buttonIcon={<Save />}
           initialValue={otsikko}
-          placeholder="Kirjoita laskennan otsikko..."
+          placeholder="Kirjoita laskelman otsikko..."
           onConfirm={async (calculationTitle) => {
             const success = await handleSave(calculationTitle)
             if (success) setShowSaveModal(false)
@@ -206,7 +206,6 @@ export function Calculator() {
           loading={isSaving}
           loadingText="Laskentaa tallennetaan..."
           showInput={true}
-          inputLabel={"Laskennan otsikko"}
         />
       )}
 

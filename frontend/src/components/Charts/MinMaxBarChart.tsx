@@ -14,7 +14,7 @@ export function MinMaxBarChart({ barChartData, chartConfig }: MinMaxBarChartProp
     <Card className="shadow-md sm:mx-4">
       <CardHeader>
         <div className="flex items-center gap-2">
-          <CardTitle>Minimi-nykyinen-maksimi</CardTitle>
+          <CardTitle className="text-md sm:text-lg">Minimi-nykyinen-maksimi</CardTitle>
           <Tooltip>
             <TooltipTrigger asChild>
               <button
@@ -26,10 +26,8 @@ export function MinMaxBarChart({ barChartData, chartConfig }: MinMaxBarChartProp
               </button>
             </TooltipTrigger>
             <TooltipContent className="flex flex-col gap-1">
-                Minimi: <br></br>
-                Kaikki arviot 1 ja skaalauskeskiarvo 5 → kerroin 0.7.
-                Maksimi: <br></br>
-                Kaikki arviot 5 ja skaalauskeskiarvo 1 → kerroin 1.3.
+                <p>Minimi: Kaikki arviot 1 ja skaalauskeskiarvo 5 → skaalauskerroin 0.7.</p>
+                <p>Maksimi: Kaikki arviot 5 ja skaalauskeskiarvo 1 → skaalauskerroin 1.3.</p>
             </TooltipContent>
           </Tooltip>
         </div>

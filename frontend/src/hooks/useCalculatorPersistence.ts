@@ -37,9 +37,8 @@ export function useCalculatorPersistence({
     try {
       setIsSaving(true)
       setUnsavedChanges(false)
-      const title = calculationTitle || "nimetön"
       const payload = {
-        otsikko: title,
+        otsikko: calculationTitle,
         luoja: "example@email.com",
         tavoite: tavoiteData,
         toteutus: toteutusData,
@@ -52,13 +51,13 @@ export function useCalculatorPersistence({
       } else {
         const created = await api.saveCalculation(payload)
         navigate(`/resursointilaskuri/${created.id}`, { replace: true })
-        toast.success("Laskenta tallennettu!", { position: "top-center" })
+        toast.success("Laskelma tallennettu!", { position: "top-center" })
       }
-      setOtsikko(title)
+      setOtsikko(otsikko)
       return true
     } catch (err) {
       console.error(err)
-      toast.error("Tallentaminen epäonnistui.", { position: "top-center" })
+      toast.error(err instanceof Error ? err.message : "Tallentaminen epäonnistui.", { position: "top-center" })
       return false
     } finally {
       setIsSaving(false)

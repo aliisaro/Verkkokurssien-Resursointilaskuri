@@ -26,6 +26,12 @@ export interface JakaumaRivi {
   osuus: number
 }
 
+export interface VaiheSplit {
+  ennen: number
+  aikana: number
+  jälkeen: number
+}
+
 // Shared calculated values
 export interface Calculations {
   perusvaikutus: number
@@ -48,6 +54,8 @@ export type CalculatorContextType = {
   skaalausData: SkaalausData
   setSkaalausData: (data: SkaalausData) => void
   calculations: Calculations
+  vaiheSplit: VaiheSplit
+  setVaiheSplit: (data: VaiheSplit) => void
 }
 
 // Shared context for the calculator

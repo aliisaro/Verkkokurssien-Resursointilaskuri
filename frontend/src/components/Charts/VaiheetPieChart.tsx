@@ -1,8 +1,12 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle,} from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Pie, PieChart, LabelList } from "recharts"
-import { ChartContainer, ChartLegend, ChartLegendContent, type ChartConfig } from "@/components/ui/chart"
-import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
-import { InfoIcon } from "lucide-react";
+import { ChartContainer, ChartLegend, ChartLegendContent, type ChartConfig} from "@/components/ui/chart"
+import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip"
+import { InfoIcon } from "lucide-react"
+import { AdjustSplit } from "../AdjustSplit"
+import { useState } from "react"
+import { ChevronUpIcon, ChevronDownIcon } from "lucide-react"
+import { Button } from "@/components/ui/button"
 
 interface pieChartProps {
   pieChartData: { otsikko: string; arvo: number; osuus: number }[]
@@ -10,11 +14,13 @@ interface pieChartProps {
 }
 
 export function VaiheetPieChart({ pieChartData, chartConfig }: pieChartProps) {
+  const [showEditSplit, setShowEditSplit] = useState(false)
+
   return (
     <Card className="flex flex-col shadow-md">
-      <CardHeader className="items-center">
-        <div className="flex items-center gap-2">
-        <CardTitle>Vaiheet</CardTitle>
+      <CardHeader>
+        <div className="flex gap-2">
+          <CardTitle className="text-md sm:text-lg">Jakautuminen vaiheisiin</CardTitle>
           <Tooltip>
             <TooltipTrigger asChild>
               <button
@@ -25,14 +31,32 @@ export function VaiheetPieChart({ pieChartData, chartConfig }: pieChartProps) {
                 <InfoIcon size={18} className="shrink-0" />
               </button>
             </TooltipTrigger>
-            <TooltipContent className="flex flex-col gap-2 items-start">
-              <p>Ennen: Suunnittelu ja valmistelu ennen toteutusta. <br></br></p>
-              <p>Aikana: Opetus, ohjaus ja hallinnointi.<br></br></p>
-              <p>Jälkeen: Arviointi, palaute ja viimeistely.<br></br></p>
+            <TooltipContent className="flex flex-col items-start gap-2">
+              <p>Ennen: Suunnittelu ja valmistelu ennen toteutusta.</p>
+              <p>Aikana: Opetus, ohjaus ja hallinnointi.</p>
+              <p>Jälkeen: Arviointi, palaute ja viimeistely.</p>
             </TooltipContent>
           </Tooltip>
-          </div>
-        <CardDescription className="text-xs sm:text-sm">Miten tunnit jakautuvat toteutuksen vaiheisiin.</CardDescription>
+
+          <Button
+            variant="ghost"
+            size="xs"
+            onClick={() => setShowEditSplit((prev) => !prev)}
+            aria-expanded={showEditSplit}
+            className="ml-auto"
+          >
+            Muokkaa
+            {showEditSplit ? (
+              <>
+                <ChevronUpIcon size="6" />
+              </>
+            ) : (
+              <>
+                <ChevronDownIcon size="6" />
+              </>
+            )}
+          </Button>
+        </div>
       </CardHeader>
       <CardContent className="flex-1">
         <ChartContainer
@@ -48,10 +72,11 @@ export function VaiheetPieChart({ pieChartData, chartConfig }: pieChartProps) {
               cx="50%"
               cy="50%"
               outerRadius="100%"
+              isAnimationActive={false}
             >
               <LabelList
-                dataKey={(entry: { arvo: string; osuus: number }) =>
-                  `${Math.round(Number(entry.arvo))} h (${Math.round(entry.osuus)}%)`
+                dataKey={(entry: { arvo: number; osuus: number }) =>
+                  `${entry.arvo.toFixed(1)} h  (${Math.round(entry.osuus)}%)`
                 }
                 position="inside"
                 fontSize={14}
@@ -61,10 +86,12 @@ export function VaiheetPieChart({ pieChartData, chartConfig }: pieChartProps) {
             <ChartLegend
               itemSorter={null}
               content={<ChartLegendContent nameKey="otsikko" />}
-              className="-translate-y-2 flex-wrap gap-2 mt-2 *:flex-1 *:basis-auto *:justify-center"
+              className="mt-2 flex-wrap gap-2 *:flex-1 *:basis-auto *:justify-center"
             />
           </PieChart>
         </ChartContainer>
+
+        {showEditSplit && <AdjustSplit />}
       </CardContent>
     </Card>
   )

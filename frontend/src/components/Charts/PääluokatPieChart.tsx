@@ -1,4 +1,4 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Pie, PieChart, LabelList } from "recharts"
 import { ChartContainer, ChartLegend, ChartLegendContent, type ChartConfig } from "@/components/ui/chart"
 
@@ -7,14 +7,13 @@ interface PieChartProps {
   chartConfig: ChartConfig
 }
 
-export function PääluokatPieChart({ pieChartData, chartConfig }: PieChartProps) {
+export function PääluokatPieChart({pieChartData, chartConfig}: PieChartProps) {
   return (
     <Card className="flex flex-col shadow-md">
-      <CardHeader className="items-center">
-        <CardTitle>Pääluokat</CardTitle>
-        <CardDescription className="text-xs sm:text-sm">Miten tunnit jakautuvat toteutuksen pääluokkiin.</CardDescription>
+      <CardHeader>
+        <CardTitle className="text-md sm:text-lg">Jakautuminen pääluokkiin</CardTitle>
       </CardHeader>
-      
+
       <CardContent className="flex-1">
         <ChartContainer
           config={chartConfig}
@@ -29,6 +28,7 @@ export function PääluokatPieChart({ pieChartData, chartConfig }: PieChartProps
               cx="50%"
               cy="50%"
               outerRadius="100%"
+              isAnimationActive={false}
             >
               <LabelList
                 dataKey={(entry: { arvo: number; osuus: number }) =>

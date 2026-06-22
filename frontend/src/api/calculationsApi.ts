@@ -1,7 +1,13 @@
-const BASE_URL = "http://localhost:3001/api/laskenta"
+const BASE_URL = "http://localhost:3001/api/laskelma"
 
 export async function getCalculations() {
   const res = await fetch(BASE_URL)
+
+  if (!res.ok) {
+    const { error } = await res.json()
+    throw new Error(error ?? "Laskelmien hakeminen epäonnistui.")
+  }
+
   return res.json()
 }
 
@@ -11,7 +17,8 @@ export async function getCalculation(id: string) {
   })
 
   if (!res.ok) {
-    throw new Error("Avaaminen epäonnistui.")
+    const { error } = await res.json()
+    throw new Error(error ?? "Lataaminen epäonnistui.")
   }
 
   return res.json()
@@ -27,7 +34,8 @@ export async function saveCalculation(data: any) {
   })
 
   if (!res.ok) {
-    throw new Error("Tallennus epäonnistui.")
+    const { error } = await res.json()
+    throw new Error(error ?? "Tallentaminen epäonnistui.")
   }
 
   return res.json()
@@ -39,7 +47,8 @@ export async function deleteCalculation(id: string) {
   })
 
   if (!res.ok) {
-    throw new Error("Poistaminen epäonnistui.")
+    const { error } = await res.json()
+    throw new Error(error ?? "Poistaminen epäonnistui.")
   }
 
   return res.json()
@@ -55,7 +64,8 @@ export async function updateCalculation(id: string, data: any) {
   })
 
   if (!res.ok) {
-    throw new Error("Muutosten tallentaminen epäonnistui.")
+    const { error } = await res.json()
+    throw new Error(error ?? "Päivittäminen epäonnistui.")
   }
 
   return res.json()
