@@ -158,11 +158,11 @@ export function Tavoite() {
 
             <Button
               data-pdf-hide
-              className="mt-auto ml-auto text-xs sm:text-sm"
+              className="mt-auto ml-auto w-full text-xs sm:w-auto sm:text-sm"
               onClick={addOsallistuja}
             >
-              Lisää osallistuja
               <Plus />
+              Lisää osallistuja
             </Button>
           </div>
 

@@ -14,38 +14,27 @@ export function Toteutus() {
   return (
     <CardContent>
       <div className="flex flex-col gap-8 mt-2">
-        <Card className="flex flex-row items-center justify-between p-2 sm:p-4 sm:w-[60%]">
+        <Card className="flex flex-col gap-4 p-4 sm:w-[60%] sm:flex-row sm:items-center sm:justify-between">
           <div className="flex-1 space-y-1">
             <h1 className="text-base font-semibold sm:text-xl">Perustuntimäärä</h1>
-            <p className="text-xs text-muted-foreground sm:text-sm ">Voit muuttaa tätä arvoa tarpeen mukaan.</p>
+            <p className="text-xs text-muted-foreground sm:text-sm">Voit muuttaa tätä arvoa tarpeen mukaan.</p>
           </div>
 
-          {/* For PDF export preview */}
           <span className="hidden pdf-export-only my-auto ml-auto text-sm font-medium">{toteutusData.perustuntimäärä} h</span>
-          
+
           <ButtonGroup className="w-full sm:w-auto">
             <ButtonGroupText className="w-full justify-center sm:w-15">{`${toteutusData.perustuntimäärä} h`}</ButtonGroupText>
             <Button
               variant="outline"
               aria-label="Vähennä perustuntimäärää"
-              onClick={() => {
-                setToteutusData({
-                  ...toteutusData,
-                  perustuntimäärä: toteutusData.perustuntimäärä - 1,
-                })
-              }}
+              onClick={() => setToteutusData({ ...toteutusData, perustuntimäärä: toteutusData.perustuntimäärä - 1 })}
             >
               <MinusIcon className="size-4" />
             </Button>
             <Button
               variant="outline"
               aria-label="Lisää perustuntimäärää"
-              onClick={() => {
-                setToteutusData({
-                  ...toteutusData,
-                  perustuntimäärä: toteutusData.perustuntimäärä + 1,
-                })
-              }}
+              onClick={() => setToteutusData({ ...toteutusData, perustuntimäärä: toteutusData.perustuntimäärä + 1 })}
             >
               <PlusIcon className="size-4" />
             </Button>

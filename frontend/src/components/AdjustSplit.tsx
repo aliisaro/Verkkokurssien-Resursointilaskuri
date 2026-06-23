@@ -1,6 +1,8 @@
 import { useContext } from "react"
 import { CalculatorContext } from "@/contexts/CalculatorContext"
-import { Input } from "@/components/ui/input"
+import { ButtonGroup, ButtonGroupText } from "@/components/ui/button-group"
+import { MinusIcon, PlusIcon } from "lucide-react"
+import { Button } from "@/components/ui/button"
 
 type Key = "ennen" | "aikana" | "jälkeen"
 
@@ -13,10 +15,10 @@ export function AdjustSplit() {
   const keys: Key[] = ["ennen", "aikana", "jälkeen"]
 
   function updateHours(key: Key, value: number) {
-    setVaiheSplit({
-      ...vaiheSplit,
-      [key]: Math.max(0, value),
-    })
+    const newTotal = Object.entries(vaiheSplit)
+      .reduce((sum, [k, v]) => sum + (k === key ? value : v), 0)
+    if (newTotal > 100) return
+    setVaiheSplit({ ...vaiheSplit, [key]: Math.max(0, value) })
   }
 
   const splitTotal = vaiheSplit.ennen + vaiheSplit.aikana + vaiheSplit.jälkeen
@@ -24,24 +26,48 @@ export function AdjustSplit() {
 
   return (
     <div className="space-y-3">
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {keys.map((key) => (
           <div key={key} className="relative">
-            <Input
-              type="number"
-              step={0.5}
-              value={vaiheSplit[key]}
-              onChange={(e) => updateHours(key, Number(e.target.value))}
-              className="pr-7"
-            />
-            <span className="absolute right-2 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">%</span>
+
+            <ButtonGroup className="w-full sm:w-auto">
+              <ButtonGroupText className="min-w-12">
+                <input
+                  type="number"
+                  className="text-xs w-full text-center [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                  value={vaiheSplit[key]}
+                  onChange={(e) => updateHours(key, Number(e.target.value))}
+                />
+                <span className="text-muted-foreground">%</span>
+              </ButtonGroupText>
+              <Button
+                size="icon-xs"
+                variant="outline"
+                aria-label="Vähennä vaiheen prosenttimäärää"
+                onClick={() => updateHours(key, vaiheSplit[key] - 1)}
+              >
+                <MinusIcon className="size-4" />
+              </Button>
+              <Button
+                size="icon-xs"
+                variant="outline"
+                aria-label="Lisää vaiheen prosenttimäärää"
+                onClick={() => updateHours(key, vaiheSplit[key] + 1)}
+              >
+                <PlusIcon className="size-4" />
+              </Button>
+            </ButtonGroup>
           </div>
         ))}
       </div>
 
       <div className="grid grid-cols-2">
-        <p className="text-xs text-muted-foreground sm:text-sm">Yhteensä: {splitTotal.toFixed(1)}%</p>
-        <p className="text-xs text-muted-foreground sm:text-sm">Jäljellä: {remaining.toFixed(1)}%</p>
+        <p className="text-xs text-muted-foreground sm:text-sm">
+          Yhteensä: {splitTotal.toFixed(1)}%
+        </p>
+        <p className="text-xs text-muted-foreground sm:text-sm">
+          Jäljellä: {remaining.toFixed(1)}%
+        </p>
       </div>
     </div>
   )

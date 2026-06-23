@@ -112,15 +112,12 @@ export function calculateJakautuminenPääluokkiin( arviot: Record<string, numbe
 
 // Calculate how total hours are divided into stages of the teaching period
 export function calculateJakautuminenVaiheisiin(kokonaistunnit: number, split: { ennen: number; aikana: number; jälkeen: number }) {
-  const total = split.ennen + split.aikana + split.jälkeen
-
-  const toPercentage = (v: number) => (total > 0 ? (v / total) * 100 : 0)
-  const toHours = (v: number) => (total > 0 ? (v / total) * kokonaistunnit : 0)
+  const toHours = (v: number) => (v / 100) * kokonaistunnit
 
   return [
-    { otsikko: "Ennen", arvo: toHours(split.ennen), osuus: toPercentage(split.ennen) },
-    { otsikko: "Aikana", arvo: toHours(split.aikana), osuus: toPercentage(split.aikana) },
-    { otsikko: "Jälkeen", arvo: toHours(split.jälkeen), osuus: toPercentage(split.jälkeen) },
+    { otsikko: "Ennen", arvo: toHours(split.ennen), osuus: split.ennen },
+    { otsikko: "Aikana", arvo: toHours(split.aikana), osuus: split.aikana },
+    { otsikko: "Jälkeen", arvo: toHours(split.jälkeen), osuus: split.jälkeen },
   ]
 }
 export interface CalculationResults {

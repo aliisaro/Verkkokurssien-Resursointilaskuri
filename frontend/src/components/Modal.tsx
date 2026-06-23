@@ -55,7 +55,7 @@ export function Modal(props: ModalProps) {
                     aria-label={placeholder}
                     aria-invalid={showInput && hasTriedConfirm && !trimmedValue}
                     onChange={(event) => setValue(event.target.value)}
-                    className="mb-6"
+                    className="text-sm mb-2 sm:mb-6 sm:text-md"
                   />
                 </>
               )}
