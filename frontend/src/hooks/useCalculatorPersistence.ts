@@ -3,7 +3,11 @@ import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { toast } from "sonner"
 import * as api from "@/api/calculationsApi"
-import type { TavoiteData, ToteutusData, SkaalausData} from "@/contexts/CalculatorContext"
+import type {
+  TavoiteData,
+  ToteutusData,
+  SkaalausData,
+} from "@/context/CalculatorContext"
 
 interface persistenceParams {
   id?: string
@@ -57,13 +61,15 @@ export function useCalculatorPersistence({
       return true
     } catch (err) {
       console.error(err)
-      toast.error(err instanceof Error ? err.message : "Tallentaminen epäonnistui.", { position: "top-center" })
+      toast.error(
+        err instanceof Error ? err.message : "Tallentaminen epäonnistui.",
+        { position: "top-center" }
+      )
       return false
     } finally {
       setIsSaving(false)
     }
   }
-
 
   // If id exists in the params, load the existing calculation values
   useEffect(() => {

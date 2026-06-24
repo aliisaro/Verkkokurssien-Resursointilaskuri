@@ -14,7 +14,7 @@ export function SijoittuminenChart({ barChartData, chartConfig }: SijoittuminenC
     <Card className="shadow-md sm:mx-4">
       <CardHeader>
         <div className="flex items-center gap-2">
-          <CardTitle className="text-md sm:text-lg">Sijoittuminen vaihteluvälillä</CardTitle>
+          <CardTitle className="text-md sm:text-lg">Sijoittuminen (0-100%)</CardTitle>
           <Tooltip>
             <TooltipTrigger asChild>
               <button

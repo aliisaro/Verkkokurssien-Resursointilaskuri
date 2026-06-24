@@ -1,5 +1,5 @@
 import { useContext } from "react"
-import { CalculatorContext } from "@/contexts/CalculatorContext"
+import { CalculatorContext } from "@/context/CalculatorContext"
 import { ButtonGroup, ButtonGroupText } from "@/components/ui/button-group"
 import { MinusIcon, PlusIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -15,8 +15,10 @@ export function AdjustSplit() {
   const keys: Key[] = ["ennen", "aikana", "jälkeen"]
 
   function updateHours(key: Key, value: number) {
-    const newTotal = Object.entries(vaiheSplit)
-      .reduce((sum, [k, v]) => sum + (k === key ? value : v), 0)
+    const newTotal = Object.entries(vaiheSplit).reduce(
+      (sum, [k, v]) => sum + (k === key ? value : v),
+      0
+    )
     if (newTotal > 100) return
     setVaiheSplit({ ...vaiheSplit, [key]: Math.max(0, value) })
   }
@@ -29,12 +31,11 @@ export function AdjustSplit() {
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {keys.map((key) => (
           <div key={key} className="relative">
-
             <ButtonGroup className="w-full sm:w-auto">
               <ButtonGroupText className="min-w-12">
                 <input
                   type="number"
-                  className="text-xs w-full text-center [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                  className="w-full [appearance:textfield] text-center text-xs [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                   value={vaiheSplit[key]}
                   onChange={(e) => updateHours(key, Number(e.target.value))}
                 />

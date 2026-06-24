@@ -23,13 +23,24 @@ export function Modal(props: ModalProps) {
   const [value, setValue] = useState(initialValue ?? "")
   const [hasTriedConfirm, setHasTriedConfirm] = useState(false)
   const trimmedValue = value.trim()
+  const [progress, setProgress] = useState(0)
 
   useEffect(() => {
-    if (open) {
-      setValue(initialValue ?? "")
-      setHasTriedConfirm(false)
-    }
-  }, [open, initialValue])
+    if (!loading) return
+
+    setProgress(0)
+    const interval = setInterval(() => {
+      setProgress((current) => {
+        if (current >= 95) {
+          clearInterval(interval)
+          return current
+        }
+        return Math.min(95, current + Math.random() * 25)
+      })
+    }, 500)
+
+    return () => clearInterval(interval)
+  }, [loading])
 
   return (
     <AlertDialog open={open} onOpenChange={isOpen}>
@@ -38,7 +49,7 @@ export function Modal(props: ModalProps) {
         {loading === true ? (
           <div className="flex flex-col gap-2">
             <p>{loadingText}</p>
-            <Progress value={undefined} className="animate-pulse" />
+            <Progress value={progress} className='transition-all duration-300'/>
           </div>
         ) : (
           <div>

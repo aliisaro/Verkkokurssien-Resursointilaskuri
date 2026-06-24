@@ -10,7 +10,7 @@ import { Skaalaus } from "@/components/tabs/Skaalaus"
 import { Yhteenveto } from "@/components/tabs/Yhteenveto"
 import { useRef, useState } from "react"
 import { ArrowLeft, ArrowRight, Download, Save } from "lucide-react"
-import { CalculatorContext } from "@/contexts/CalculatorContext"
+import { CalculatorContext } from "@/context/CalculatorContext"
 import { PdfExport } from "@/components/PdfExport"
 import { downloadPDF } from "@/utils/downloadPDF"
 import { useParams } from "react-router-dom"
@@ -27,16 +27,38 @@ export function Calculator() {
   const [isExportingPdf, setIsExportingPdf] = useState(false)
   const tabScrollContainerRef = useRef<HTMLDivElement>(null)
 
-  const { tavoiteData, setTavoiteData, toteutusData, setToteutusData, skaalausData, setSkaalausData, vaiheSplit, setVaiheSplit} = useCalculatorState()
+  const {
+    tavoiteData,
+    setTavoiteData,
+    toteutusData,
+    setToteutusData,
+    skaalausData,
+    setSkaalausData,
+    vaiheSplit,
+    setVaiheSplit,
+  } = useCalculatorState()
 
-  const calculationValues = calculateResults(tavoiteData, toteutusData, skaalausData, vaiheSplit)
+  const calculationValues = calculateResults(
+    tavoiteData,
+    toteutusData,
+    skaalausData,
+    vaiheSplit
+  )
 
-  const { setUnsavedChanges, skipNextChange, blocker } = useUnsavedChangesGuard([tavoiteData, toteutusData, skaalausData])
+  const { setUnsavedChanges, skipNextChange, blocker } = useUnsavedChangesGuard(
+    [tavoiteData, toteutusData, skaalausData]
+  )
 
   const { otsikko, isSaving, handleSave } = useCalculatorPersistence({
-    id, tavoiteData, toteutusData, skaalausData,
-    setTavoiteData, setToteutusData, setSkaalausData,
-    setUnsavedChanges, skipNextChange,
+    id,
+    tavoiteData,
+    toteutusData,
+    skaalausData,
+    setTavoiteData,
+    setToteutusData,
+    setSkaalausData,
+    setUnsavedChanges,
+    skipNextChange,
   })
 
   const { kokonaistuntimäärä } = calculationValues
@@ -49,7 +71,7 @@ export function Calculator() {
   ] as const
 
   const navigationList: string[] = navigationSteps.map((step) => step.value)
-  
+
   const index = navigationList.indexOf(currentTab)
 
   function changeTab(value: string) {
@@ -75,20 +97,24 @@ export function Calculator() {
   return (
     <CalculatorContext.Provider
       value={{
-        tavoiteData, setTavoiteData,
-        toteutusData, setToteutusData,
-        skaalausData, setSkaalausData,
-        vaiheSplit, setVaiheSplit,
+        tavoiteData,
+        setTavoiteData,
+        toteutusData,
+        setToteutusData,
+        skaalausData,
+        setSkaalausData,
+        vaiheSplit,
+        setVaiheSplit,
         calculations: calculationValues,
       }}
     >
       <div className="mx-auto grid w-full max-w-[calc(84rem)] gap-4 xl:grid-cols-[9rem_minmax(0,1fr)_9rem] xl:items-start">
-
         <div className="hidden xl:block" />
 
         <Card className="flex h-[calc(100vh-10rem)] w-full max-w-4xl flex-col gap-4 overflow-hidden p-0 sm:h-auto sm:gap-6 xl:max-w-none">
-          <CardHeader className="m-2 mb-0 rounded-md bg-muted-foreground p-2 flex justify-between gap-2">
-            <CardTitle className="text-xl text-white sm:text-3xl">{currentTab}</CardTitle>
+          <CardHeader className="m-2 mb-0 flex justify-between gap-2 rounded-md bg-muted-foreground p-2">
+            <CardTitle className="text-xl text-white sm:text-3xl">{currentTab} </CardTitle>
+
             {/*On mobile show total hours in the header */}
             {showSummary && (
               <Badge variant="orange" className="my-auto xl:hidden">Tuntiarvio {kokonaistuntimäärä.toFixed(2)}h</Badge>
@@ -101,7 +127,10 @@ export function Calculator() {
             onValueChange={changeTab}
             className="flex min-h-0 flex-1 flex-col"
           >
-            <div ref={tabScrollContainerRef} className="min-h-0 flex-1 overflow-y-auto">
+            <div
+              ref={tabScrollContainerRef}
+              className="min-h-0 flex-1 overflow-y-auto"
+            >
               <TabsContent value="Tavoite"><Tavoite /></TabsContent>
               <TabsContent value="Toteutus"><Toteutus /></TabsContent>
               <TabsContent value="Skaalaus"><Skaalaus /></TabsContent>
@@ -151,11 +180,17 @@ export function Calculator() {
                 </Button>
               ) : (
                 <div className="flex justify-end gap-1 sm:gap-2">
-                  <Button onClick={() => setShowDownloadModal(true)} aria-label="Lataa PDF-tiedosto laskennasta">
+                  <Button
+                    onClick={() => setShowDownloadModal(true)}
+                    aria-label="Lataa PDF-tiedosto laskennasta"
+                  >
                     <span className="hidden sm:block">Lataa PDF</span>
                     <Download />
                   </Button>
-                  <Button onClick={() => setShowSaveModal(true)} aria-label="Tallenna laskenta">
+                  <Button
+                    onClick={() => setShowSaveModal(true)}
+                    aria-label="Tallenna laskenta"
+                  >
                     <span className="hidden sm:block">Tallenna</span>
                     <Save />
                   </Button>
@@ -181,7 +216,9 @@ export function Calculator() {
           initialValue={otsikko}
           placeholder="Kirjoita tiedoston nimi..."
           onConfirm={(fileName) => {
-            downloadPDF(setIsExportingPdf, fileName).then(() => setShowDownloadModal(false))
+            downloadPDF(setIsExportingPdf, fileName).then(() =>
+              setShowDownloadModal(false)
+            )
           }}
           loading={isExportingPdf}
           loadingText="PDF-tiedostoa luodaan..."
