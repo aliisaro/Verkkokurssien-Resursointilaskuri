@@ -28,9 +28,9 @@ export function Modal(props: ModalProps) {
   useEffect(() => {
     if (!loading) return
 
-    setProgress(0)
     const interval = setInterval(() => {
       setProgress((current) => {
+        if (current === 0) return Math.random() * 25
         if (current >= 95) {
           clearInterval(interval)
           return current
@@ -39,7 +39,10 @@ export function Modal(props: ModalProps) {
       })
     }, 500)
 
-    return () => clearInterval(interval)
+    return () => {
+      clearInterval(interval)
+      setProgress(0)
+    }
   }, [loading])
 
   return (
