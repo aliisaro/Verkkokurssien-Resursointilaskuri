@@ -1,12 +1,7 @@
 import { useState } from "react"
 import { toteutusOsaAlueet } from "@/data/osaAlueetData"
 import { skaalaustekijät } from "@/data/skaalausTekijätData"
-import type {
-  TavoiteData,
-  ToteutusData,
-  SkaalausData,
-  VaiheSplit,
-} from "@/context/CalculatorContext"
+import type { TavoiteData, ToteutusData, SkaalausData, VaiheSplit } from "@/context/CalculatorContext"
 
 // Give the calculator inital values
 export function useCalculatorState() {

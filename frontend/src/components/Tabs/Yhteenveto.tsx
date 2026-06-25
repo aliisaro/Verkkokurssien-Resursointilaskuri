@@ -1,9 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card"
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
+import { Tooltip, TooltipContent, TooltipTrigger} from "@/components/ui/tooltip"
 import { InfoIcon } from "lucide-react"
 import { CalculatorContext } from "@/context/CalculatorContext"
 import { useContext } from "react"
@@ -93,12 +89,8 @@ export function Yhteenveto() {
           <div className="rounded-xl bg-linear-to-r from-chart-2 to-[#4e8a85] p-4 text-white shadow-md">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h1 className="text-sm font-semibold sm:text-base">
-                  {calculationsArray[0].otsikko}
-                </h1>
-                <p className="mt-1 text-2xl font-semibold sm:text-3xl">
-                  {calculationsArray[0].lasku} h
-                </p>
+                <h1 className="text-sm font-semibold sm:text-base">{calculationsArray[0].otsikko}</h1>
+                <p className="mt-1 text-2xl font-semibold sm:text-3xl">{calculationsArray[0].lasku} h</p>
               </div>
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -124,14 +116,10 @@ export function Yhteenveto() {
                 key={item.otsikko}
                 className="flex flex-1 flex-row items-end justify-between p-4 shadow-md"
               >
-                <h1 className="text-sm font-semibold sm:text-base">
-                  {item.otsikko}
-                </h1>
+                <h1 className="text-sm font-semibold sm:text-base">{item.otsikko}</h1>
 
                 <div className="flex flex-row items-center gap-2">
-                  <h1 className="text-sm font-medium sm:text-base">
-                    {item.lasku}
-                  </h1>
+                  <h1 className="text-sm font-medium sm:text-base">{item.lasku}</h1>
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <button
@@ -153,25 +141,13 @@ export function Yhteenveto() {
         </div>
 
         {/*Bar charts */}
-        <MinMaxBarChart
-          barChartData={barChartDataMinMax}
-          chartConfig={chartConfig}
-        />
-        <SijoittuminenChart
-          barChartData={barChartDataSijoittuminen}
-          chartConfig={chartConfig}
-        />
+        <MinMaxBarChart barChartData={barChartDataMinMax} chartConfig={chartConfig}/>
+        <SijoittuminenChart barChartData={barChartDataSijoittuminen} chartConfig={chartConfig}/>
 
         {/*Pie charts */}
         <div className="mb-2 grid items-start gap-4 sm:mx-4 sm:grid-cols-2">
-          <PääluokatPieChart
-            pieChartData={pääluokatChartData}
-            chartConfig={pääluokatChartConfig}
-          />
-          <VaiheetPieChart
-            pieChartData={vaiheetChartData}
-            chartConfig={vaiheetChartConfig}
-          />
+          <PääluokatPieChart pieChartData={pääluokatChartData} chartConfig={pääluokatChartConfig}/>
+          <VaiheetPieChart pieChartData={vaiheetChartData} chartConfig={vaiheetChartConfig}/>
         </div>
       </div>
     </CardContent>

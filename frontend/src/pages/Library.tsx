@@ -36,9 +36,7 @@ export function Library() {
   const containerRef = useRef<HTMLDivElement>(null)
 
   // Filter calculations by title (for the search bar)
-  const filteredLaskelmat = laskelmat.filter((l) =>
-    l.otsikko.toLowerCase().includes(search.toLowerCase())
-  )
+  const filteredLaskelmat = laskelmat.filter((l) => l.otsikko.toLowerCase().includes(search.toLowerCase()))
 
   // Sort filtered calculations by creation date
   const sortedLaskelmat = [...filteredLaskelmat].sort((a: Laskelma, b: Laskelma) => {

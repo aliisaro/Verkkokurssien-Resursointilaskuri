@@ -5,7 +5,7 @@ export const toteutusOsaAlueet = [
       { osaAlue: "Aiheen laajuus / syvyys", kuvaus: "Sisällön määrä ja kompleksisuus; laajempi ja syvempi kokonaisuus lisää suunnittelua ja ohjausta." },
       { osaAlue: "Kokeiluluonne / kehitystyö", kuvaus: "Uusien ratkaisujen tai pilottien osuus; epävarmuus ja iterointi lisäävät työmäärää." },
       { osaAlue: "Tavoiteltu oppimistavoitteiden taso", kuvaus: "Kognitiivinen vaatimustaso (esim. soveltaminen, analyysi, synteesi)." },
-      { osaAlue: "Tavoiteltu oppimiskokemus / laatutaso", kuvaus: "Laatutaso päätetään Tavoite-välilehdellä; arvo ohjautuu automaattisesti tähän." },
+      { osaAlue: "Laatutavoite", kuvaus: "Laatutavoite päätetään Tavoite-välilehdellä; arvo ohjautuu automaattisesti tähän." },
     ]
   },
   {

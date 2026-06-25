@@ -18,14 +18,14 @@ export function Sidebar({ showSidebar, calculations }: SidebarProps) {
     <div className="sticky top-4 hidden w-48 self-start xl:block">
       <Card className="gap-3 p-3 text-center">
         <p className="text-sm font-medium">Tuntiarvio</p>
-        <p className="text-2xl font-semibold">{kokonaistuntimäärä.toFixed(2)}h</p>
+        <p className="text-2xl font-semibold">{kokonaistuntimäärä.toFixed(2)} h</p>
 
         <div className="flex flex-col items-center gap-1">
-          <p className="text-xs text-muted-foreground">{maksimi.toFixed(1)}h</p>
+          <p className="text-xs text-muted-foreground">{maksimi.toFixed(1)} h</p>
           <div className="relative flex h-28 w-4 items-center justify-center">
             <Progress value={sijoittuminenMinMaxVälillä} className="absolute h-2 w-28 -rotate-90 fill-chart-3" />
           </div>
-          <p className="text-xs text-muted-foreground">{minimi.toFixed(1)}h</p>
+          <p className="text-xs text-muted-foreground">{minimi.toFixed(1)} h</p>
         </div>
 
         <Separator />

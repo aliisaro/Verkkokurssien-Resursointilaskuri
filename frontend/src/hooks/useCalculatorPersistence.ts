@@ -3,11 +3,7 @@ import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { toast } from "sonner"
 import * as api from "@/api/calculationsApi"
-import type {
-  TavoiteData,
-  ToteutusData,
-  SkaalausData,
-} from "@/context/CalculatorContext"
+import type { TavoiteData, ToteutusData, SkaalausData } from "@/context/CalculatorContext"
 
 interface persistenceParams {
   id?: string
@@ -82,9 +78,7 @@ export function useCalculatorPersistence({
         setTavoiteData({
           laatutavoite: data.tavoite.laatutavoite,
           perustelut: data.tavoite.perustelut,
-          toteutusPvm: data.tavoite.toteutusPvm
-            ? new Date(data.tavoite.toteutusPvm)
-            : undefined,
+          toteutusPvm: data.tavoite.toteutusPvm ? new Date(data.tavoite.toteutusPvm) : undefined,
           osallistujat: data.tavoite.osallistujat,
         })
         setToteutusData({

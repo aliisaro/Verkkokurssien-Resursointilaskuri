@@ -52,7 +52,7 @@ export function calculateKokonaistunnit(skaalauskerroin: number, perusvaikutus: 
 }
 
 export function calculateKokonaistuntimäärä(tavoite: { laatutavoite: number }, toteutus: { perustuntimäärä: number; arviot: Record<string, number> }, skaalaus: { arviot: Record<string, number> }): number {
-  const arviotWithLaatutavoite = {...toteutus.arviot, "Tavoiteltu oppimiskokemus / laatutaso": tavoite.laatutavoite}
+  const arviotWithLaatutavoite = {...toteutus.arviot, "Laatutavoite": tavoite.laatutavoite}
   const perusvaikutus = calculatePerusvaikutus(Object.values(arviotWithLaatutavoite), toteutus.perustuntimäärä)
   const keskiarvo = calculateKeskiarvo(Object.values(skaalaus.arviot))
   const skaalauskerroin = calculateSkaalauskerroin(keskiarvo)
@@ -139,7 +139,7 @@ export function calculateResults(
   skaalausData: { arviot: Record<string, number> },
   split: { ennen: number; aikana: number; jälkeen: number }
 ): CalculationResults {
-  const arviotWithLaatutavoite = { ...toteutusData.arviot, "Tavoiteltu oppimiskokemus / laatutaso": tavoiteData.laatutavoite}
+  const arviotWithLaatutavoite = { ...toteutusData.arviot, "Laatutavoite": tavoiteData.laatutavoite}
   const perusvaikutus = calculatePerusvaikutus(Object.values(arviotWithLaatutavoite), toteutusData.perustuntimäärä)
   const keskiarvo = calculateKeskiarvo(Object.values(skaalausData.arviot))
   const skaalauskerroin = calculateSkaalauskerroin(keskiarvo)
