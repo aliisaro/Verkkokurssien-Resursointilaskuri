@@ -34,15 +34,15 @@ export function Calculator() {
     setToteutusData,
     skaalausData,
     setSkaalausData,
-    vaiheSplit,
-    setVaiheSplit,
+    vaihejako,
+    setVaihejako,
   } = useCalculatorState()
 
   const calculationValues = calculateResults(
     tavoiteData,
     toteutusData,
     skaalausData,
-    vaiheSplit
+    vaihejako
   )
 
   const { setUnsavedChanges, skipNextChange, blocker } = useUnsavedChangesGuard(
@@ -54,9 +54,11 @@ export function Calculator() {
     tavoiteData,
     toteutusData,
     skaalausData,
+    vaihejako,
     setTavoiteData,
     setToteutusData,
     setSkaalausData,
+    setVaihejako,
     setUnsavedChanges,
     skipNextChange,
   })
@@ -103,8 +105,8 @@ export function Calculator() {
         setToteutusData,
         skaalausData,
         setSkaalausData,
-        vaiheSplit,
-        setVaiheSplit,
+        vaihejako,
+        setVaihejako,
         calculations: calculationValues,
       }}
     >

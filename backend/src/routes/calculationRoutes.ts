@@ -32,7 +32,7 @@ router.get("/:id", async (req, res) => {
 
 // Create calculation
 router.post("/", async (req, res) => {
-  const { otsikko, luoja, tavoite, toteutus, skaalaus } = req.body;
+  const { otsikko, luoja, tavoite, toteutus, skaalaus, vaihejako } = req.body
 
   try {
     const newLaskelma = await prisma.laskelma.create({
@@ -42,6 +42,7 @@ router.post("/", async (req, res) => {
         tavoite,
         toteutus,
         skaalaus,
+        vaihejako,
       },
     });
 
@@ -56,7 +57,7 @@ router.post("/", async (req, res) => {
 router.put("/:id", async (req, res) => {
   const { id } = req.params;
 
-  const { otsikko, luoja, tavoite, toteutus, skaalaus } = req.body;
+  const { otsikko, luoja, tavoite, toteutus, skaalaus, vaihejako } = req.body;
 
   try {
     const updatedLaskelma = await prisma.laskelma.update({
@@ -67,6 +68,7 @@ router.put("/:id", async (req, res) => {
         tavoite,
         toteutus,
         skaalaus,
+        vaihejako
       },
     });
 

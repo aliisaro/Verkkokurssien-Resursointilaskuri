@@ -10,20 +10,20 @@ export function AdjustSplit() {
   const context = useContext(CalculatorContext)
   if (!context) return null
 
-  const { vaiheSplit, setVaiheSplit } = context
+  const { vaihejako, setVaihejako } = context
 
   const keys: Key[] = ["ennen", "aikana", "jälkeen"]
 
   function updateHours(key: Key, value: number) {
-    const newTotal = Object.entries(vaiheSplit).reduce(
+    const newTotal = Object.entries(vaihejako).reduce(
       (sum, [k, v]) => sum + (k === key ? value : v),
       0
     )
     if (newTotal > 100) return
-    setVaiheSplit({ ...vaiheSplit, [key]: Math.max(0, value) })
+    setVaihejako({ ...vaihejako, [key]: Math.max(0, value) })
   }
 
-  const splitTotal = vaiheSplit.ennen + vaiheSplit.aikana + vaiheSplit.jälkeen
+  const splitTotal = vaihejako.ennen + vaihejako.aikana + vaihejako.jälkeen
   const remaining = Math.round((100 - splitTotal) * 100) / 100
 
   return (
@@ -36,7 +36,7 @@ export function AdjustSplit() {
                 <input
                   type="number"
                   className="w-full [appearance:textfield] text-center text-xs [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                  value={vaiheSplit[key]}
+                  value={vaihejako[key]}
                   onChange={(e) => updateHours(key, Number(e.target.value))}
                 />
                 <span className="text-muted-foreground">%</span>
@@ -45,7 +45,7 @@ export function AdjustSplit() {
                 size="icon-xs"
                 variant="outline"
                 aria-label="Vähennä vaiheen prosenttimäärää"
-                onClick={() => updateHours(key, vaiheSplit[key] - 1)}
+                onClick={() => updateHours(key, vaihejako[key] - 1)}
               >
                 <MinusIcon className="size-4" />
               </Button>
@@ -53,7 +53,7 @@ export function AdjustSplit() {
                 size="icon-xs"
                 variant="outline"
                 aria-label="Lisää vaiheen prosenttimäärää"
-                onClick={() => updateHours(key, vaiheSplit[key] + 1)}
+                onClick={() => updateHours(key, vaihejako[key] + 1)}
               >
                 <PlusIcon className="size-4" />
               </Button>

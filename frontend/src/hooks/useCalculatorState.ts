@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { toteutusOsaAlueet } from "@/data/osaAlueetData"
 import { skaalaustekijät } from "@/data/skaalausTekijätData"
-import type { TavoiteData, ToteutusData, SkaalausData, VaiheSplit } from "@/context/CalculatorContext"
+import type { TavoiteData, ToteutusData, SkaalausData, Vaihejako } from "@/context/CalculatorContext"
 
 // Give the calculator inital values
 export function useCalculatorState() {
@@ -27,7 +27,7 @@ export function useCalculatorState() {
     ),
   })
 
-  const [vaiheSplit, setVaiheSplit] = useState<VaiheSplit>({
+  const [vaihejako, setVaihejako] = useState<Vaihejako>({
     ennen: 40,
     aikana: 50,
     jälkeen: 10,
@@ -40,7 +40,7 @@ export function useCalculatorState() {
     setToteutusData,
     skaalausData,
     setSkaalausData,
-    vaiheSplit,
-    setVaiheSplit,
+    vaihejako,
+    setVaihejako,
   }
 }

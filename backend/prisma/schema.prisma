@@ -13,6 +13,7 @@ model Laskelma {
   tavoite    Json
   toteutus   Json
   skaalaus   Json
+  vaihejako  Json
   luotu      DateTime @default(now())
   paivitetty DateTime @updatedAt
 }

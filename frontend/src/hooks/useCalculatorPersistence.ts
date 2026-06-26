@@ -3,16 +3,18 @@ import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { toast } from "sonner"
 import * as api from "@/api/calculationsApi"
-import type { TavoiteData, ToteutusData, SkaalausData } from "@/context/CalculatorContext"
+import type { TavoiteData, ToteutusData, SkaalausData, Vaihejako } from "@/context/CalculatorContext"
 
 interface persistenceParams {
   id?: string
   tavoiteData: TavoiteData
   toteutusData: ToteutusData
   skaalausData: SkaalausData
+  vaihejako: Vaihejako
   setTavoiteData: (d: TavoiteData) => void
   setToteutusData: (d: ToteutusData) => void
   setSkaalausData: (d: SkaalausData) => void
+  setVaihejako: (d: Vaihejako) => void
   setUnsavedChanges: (v: boolean) => void
   skipNextChange: () => void
 }
@@ -22,11 +24,13 @@ export function useCalculatorPersistence({
   tavoiteData,
   toteutusData,
   skaalausData,
+  vaihejako,
   setTavoiteData,
   setToteutusData,
   setSkaalausData,
   setUnsavedChanges,
   skipNextChange,
+  setVaihejako,
 }: persistenceParams) {
   const navigate = useNavigate()
   const [otsikko, setOtsikko] = useState("")
@@ -43,6 +47,7 @@ export function useCalculatorPersistence({
         tavoite: tavoiteData,
         toteutus: toteutusData,
         skaalaus: skaalausData,
+        vaihejako: vaihejako,
       }
 
       if (id) {
@@ -86,6 +91,11 @@ export function useCalculatorPersistence({
           arviot: data.toteutus.arviot,
         })
         setSkaalausData({ arviot: data.skaalaus.arviot })
+        setVaihejako({
+          ennen: data.vaihejako.ennen,
+          aikana: data.vaihejako.aikana,
+          jälkeen: data.vaihejako.jälkeen,
+        })
       } catch (err) {
         console.error(err)
       }

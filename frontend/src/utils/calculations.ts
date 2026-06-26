@@ -22,11 +22,7 @@ export function calculateTuntivaikutus(arvio: number, perustuntimäärä: number
 // Calculates the average value of all scaling factor evaluations
 export function calculateKeskiarvo(skaalaustekijät: number[]): number {
   return (
-    Math.round(
-      (skaalaustekijät.reduce((sum, current) => sum + current, 0) /
-        skaalaustekijät.length) *
-        10
-    ) / 10
+    Math.round((skaalaustekijät.reduce((sum, current) => sum + current, 0) / skaalaustekijät.length) *10 ) / 10
   )
 }
 
@@ -111,13 +107,13 @@ export function calculateJakautuminenPääluokkiin( arviot: Record<string, numbe
 }
 
 // Calculate how total hours are divided into stages of the teaching period
-export function calculateJakautuminenVaiheisiin(kokonaistunnit: number, split: { ennen: number; aikana: number; jälkeen: number }) {
+export function calculateJakautuminenVaiheisiin(kokonaistunnit: number, jako: { ennen: number; aikana: number; jälkeen: number }) {
   const toHours = (v: number) => (v / 100) * kokonaistunnit
 
   return [
-    { otsikko: "Ennen", arvo: toHours(split.ennen), osuus: split.ennen },
-    { otsikko: "Aikana", arvo: toHours(split.aikana), osuus: split.aikana },
-    { otsikko: "Jälkeen", arvo: toHours(split.jälkeen), osuus: split.jälkeen },
+    { otsikko: "Ennen", arvo: toHours(jako.ennen), osuus: jako.ennen },
+    { otsikko: "Aikana", arvo: toHours(jako.aikana), osuus: jako.aikana },
+    { otsikko: "Jälkeen", arvo: toHours(jako.jälkeen), osuus: jako.jälkeen },
   ]
 }
 export interface CalculationResults {
@@ -137,7 +133,7 @@ export function calculateResults(
   tavoiteData: { laatutavoite: number },
   toteutusData: { perustuntimäärä: number; arviot: Record<string, number> },
   skaalausData: { arviot: Record<string, number> },
-  split: { ennen: number; aikana: number; jälkeen: number }
+  jako: { ennen: number; aikana: number; jälkeen: number }
 ): CalculationResults {
   const arviotWithLaatutavoite = { ...toteutusData.arviot, "Laatutavoite": tavoiteData.laatutavoite}
   const perusvaikutus = calculatePerusvaikutus(Object.values(arviotWithLaatutavoite), toteutusData.perustuntimäärä)
@@ -148,7 +144,7 @@ export function calculateResults(
   const maksimi = calculateMaxTunnit(Object.keys(toteutusData.arviot).length, toteutusData.perustuntimäärä)
   const sijoittuminenMinMaxVälillä = calculateMinMaxVälillä( minimi, maksimi, kokonaistuntimäärä )
   const jakautuminenPääluokkiin = calculateJakautuminenPääluokkiin(arviotWithLaatutavoite, toteutusData.perustuntimäärä, toteutusOsaAlueet)
-  const jakautuminenVaiheisiin = calculateJakautuminenVaiheisiin(kokonaistuntimäärä, split)
+  const jakautuminenVaiheisiin = calculateJakautuminenVaiheisiin(kokonaistuntimäärä, jako)
 
   return {
     perusvaikutus,
