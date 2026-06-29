@@ -18,6 +18,7 @@ type Laskelma = {
   otsikko: string
   luoja: string
   luotu: string
+  paivitetty: string
   tavoite: TavoiteData
   toteutus: ToteutusData
   skaalaus: SkaalausData
@@ -149,6 +150,7 @@ export function Library() {
                   Luotu
                 </div>
               </TableHead>
+              <TableHead>Päivitetty</TableHead>
               <TableHead>Tuntiarvio</TableHead>
             </TableRow>
           </TableHeader>
@@ -170,6 +172,7 @@ export function Library() {
                   <TableCell className="truncate overflow-hidden whitespace-nowrap">{l.otsikko}</TableCell>
                   <TableCell className="hidden truncate overflow-hidden whitespace-nowrap sm:block">{l.luoja}</TableCell>
                   <TableCell>{new Date(l.luotu).toLocaleDateString("fi-FI")}</TableCell>
+                  <TableCell>{new Date(l.paivitetty).toLocaleDateString("fi-FI")}</TableCell>
                   <TableCell className="flex justify-between gap-2">{calculateKokonaistuntimäärä(l.tavoite,l.toteutus,l.skaalaus).toFixed(2)}
                     <DropdownMenu>
                       <DropdownMenuTrigger className="cursor-pointer" asChild>

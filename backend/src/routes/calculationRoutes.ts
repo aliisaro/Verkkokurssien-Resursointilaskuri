@@ -4,18 +4,18 @@ import { prisma } from "../../prisma/prisma";
 const router = Router();
 
 // Get all calculations
-router.get("/", async (req, res) => {
+router.get("/", async (req, res, next) => {
   try {
     const laskelmat = await prisma.laskelma.findMany();
     res.json(laskelmat);
   } catch (error) {
     console.error(error);
-    res.status(500).json({ error: "Tietokantavirhe" });
+    next(error);
   }
 });
 
 // Get a single calculation by id
-router.get("/:id", async (req, res) => {
+router.get("/:id", async (req, res, next) => {
   const { id } = req.params;
 
   try {
@@ -26,12 +26,12 @@ router.get("/:id", async (req, res) => {
     res.json(laskelma);
   } catch (error) {
     console.error(error);
-    res.status(500).json({ error: "Tietokantavirhe" });
+    next(error);
   }
 });
 
 // Create calculation
-router.post("/", async (req, res) => {
+router.post("/", async (req, res, next) => {
   const { otsikko, luoja, tavoite, toteutus, skaalaus, vaihejako } = req.body
 
   try {
@@ -49,12 +49,12 @@ router.post("/", async (req, res) => {
     res.json(newLaskelma);
   } catch (error) {
     console.error(error);
-    res.status(500).json({ error: "Tietokantavirhe" });
+    next(error);
   }
 });
 
 //Update calculation
-router.put("/:id", async (req, res) => {
+router.put("/:id", async (req, res, next) => {
   const { id } = req.params;
 
   const { otsikko, luoja, tavoite, toteutus, skaalaus, vaihejako } = req.body;
@@ -75,12 +75,12 @@ router.put("/:id", async (req, res) => {
     res.json(updatedLaskelma);
   } catch (error) {
     console.error(error);
-    res.status(500).json({ error: "Tietokantavirhe" });
+    next(error);
   }
 });
 
 // Delete calculation
-router.delete("/:id", async (req, res) => {
+router.delete("/:id", async (req, res, next) => {
   const { id } = req.params;
 
   try {
@@ -91,7 +91,7 @@ router.delete("/:id", async (req, res) => {
     res.json({ message: "Poistettu" });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ error: "Tietokantavirhe" });
+    next(error);
   }
 });
 

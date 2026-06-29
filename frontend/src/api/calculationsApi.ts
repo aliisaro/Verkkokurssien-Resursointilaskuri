@@ -1,10 +1,10 @@
-import type { TavoiteData, ToteutusData, SkaalausData, VaiheSplit } from "../context/CalculatorContext"
+import type { TavoiteData, ToteutusData, SkaalausData, Vaihejako } from "../context/CalculatorContext"
 
 export interface LaskelmaPayload {
   tavoite: TavoiteData
   toteutus: ToteutusData
   skaalaus: SkaalausData
-  vaiheSplit: VaiheSplit
+  vaihejako: Vaihejako
 }
 
 const BASE_URL = "http://localhost:3001/api/laskelma"
