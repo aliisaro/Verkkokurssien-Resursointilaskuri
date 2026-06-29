@@ -15,7 +15,6 @@ import { PdfExport } from "@/components/PdfExport"
 import { downloadPDF } from "@/utils/downloadPDF"
 import { useParams } from "react-router-dom"
 import { useCalculatorState } from "@/hooks/useCalculatorState"
-import { calculateResults } from "@/utils/calculations"
 import { useUnsavedChangesGuard } from "@/hooks/useUnsavedChangesGuard"
 import { useCalculatorPersistence } from "@/hooks/useCalculatorPersistence"
 
@@ -36,14 +35,8 @@ export function Calculator() {
     setSkaalausData,
     vaihejako,
     setVaihejako,
+    calculationValues,
   } = useCalculatorState()
-
-  const calculationValues = calculateResults(
-    tavoiteData,
-    toteutusData,
-    skaalausData,
-    vaihejako
-  )
 
   const { setUnsavedChanges, skipNextChange, blocker } = useUnsavedChangesGuard(
     [tavoiteData, toteutusData, skaalausData]

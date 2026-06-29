@@ -1,3 +1,4 @@
+import type { Calculations } from "@/context/CalculatorContext"
 import { toteutusOsaAlueet } from "@/data/osaAlueetData"
 
 // Calculates the hourly effect for a single category
@@ -116,25 +117,14 @@ export function calculateJakautuminenVaiheisiin(kokonaistunnit: number, jako: { 
     { otsikko: "Jälkeen", arvo: toHours(jako.jälkeen), osuus: jako.jälkeen },
   ]
 }
-export interface CalculationResults {
-  perusvaikutus: number
-  keskiarvo: number
-  skaalauskerroin: number
-  kokonaistuntimäärä: number
-  minimi: number
-  maksimi: number
-  sijoittuminenMinMaxVälillä: number
-  jakautuminenPääluokkiin: ReturnType<typeof calculateJakautuminenPääluokkiin>
-  jakautuminenVaiheisiin: ReturnType<typeof calculateJakautuminenVaiheisiin>
-}
 
-// Calculate and return the results as a CalculationResults object
+// Calculate and return the results as a Calculations object
 export function calculateResults(
   tavoiteData: { laatutavoite: number },
   toteutusData: { perustuntimäärä: number; arviot: Record<string, number> },
   skaalausData: { arviot: Record<string, number> },
   jako: { ennen: number; aikana: number; jälkeen: number }
-): CalculationResults {
+): Calculations {
   const arviotWithLaatutavoite = { ...toteutusData.arviot, "Laatutavoite": tavoiteData.laatutavoite}
   const perusvaikutus = calculatePerusvaikutus(Object.values(arviotWithLaatutavoite), toteutusData.perustuntimäärä)
   const keskiarvo = calculateKeskiarvo(Object.values(skaalausData.arviot))

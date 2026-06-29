@@ -2,6 +2,7 @@ import { useState } from "react"
 import { toteutusOsaAlueet } from "@/data/osaAlueetData"
 import { skaalaustekijät } from "@/data/skaalausTekijätData"
 import type { TavoiteData, ToteutusData, SkaalausData, Vaihejako } from "@/context/CalculatorContext"
+import { calculateResults } from "@/utils/calculations"
 
 // Give the calculator inital values
 export function useCalculatorState() {
@@ -33,6 +34,13 @@ export function useCalculatorState() {
     jälkeen: 10,
   })
 
+  const calculationValues = calculateResults(
+    tavoiteData,
+    toteutusData,
+    skaalausData,
+    vaihejako
+  )
+
   return {
     tavoiteData,
     setTavoiteData,
@@ -42,5 +50,6 @@ export function useCalculatorState() {
     setSkaalausData,
     vaihejako,
     setVaihejako,
+    calculationValues,
   }
 }

@@ -6,8 +6,14 @@ import { skaalaustekijät } from "@/data/skaalausTekijätData"
 import { useContext } from "react"
 
 export function Skaalaus() {
-  const { skaalausData, setSkaalausData, calculations } =
-    useContext(CalculatorContext)!
+  const { skaalausData, setSkaalausData, calculations } = useContext(CalculatorContext)!
+
+  function handleSliderChange(key: string, value: number[]) {
+    setSkaalausData({
+      ...skaalausData,
+      arviot: { ...skaalausData.arviot, [key]: value[0] },
+    })
+  }
 
   return (
     <CardContent>
@@ -33,32 +39,19 @@ export function Skaalaus() {
             >
               <div className="mb-4 grid gap-2">
                 <h1 className="sm:text-base">{item.skaalaustekijä}</h1>
-                <p className="text-xs text-muted-foreground sm:text-sm">
-                  {item.kuvaus}
-                </p>
+                <p className="text-xs text-muted-foreground sm:text-sm">{item.kuvaus}</p>
               </div>
 
               <div className="flex flex-col gap-2 text-center sm:gap-4">
-                <span className="text-center text-sm">
-                  {skaalausData.arviot[item.skaalaustekijä]}
-                </span>
+                <span className="text-center text-sm">{skaalausData.arviot[item.skaalaustekijä]}</span>
 
                 <Slider
                   aria-label={item.skaalaustekijä}
-                  defaultValue={[3]}
                   min={1}
                   max={5}
                   step={1}
                   value={[skaalausData.arviot[item.skaalaustekijä]]}
-                  onValueChange={(value) =>
-                    setSkaalausData({
-                      ...skaalausData,
-                      arviot: {
-                        ...skaalausData.arviot,
-                        [item.skaalaustekijä]: value[0],
-                      },
-                    })
-                  }
+                  onValueChange={(value) => handleSliderChange(item.skaalaustekijä, value)}
                 />
               </div>
             </div>

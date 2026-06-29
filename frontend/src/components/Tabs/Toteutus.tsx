@@ -11,6 +11,13 @@ import { calculateTuntivaikutus } from "@/utils/calculations"
 export function Toteutus() {
   const { toteutusData, setToteutusData, tavoiteData } = useContext(CalculatorContext)!
 
+  function handleSliderChange(key: string, value: number[]) {
+    setToteutusData({
+      ...toteutusData,
+      arviot: { ...toteutusData.arviot, [key]: value[0] },
+    })
+  }
+
   return (
     <CardContent>
       <div className="mt-2 flex flex-col gap-8">
@@ -83,7 +90,6 @@ export function Toteutus() {
                     {/* Display slider for  for 'Laatutavoite' (inherited from previous tab) */}
                     <Slider
                       aria-label={osaAlue.osaAlue}
-                      defaultValue={[3]}
                       min={1}
                       max={5}
                       step={1}
@@ -93,12 +99,7 @@ export function Toteutus() {
                           : [toteutusData.arviot[osaAlue.osaAlue]]
                       }
                       disabled={osaAlue.osaAlue === "Laatutavoite"}
-                      onValueChange={
-                        osaAlue.osaAlue ===
-                        "Laatutavoite"
-                          ? undefined
-                          : (value) => setToteutusData({...toteutusData,arviot: {...toteutusData.arviot,[osaAlue.osaAlue]: value[0]}})
-                      }
+                      onValueChange={(value) => handleSliderChange(osaAlue.osaAlue, value)}
                     />
                   </div>
                 </div>

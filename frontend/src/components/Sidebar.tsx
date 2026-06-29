@@ -2,11 +2,11 @@ import { Card } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
 import { Separator } from "@/components/ui/separator"
 import { Badge } from "@/components/ui/badge"
-import type { CalculationResults } from "@/utils/calculations"
+import type { Calculations } from "@/context/CalculatorContext"
 
 interface SidebarProps {
   showSidebar: boolean
-  calculations: CalculationResults
+  calculations: Calculations
 }
 
 export function Sidebar({ showSidebar, calculations }: SidebarProps) {
