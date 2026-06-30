@@ -45,6 +45,7 @@ export function Toteutus() {
             </Button>
           </ButtonGroup>
           
+          {/*For PDF export only */}
           <span className="pdf-export-only my-auto ml-auto hidden text-sm font-medium">{toteutusData.perustuntimäärä} h</span>
         </Card>
 

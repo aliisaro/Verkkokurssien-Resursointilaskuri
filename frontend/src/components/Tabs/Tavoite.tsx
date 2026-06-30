@@ -70,7 +70,7 @@ export function Tavoite() {
         <div className="flex flex-col gap-4">
           <h1 className="border-b pb-2 text-base font-semibold sm:text-xl">Perustelut</h1>
           <div className="sm:mx-4">
-            {/* For PDF export preview */}
+            {/* For PDF export only */}
             <p className="pdf-export-only hidden text-sm whitespace-pre-wrap">{tavoiteData.perustelut || "-"}</p>
 
             <Textarea
@@ -94,7 +94,7 @@ export function Tavoite() {
             <div className="pdf-date-layout flex flex-col gap-2">
               <Label>Toteutuspäivämäärä</Label>
 
-              {/* For PDF export preview */}
+              {/* For PDF export only */}
               <div className="pdf-export-only hidden text-sm">
                 {tavoiteData.toteutusPvm ? tavoiteData.toteutusPvm.toLocaleDateString("fi-FI") : "(ei asetettu)"}
               </div>
