@@ -3,24 +3,24 @@ import { useBlocker } from "react-router-dom"
 
 export function useUnsavedChangesGuard(watchedData: unknown[]) {
   const [unsavedChanges, setUnsavedChanges] = useState(false)
-
-  // Skip marking dirty right after loading saved data
-  const skipDirtyTracking = useRef(true)
+  const baselineData = useRef<string | null>(null)
 
   useEffect(() => {
-    if (skipDirtyTracking.current) {
-      skipDirtyTracking.current = false
+    const currentData = JSON.stringify(watchedData)
+    console.log("EFFECT RUN", { baseline: baselineData.current, current: currentData })
+
+    if (baselineData.current === null) {
+      baselineData.current = currentData
       return
     }
-    setUnsavedChanges(true)
+
+    setUnsavedChanges(currentData !== baselineData.current)
   }, watchedData)
 
-  // Warn before navigating to another page in the app
   const blocker = useBlocker(unsavedChanges)
 
-  // Call this before loading data so it isn't treated as a user change
-  function skipNextChange() {
-    skipDirtyTracking.current = true
+  function skipNextChange(data?: unknown[]) {
+    baselineData.current = JSON.stringify(data ?? watchedData)
   }
 
   return { unsavedChanges, setUnsavedChanges, skipNextChange, blocker }

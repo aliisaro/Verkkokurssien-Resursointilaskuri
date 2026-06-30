@@ -16,7 +16,7 @@ interface persistenceParams {
   setSkaalausData: (d: SkaalausData) => void
   setVaihejako: (d: Vaihejako) => void
   setUnsavedChanges: (v: boolean) => void
-  skipNextChange: () => void
+  skipNextChange: (data?: unknown[]) => void
 }
 
 export function useCalculatorPersistence({
@@ -78,30 +78,36 @@ export function useCalculatorPersistence({
     async function loadCalculation() {
       try {
         const data = await api.getCalculation(id!)
-        skipNextChange()
-        setOtsikko(data.otsikko)
-        setTavoiteData({
+
+        const newTavoite = {
           laatutavoite: data.tavoite.laatutavoite,
           perustelut: data.tavoite.perustelut,
           toteutusPvm: data.tavoite.toteutusPvm ? new Date(data.tavoite.toteutusPvm) : undefined,
           osallistujat: data.tavoite.osallistujat,
-        })
-        setToteutusData({
+        }
+        const newToteutus = {
           perustuntimäärä: data.toteutus.perustuntimäärä,
           arviot: data.toteutus.arviot,
-        })
-        setSkaalausData({ arviot: data.skaalaus.arviot })
-        setVaihejako({
+        }
+        const newSkaalaus = { arviot: data.skaalaus.arviot }
+        const newVaihejako = {
           ennen: data.vaihejako.ennen,
           aikana: data.vaihejako.aikana,
           jälkeen: data.vaihejako.jälkeen,
-        })
+        }
+
+        setOtsikko(data.otsikko)
+        setTavoiteData(newTavoite)
+        setToteutusData(newToteutus)
+        setSkaalausData(newSkaalaus)
+        setVaihejako(newVaihejako)
+
+        skipNextChange([newTavoite, newToteutus, newSkaalaus, newVaihejako])
       } catch (err) {
         console.error(err)
       }
     }
     loadCalculation()
   }, [id])
-
   return { otsikko, setOtsikko, isSaving, handleSave }
 }

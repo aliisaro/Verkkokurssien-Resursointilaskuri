@@ -39,7 +39,7 @@ export function Calculator() {
   } = useCalculatorState()
 
   const { setUnsavedChanges, skipNextChange, blocker } = useUnsavedChangesGuard(
-    [tavoiteData, toteutusData, skaalausData]
+    [tavoiteData, toteutusData, skaalausData, vaihejako]
   )
 
   const { otsikko, isSaving, handleSave } = useCalculatorPersistence({

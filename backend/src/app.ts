@@ -1,6 +1,6 @@
 import express from "express";
 import cors from "cors";
-import { errorHandler } from "./middleware/error";
+import { errorHandler } from "./middleware/errorHandler";
 import calculationRoutes from "./routes/calculationRoutes";
 
 const app = express();
