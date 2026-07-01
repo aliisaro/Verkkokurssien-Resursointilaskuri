@@ -14,7 +14,7 @@ export function Yhteenveto() {
 
   const calculationsArray = [
     {
-      otsikko: "Kokonaistuntimäärä arvio",
+      otsikko: "Tuntiarvio",
       lasku: `${calculations.kokonaistuntimäärä.toFixed(2)}`,
       kaava: "Perusvaikutus * skaalauskerroin",
     },
@@ -85,12 +85,12 @@ export function Yhteenveto() {
     <CardContent>
       <div className="mt-2 flex flex-col gap-4">
         <div className="grid grid-cols-1 gap-3 sm:mx-4 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-          {/* Show kokonaistuntimäärä with bigger text and green background */}
+          {/* Show total hours with bigger text and green background */}
           <div className="rounded-xl bg-linear-to-r from-chart-2 to-[#4e8a85] p-4 text-white shadow-md">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h1 className="text-sm font-semibold sm:text-base">{calculationsArray[0].otsikko}</h1>
-                <p className="mt-1 text-2xl font-semibold sm:text-3xl">{calculationsArray[0].lasku} h</p>
+                <p className="text-sm font-semibold sm:text-base">{calculationsArray[0].otsikko}</p>
+                <h1 className="mt-1 text-2xl font-semibold sm:text-4xl">{calculationsArray[0].lasku} h</h1>
               </div>
               <Tooltip>
                 <TooltipTrigger asChild>

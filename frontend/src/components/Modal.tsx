@@ -10,6 +10,7 @@ interface ModalProps {
   description?: string
   confirmText?: string
   buttonIcon?: React.ReactNode
+  buttonVariant?: "default" | "destructive" | "outline" | "secondary" | "ghost" | "link"
   onConfirm?: (title: string) => void
   placeholder?: string
   initialValue?: string  
@@ -19,7 +20,7 @@ interface ModalProps {
 }
 
 export function Modal(props: ModalProps) {
-  const { open, isOpen, alertTitle, description, confirmText, buttonIcon, onConfirm, initialValue, placeholder, loading, loadingText, showInput } = props
+  const { open, isOpen, alertTitle, description, confirmText, buttonIcon, buttonVariant, onConfirm, initialValue, placeholder, loading, loadingText, showInput } = props
   const [value, setValue] = useState(initialValue ?? "")
   const [hasTriedConfirm, setHasTriedConfirm] = useState(false)
   const trimmedValue = value.trim()
@@ -78,6 +79,7 @@ export function Modal(props: ModalProps) {
             <AlertDialogFooter>
               <AlertDialogCancel>Peruuta</AlertDialogCancel>
               <AlertDialogAction
+                variant={buttonVariant}
                 onClick={(event) => {
                   event.preventDefault()
 

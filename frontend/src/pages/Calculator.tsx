@@ -208,6 +208,7 @@ export function Calculator() {
           description="Varmista, että kaikki tiedot ovat oikein ennen lataamista."
           confirmText="Lataa PDF"
           buttonIcon={<Download />}
+          buttonVariant="default"
           initialValue={otsikko}
           placeholder="Kirjoita tiedoston nimi..."
           onConfirm={(fileName) => {
@@ -229,6 +230,7 @@ export function Calculator() {
           description="Varmista, että kaikki tiedot ovat oikein ennen tallentamista."
           confirmText="Tallenna"
           buttonIcon={<Save />}
+          buttonVariant="default"
           initialValue={otsikko}
           placeholder="Kirjoita laskelman otsikko..."
           onConfirm={async (calculationTitle) => {
@@ -248,6 +250,7 @@ export function Calculator() {
           alertTitle="Tallentamattomia muutoksia"
           description="Sinulla on tallentamattomia muutoksia. Haluatko poistua silti?"
           confirmText="Poistu tallentamatta"
+          buttonVariant="destructive"
           onConfirm={() => blocker.proceed?.()}
         />
       )}

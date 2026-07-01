@@ -242,6 +242,7 @@ export function Library() {
           description="Toimintoa ei voi peruuttaa."
           confirmText="Poista"
           buttonIcon={<Trash />}
+          buttonVariant="destructive"
           onConfirm={handleDelete}
           showInput={false}
         />

@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { toteutusOsaAlueet } from "@/data/osaAlueetData"
-import { skaalaustekijät } from "@/data/skaalausTekijätData"
+import { skaalaustekijät } from "@/data/skaalaustekijätData"
 import type { TavoiteData, ToteutusData, SkaalausData, Vaihejako } from "@/context/CalculatorContext"
 import { calculateResults } from "@/utils/calculations"
 

@@ -2,7 +2,7 @@ import { CardContent } from "@/components/ui/card"
 import { Slider } from "@/components/ui/slider"
 import { Badge } from "@/components/ui/badge"
 import { CalculatorContext } from "@/context/CalculatorContext"
-import { skaalaustekijät } from "@/data/skaalausTekijätData"
+import { skaalaustekijät } from "@/data/skaalaustekijätData"
 import { useContext } from "react"
 
 export function Skaalaus() {
