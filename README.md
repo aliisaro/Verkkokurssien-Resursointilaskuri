@@ -1,26 +1,33 @@
 # Verkkokurssien resursointilaskuri
 Prototyyppisovellus opinnäytetyötä varten.
 
+## Tausta
+Tämä prototyyppi korvaa Metropolian henkiöstön käyttämän Excel-pohjaisen työkalun. Alkuperäinen työkalu löytyy tiedostosta [`docs/Resursointilaskuri.xlsx`](docs/Resursointilaskuri.xlsx).
+
 ## Tech stack
 ### Frontend
-- React
-- TypeScript
+- Node.js
+- React + React router
 - Vite
 - shadcn/ui
+- TypeScript
 
 ### Backend
 - Node.js
 - Express
 - Prisma
 - PostgreSQL
+- TypeScript
 
+### Sovelluksen arkkitehtuuri
+![Sovelluksen arkkitehtuurikaavio](docs/sovellusarkkitehtuuri.png)
 ---
 
 ## Asennus
 
 ### Vaatimukset
-- Node.js (v18 tai uudempi)
-- PostgreSQL (v14 tai uudempi)
+- Node.js (v24 tai uudempi, kehitetty v24.14.0:lla)
+- PostgreSQL (v18 tai uudempi, kehitetty ja testattu v18:lla)
 
 ### 1. Kloonaa repositorio
 ```bash
@@ -57,7 +64,31 @@ Käynnistä backend:
 npm run dev
 ```
 
----
+## Kansiorakenne
+
+```
+backend/
+├── prisma/           # Tietokantayhteys ja taulun malli
+├── src/
+│   ├── routes/       # REST API-reitit
+│   ├── middleware/   # Väliohjelmat
+│   ├── app.ts        # Express-sovelluksen konfiguraatio
+│   └── server.ts     # Palvelimen käynnistys
+
+frontend/
+├── src/
+│   ├── api/          # Funktiot API-kutsuihin backendille
+│   ├── components/   # Käyttöliittymän komponentit
+│   ├── context/      # React Context käyttöliittymän tilanhallintaan
+│   ├── data/         # Staattinen data (osa-alueet ja skaalaustekijät)
+│   ├── hooks/        # Custom React hookit
+│   ├── lib/          # Kirjastojen apufunktiot (shadcn/ui)
+│   ├── pages/        # Sovelluksen sivut
+│   ├── router/       # Sivujen reitit
+│   ├── utils/        # Laskufunktiot ja PDF-vienti
+│   └── main.tsx      # React-sovelluksen käynnistyspiste
+└── tests/            # Playwright-testit
+```
 
 ## Tietokantarakenne
 
@@ -69,6 +100,7 @@ model Laskelma {
   tavoite    Json
   toteutus   Json
   skaalaus   Json
+  vaihejako  Json
   luotu      DateTime @default(now())
   paivitetty DateTime @updatedAt
 }
