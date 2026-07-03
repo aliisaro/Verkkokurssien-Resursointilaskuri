@@ -4,10 +4,13 @@ import { ChartContainer, ChartLegend, ChartLegendContent, type ChartConfig } fro
 
 interface PieChartProps {
   pieChartData: { otsikko: string; arvo: number; osuus: number }[]
-  chartConfig: ChartConfig
 }
 
-export function PääluokatPieChart({pieChartData, chartConfig}: PieChartProps) {
+export function PääluokatPieChart({pieChartData}: PieChartProps) {
+  const chartConfig = Object.fromEntries(
+    pieChartData.map((item) => [item.otsikko, { label: item.otsikko }])
+  ) satisfies ChartConfig
+
   return (
     <Card className="flex flex-col shadow-md">
       <CardHeader>

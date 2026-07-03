@@ -4,12 +4,13 @@ import { ChartContainer, type ChartConfig } from "@/components/ui/chart"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { InfoIcon } from "lucide-react"
 
-interface SijoittuminenChartProps {
+interface BarChartProps {
   barChartData: { otsikko: string; prosentit: number; }[]
-  chartConfig: ChartConfig
 }
 
-export function SijoittuminenChart({ barChartData, chartConfig }: SijoittuminenChartProps) {
+export function SijoittuminenChart({ barChartData }: BarChartProps) {
+  const chartConfig = {} satisfies ChartConfig
+
   return (
     <Card className="shadow-md sm:mx-4">
       <CardHeader>

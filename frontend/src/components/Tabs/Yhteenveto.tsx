@@ -7,12 +7,11 @@ import { MinMaxBarChart } from "@/components/charts/MinMaxBarChart"
 import { SijoittuminenChart } from "@/components/charts/SijoittuminenChart"
 import { PääluokatPieChart } from "@/components/charts/PääluokatPieChart"
 import { VaiheetPieChart } from "@/components/charts/VaiheetPieChart"
-import { type ChartConfig } from "@/components/ui/chart"
 
 export function Yhteenveto() {
   const { calculations } = useContext(CalculatorContext)!
 
-  const calculationsArray = [
+  const summaryCardsData = [
     {
       otsikko: "Tuntiarvio",
       lasku: `${calculations.kokonaistuntimäärä.toFixed(2)}`,
@@ -30,13 +29,13 @@ export function Yhteenveto() {
     },
   ]
 
-  const barChartDataMinMax = [
+  const minMaxChartData = [
     { otsikko: "Minimi", tuntimäärä: calculations.minimi },
     { otsikko: "Nykyinen", tuntimäärä: calculations.kokonaistuntimäärä },
     { otsikko: "Maksimi", tuntimäärä: calculations.maksimi },
   ]
 
-  const barChartDataSijoittuminen = [
+  const sijoittuminenChartData = [
     {
       otsikko: "Nykyinen (%)",
       prosentit: calculations.sijoittuminenMinMaxVälillä,
@@ -65,22 +64,6 @@ export function Yhteenveto() {
     })
   )
 
-  const chartConfig = {} satisfies ChartConfig
-
-  const pääluokatChartConfig = {
-    ...chartConfig,
-    ...Object.fromEntries(
-      pääluokatChartData.map((item) => [item.otsikko, { label: item.otsikko }])
-    ),
-  } satisfies ChartConfig
-
-  const vaiheetChartConfig = {
-    ...chartConfig,
-    ...Object.fromEntries(
-      vaiheetChartData.map((item) => [item.otsikko, { label: item.otsikko }])
-    ),
-  } satisfies ChartConfig
-
   return (
     <CardContent>
       <div className="mt-2 flex flex-col gap-4">
@@ -89,8 +72,8 @@ export function Yhteenveto() {
           <div className="rounded-xl bg-linear-to-r from-chart-2 to-[#4e8a85] p-4 text-white shadow-md">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="text-sm font-semibold sm:text-base">{calculationsArray[0].otsikko}</p>
-                <h1 className="mt-1 text-2xl font-semibold sm:text-4xl">{calculationsArray[0].lasku} h</h1>
+                <p className="text-sm font-semibold sm:text-base">{summaryCardsData[0].otsikko}</p>
+                <h1 className="mt-1 text-2xl font-semibold sm:text-4xl">{summaryCardsData[0].lasku} h</h1>
               </div>
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -102,16 +85,14 @@ export function Yhteenveto() {
                     <InfoIcon size={18} className="shrink-0" />
                   </button>
                 </TooltipTrigger>
-                <TooltipContent>
-                  <p>{calculationsArray[0].kaava}</p>
-                </TooltipContent>
+                <TooltipContent><p>{summaryCardsData[0].kaava}</p></TooltipContent>
               </Tooltip>
             </div>
           </div>
 
           {/* Show base effect & scaling factor on top of each other next to total hours */}
           <div className="flex flex-col gap-2">
-            {calculationsArray.slice(1, 3).map((item) => (
+            {summaryCardsData.slice(1, 3).map((item) => (
               <Card
                 key={item.otsikko}
                 className="flex flex-1 flex-row items-end justify-between p-4 shadow-md"
@@ -130,9 +111,7 @@ export function Yhteenveto() {
                         <InfoIcon size={18} className="shrink-0" />
                       </button>
                     </TooltipTrigger>
-                    <TooltipContent>
-                      <p>{item.kaava}</p>
-                    </TooltipContent>
+                    <TooltipContent><p>{item.kaava}</p></TooltipContent>
                   </Tooltip>
                 </div>
               </Card>
@@ -141,13 +120,13 @@ export function Yhteenveto() {
         </div>
 
         {/*Bar charts */}
-        <MinMaxBarChart barChartData={barChartDataMinMax} chartConfig={chartConfig}/>
-        <SijoittuminenChart barChartData={barChartDataSijoittuminen} chartConfig={chartConfig}/>
+        <MinMaxBarChart barChartData={minMaxChartData} />
+        <SijoittuminenChart barChartData={sijoittuminenChartData} />
 
         {/*Pie charts */}
         <div className="mb-2 grid items-start gap-4 sm:mx-4 sm:grid-cols-2">
-          <PääluokatPieChart pieChartData={pääluokatChartData} chartConfig={pääluokatChartConfig}/>
-          <VaiheetPieChart pieChartData={vaiheetChartData} chartConfig={vaiheetChartConfig}/>
+          <PääluokatPieChart pieChartData={pääluokatChartData} />
+          <VaiheetPieChart pieChartData={vaiheetChartData} />
         </div>
       </div>
     </CardContent>

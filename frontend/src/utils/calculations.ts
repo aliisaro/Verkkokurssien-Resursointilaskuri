@@ -99,12 +99,11 @@ export function calculateJakautuminenPääluokkiin( arviot: Record<string, numbe
   const percentageOlosuhteet = (sumOlosuhteet / kokonaistuntimäärä) * 100
   const percentageLähtötilanne = (sumLähtötilanne / kokonaistuntimäärä) * 100
 
-  const pääluokat = [
+  return [
     { otsikko: "Sisältö ja vaativuus", arvo: sumSisältö, osuus: percentageSisältö},
     { otsikko: "Olosuhteet", arvo: sumOlosuhteet, osuus: percentageOlosuhteet },
     { otsikko: "Lähtötilanne ja tuet", arvo: sumLähtötilanne, osuus: percentageLähtötilanne},
   ]
-  return pääluokat
 }
 
 // Calculate how total hours are divided into stages of the teaching period

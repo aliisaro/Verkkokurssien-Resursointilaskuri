@@ -124,3 +124,11 @@ test('save operation without filename', async ({ page }) => {
 test('save operation with filename', async ({ page }) => {
   await saveLaskelma(page, `test-laskelma-${Date.now()}`)
 })
+
+test.skip('saving existing calculation uses PUT request instead of POST', async () => {})
+test.skip('save modal cancel closes modal without persisting changes', async () => {})
+test.skip('save title validation rejects whitespace-only input', async () => {})
+test.skip('save title validation handles very long and special-character names', async () => {})
+test.skip('download modal cancel closes without export', async () => {})
+test.skip('download failure path shows error feedback and recovers UI state', async () => {})
+test.skip('vaihejako edit clamps values to 0..100 and total cannot exceed 100', async () => {})

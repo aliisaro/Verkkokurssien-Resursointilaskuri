@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-test('slider changes value & label', async ({page}) => {
+test('laatutavoite slider changes value & label', async ({page}) => {
   await page.goto('/')
   await page.click('a[href="/resursointilaskuri"]')
   
@@ -17,15 +17,32 @@ test('slider changes value & label', async ({page}) => {
   await expect(slider).toHaveAttribute('aria-valuenow', '5')
   await expect(page.getByText('Projekti- ja työelämäpohjainen, intensiivinen ohjaus.')).toBeVisible()
 
-  await slider.press('ArrowLeft')
-  await slider.press('ArrowLeft')
-  await slider.press('ArrowLeft')
+  for (let i = 0; i < 3; i++) {
+    await slider.press('ArrowLeft')
+  }
   await expect(slider).toHaveAttribute('aria-valuenow', '2')
   await expect(page.getByText('Luentopainotteinen, vähän ohjausta.')).toBeVisible()
 
   await slider.press('ArrowLeft')
   await expect(slider).toHaveAttribute('aria-valuenow', '1')
   await expect(page.getByText('Luentopainotteinen, vähän ohjausta.')).toBeVisible()
+})
+
+test('laatutavoite slider clamps to min and max values', async ({page}) => {
+  await page.goto('/')
+  await page.click('a[href="/resursointilaskuri"]')
+
+  const slider = page.getByRole('slider')
+  await slider.click()
+  for (let i = 0; i < 3; i++) {
+    await slider.press('ArrowLeft')
+  }
+  await expect(slider).toHaveAttribute('aria-valuenow', '1')
+
+  for (let i = 0; i < 5; i++) {
+    await slider.press('ArrowRight')
+  }
+  await expect(slider).toHaveAttribute('aria-valuenow', '5')
 })
 
 test('textarea changes value', async ({page}) => {
@@ -81,3 +98,36 @@ test('test invalid email input', async ({page}) => {
   await page.getByText('Lisää osallistuja').click()
   await expect(page.getByText('Osallistujamäärä: 0')).toBeVisible()
 })
+
+test('same email cannot be added twice', async ({ page }) => {
+  await page.goto('/')
+  await page.click('a[href="/resursointilaskuri"]')
+
+  const emailInput = page.getByRole('textbox', { name: 'Kirjoita osallistujan sähköposti' })
+  const addButton = page.getByRole('button', { name: 'Lisää osallistuja' })
+
+  await emailInput.fill('test@example.com')
+  await addButton.click()
+  await expect(page.getByText('Osallistujamäärä: 1')).toBeVisible()
+
+  await emailInput.fill('TEST@example.com')
+  await addButton.click()
+  await expect(emailInput).toHaveAttribute('aria-invalid', 'true')
+  await expect(page.getByText('Osallistujamäärä: 1')).toBeVisible()
+})
+
+test('email input trims surrounding whitespace before save', async ({ page }) => {
+  await page.goto('/')
+  await page.click('a[href="/resursointilaskuri"]')
+
+  const emailInput = page.getByRole('textbox', { name: 'Kirjoita osallistujan sähköposti' })
+  const addButton = page.getByRole('button', { name: 'Lisää osallistuja' })
+
+  await emailInput.fill('  test@example.com  ')
+  await addButton.click()
+  await expect(page.getByText('Osallistujamäärä: 1')).toBeVisible()
+  await expect(page.getByText('test@example.com')).toBeVisible()
+})
+
+test.skip('date popover handles empty and re-selection states correctly', async () => {})
+test.skip('adding many participants keeps counter and badges consistent', async () => {})

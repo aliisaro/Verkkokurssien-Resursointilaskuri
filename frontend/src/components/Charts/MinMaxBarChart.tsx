@@ -4,12 +4,13 @@ import { ChartContainer, type ChartConfig } from "@/components/ui/chart"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { InfoIcon } from "lucide-react"
 
-interface MinMaxBarChartProps {
+interface BarChartProps {
   barChartData: { otsikko: string; tuntimäärä: number;}[]
-  chartConfig: ChartConfig
 }
 
-export function MinMaxBarChart({ barChartData, chartConfig }: MinMaxBarChartProps) {
+export function MinMaxBarChart({ barChartData }: BarChartProps) {
+  const chartConfig = {} satisfies ChartConfig
+
   return (
     <Card className="shadow-md sm:mx-4">
       <CardHeader>

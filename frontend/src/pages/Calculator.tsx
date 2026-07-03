@@ -56,8 +56,6 @@ export function Calculator() {
     skipNextChange,
   })
 
-  const { kokonaistuntimäärä } = calculationValues
-
   const navigationSteps = [
     { value: "Tavoite", label: "Tavoite", number: "1" },
     { value: "Toteutus", label: "Toteutus", number: "2" },
@@ -112,7 +110,7 @@ export function Calculator() {
 
             {/*On mobile show total hours in the header */}
             {showSummary && (
-              <Badge variant="orange" className="my-auto xl:hidden">Tuntiarvio {kokonaistuntimäärä.toFixed(2)}h</Badge>
+              <Badge variant="orange" className="my-auto xl:hidden">Tuntiarvio {calculationValues.kokonaistuntimäärä.toFixed(2)}h</Badge>
             )}
           </CardHeader>
 

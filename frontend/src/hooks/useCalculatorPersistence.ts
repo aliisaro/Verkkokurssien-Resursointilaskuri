@@ -5,7 +5,7 @@ import { toast } from "sonner"
 import * as api from "@/api/calculationsApi"
 import type { TavoiteData, ToteutusData, SkaalausData, Vaihejako } from "@/context/CalculatorContext"
 
-interface persistenceParams {
+interface PersistenceParams {
   id?: string
   tavoiteData: TavoiteData
   toteutusData: ToteutusData
@@ -31,34 +31,44 @@ export function useCalculatorPersistence({
   setUnsavedChanges,
   skipNextChange,
   setVaihejako,
-}: persistenceParams) {
+}: PersistenceParams) {
   const navigate = useNavigate()
   const [otsikko, setOtsikko] = useState("")
   const [isSaving, setIsSaving] = useState(false)
 
-  // Save calculation -if the calculation is new, replace theparams with the calculation id
+  // Save calculation -if the calculation is new, replace the params with the calculation id
   async function handleSave(calculationTitle?: string) {
     try {
       setIsSaving(true)
-      setUnsavedChanges(false)
+      const nextTitle = calculationTitle ?? otsikko
+
+      function markSaved() {
+        skipNextChange([tavoiteData, toteutusData, skaalausData, vaihejako])
+        setUnsavedChanges(false)
+      }
+
       const payload = {
         otsikko: calculationTitle,
         luoja: "example@email.com",
         tavoite: tavoiteData,
         toteutus: toteutusData,
         skaalaus: skaalausData,
-        vaihejako: vaihejako,
+        vaihejako,
       }
 
       if (id) {
         await api.updateCalculation(id, payload)
+        setOtsikko(nextTitle)
+        markSaved()
         toast.success("Muutokset tallennettu!", { position: "top-center" })
       } else {
         const created = await api.saveCalculation(payload)
+        setOtsikko(nextTitle)
+        markSaved()
         navigate(`/resursointilaskuri/${created.id}`, { replace: true })
         toast.success("Laskelma tallennettu!", { position: "top-center" })
       }
-      setOtsikko(otsikko)
+
       return true
     } catch (err) {
       console.error(err)
@@ -75,9 +85,11 @@ export function useCalculatorPersistence({
   // If id exists in the params, load the existing calculation values
   useEffect(() => {
     if (!id) return
+    const calculationId = id
+
     async function loadCalculation() {
       try {
-        const data = await api.getCalculation(id!)
+        const data = await api.getCalculation(calculationId)
 
         const newTavoite = {
           laatutavoite: data.tavoite.laatutavoite,
@@ -108,6 +120,7 @@ export function useCalculatorPersistence({
       }
     }
     loadCalculation()
-  }, [id])
-  return { otsikko, setOtsikko, isSaving, handleSave }
+  }, [id, setTavoiteData, setToteutusData, setSkaalausData, setVaihejako, skipNextChange])
+
+  return { otsikko: id ? otsikko : "", isSaving, handleSave }
 }

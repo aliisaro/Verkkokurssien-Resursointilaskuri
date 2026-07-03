@@ -55,3 +55,8 @@ test('sidebar changes values in toteutus tab', async ({ page }) => {
   })
   await expect(skaalauskerroinRow.locator('[data-slot="badge"]')).toHaveText('1.00')
 })
+
+test.skip('all toteutus sliders update only their own row values', async () => {})
+test.skip('toteutus sliders clamp to min/max values', async () => {})
+test.skip('multiple sequential edits produce correct cumulative sidebar totals', async () => {})
+test.skip('perustuntimäärä cannot go below configured minimum', async () => {})

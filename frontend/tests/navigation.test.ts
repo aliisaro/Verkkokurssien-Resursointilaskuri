@@ -34,10 +34,11 @@ test('Unsaved changes modal - leave without saving', async ({page}) => {
 test('Unsaved changes modal - cancel', async ({page}) => {
     await page.goto('/')
     await page.click('a[href="/resursointilaskuri"]');
-    await page.click('a[href="/laskelmat"]');
     const slider = page.getByRole('slider')
     await slider.click()
     await slider.press('ArrowRight')
+
+    await page.click('a[href="/laskelmat"]');
     await page.getByText('Peruuta').click()
 })
 
@@ -64,3 +65,8 @@ test('calculator tab navigation', async ({page}) => {
     await tavoiteTab.click()
     await expect(tavoiteTab).toHaveAttribute('aria-selected', 'true')
 })
+
+test.skip('unsaved changes modal does not appear when no changes were made', async () => {})
+test.skip('after successful save navigation does not show unsaved changes modal', async () => {})
+test.skip('browser back/forward with unsaved changes triggers blocker modal', async () => {})
+test.skip('next/previous tab buttons respect first and last tab boundaries', async () => {})

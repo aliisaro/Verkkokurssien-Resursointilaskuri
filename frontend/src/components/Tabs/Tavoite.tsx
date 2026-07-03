@@ -9,7 +9,6 @@ import { Calendar } from "@/components/ui/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Badge } from "@/components/ui/badge"
 import { fi } from "date-fns/locale"
-
 import { useState, useContext } from "react"
 import { CalculatorContext } from "@/context/CalculatorContext"
 
@@ -28,10 +27,15 @@ export function Tavoite() {
   const trimmedEmail = email.trim()
   const emailRegex: RegExp = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
   const isEmailInvalid = trimmedEmail.length > 0 && !emailRegex.test(trimmedEmail)
+  const isDuplicateEmail =
+    trimmedEmail.length > 0 &&
+    tavoiteData.osallistujat.some(
+      (participant) => participant.toLowerCase() === trimmedEmail.toLowerCase()
+    )
 
   const addOsallistuja = () => {
     // Email is optional. Only validate when user has entered something.
-    if (!trimmedEmail || isEmailInvalid) {
+    if (!trimmedEmail || isEmailInvalid || isDuplicateEmail) {
       return
     }
     setTavoiteData({...tavoiteData, osallistujat: [...tavoiteData.osallistujat, trimmedEmail]})
@@ -131,7 +135,7 @@ export function Tavoite() {
               <InputGroup>
                 <InputGroupInput
                   type="email"
-                  aria-invalid={isEmailInvalid}
+                  aria-invalid={isEmailInvalid || isDuplicateEmail}
                   className="w-auto text-xs sm:text-sm"
                   placeholder="Kirjoita osallistujan sähköposti"
                   aria-label="Kirjoita osallistujan sähköposti"

@@ -6,94 +6,49 @@ import { ChevronUpIcon, ChevronDownIcon, EllipsisIcon, Trash} from "lucide-react
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,} from "@/components/ui/dropdown-menu"
 import { Modal } from "@/components/Modal"
 import { Search } from "lucide-react"
-import { toast } from "sonner"
 import { useEffect, useRef, useState } from "react"
 import { useNavigate } from "react-router-dom"
-import * as api from "@/api/calculationsApi"
 import { calculateKokonaistuntimäärä } from "@/utils/calculations"
-import type { TavoiteData, ToteutusData, SkaalausData} from "@/context/CalculatorContext"
-
-type Laskelma = {
-  id: string
-  otsikko: string
-  luoja: string
-  luotu: string
-  paivitetty: string
-  tavoite: TavoiteData
-  toteutus: ToteutusData
-  skaalaus: SkaalausData
-}
+import { useLibraryData } from "@/hooks/useLibraryData"
 
 export function Library() {
   const navigate = useNavigate()
-  const [loading, setLoading] = useState(true)
-  const [showDeleteModal, setShowDeleteModal] = useState(false)
-  const [sorting, setSorting] = useState("newest")
-  const [search, setSearch] = useState("")
-  const [laskelmat, setLaskelmat] = useState<Laskelma[]>([])
-  const [selectedId, setSelectedId] = useState<string | null>(null)
-  const [page, setPage] = useState(1)
   const [rowsPerPage, setRowsPerPage] = useState(1)
   const containerRef = useRef<HTMLDivElement>(null)
 
-  // Filter calculations by title (for the search bar)
-  const filteredLaskelmat = laskelmat.filter((l) => l.otsikko.toLowerCase().includes(search.toLowerCase()))
+  const {
+    loading,
+    showDeleteModal,
+    setShowDeleteModal,
+    sorting,
+    setSorting,
+    search,
+    setSearch,
+    page,
+    setPage,
+    totalPages,
+    paginated,
+    openDeleteModal,
+    handleDelete,
+  } = useLibraryData(rowsPerPage)
 
-  // Sort filtered calculations by creation date
-  const sortedLaskelmat = [...filteredLaskelmat].sort((a: Laskelma, b: Laskelma) => {
-    if (sorting === "newest") {
-      return new Date(b.luotu).getTime() - new Date(a.luotu).getTime()
-    }
-    return new Date(a.luotu).getTime() - new Date(b.luotu).getTime()
-  })
-
-  // Pagination data
-  const totalPages = Math.max(1,Math.ceil(sortedLaskelmat.length / rowsPerPage))
-  
-  const currentPage = Math.min(page, totalPages)
-
-  const paginated = sortedLaskelmat.slice((currentPage - 1) * rowsPerPage, currentPage * rowsPerPage)
-
-  // Pagination helper
   function getPageNumbers() {
     const pages = []
+    const currentPage = Math.min(page, totalPages)
     const start = Math.max(1, currentPage - 1)
     const end = Math.min(totalPages, start + 2)
 
     for (let i = start; i <= end; i++) {
       pages.push(i)
     }
+
     return pages
-  }
-
-  // Delete selected calculation
-  async function handleDelete() {
-    if (!selectedId) return
-
-    try {
-      await api.deleteCalculation(selectedId)
-      setLaskelmat((prev: Laskelma[]) => prev.filter((l) => l.id !== selectedId))
-      setShowDeleteModal(false)
-      setSelectedId(null)
-      toast.success("Laskelma poistettu!", { position: "top-center" })
-    } catch (err) {
-      console.error(err)
-      toast.error(err instanceof Error? err.message: "Laskelman poistaminen epäonnistui.", { position: "top-center" })
-    }
   }
 
   // Navigate to the selected calculation
   function handleOpen(id: string) {
     navigate(`/resursointilaskuri/${id}`)
   }
-
-  // Load calculations when the component mounts
-  useEffect(() => {
-    api.getCalculations().then((data) => {
-      setLaskelmat(data)
-      setLoading(false)
-    })
-  }, [])
 
   // Calculate page size based on the available space and update it on window resize
   useEffect(() => {
@@ -134,22 +89,28 @@ export function Library() {
             <TableRow className="text-xs sm:text-sm">
               <TableHead>Otsikko</TableHead>
               <TableHead className="hidden sm:table-cell">Luojan sähköposti</TableHead>
-              <TableHead
-                onClick={() =>
-                  setSorting((prev) =>
-                    prev === "newest" ? "oldest" : "newest"
-                  )
-                }
-                className="cursor-pointer"
-              >
-                <div className="flex items-center gap-2">
+              <TableHead aria-sort={sorting === "newest" ? "descending" : "ascending"}>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSorting((prev) =>
+                      prev === "newest" ? "oldest" : "newest"
+                    )
+                  }
+                  className="flex items-center gap-2"
+                  aria-label={
+                    sorting === "newest"
+                      ? "Järjestä luontipäivän mukaan vanhimmasta uusimpaan"
+                      : "Järjestä luontipäivän mukaan uusimmasta vanhimpaan"
+                  }
+                >
                   {sorting === "newest" ? (
-                    <ChevronUpIcon size={18} />
+                    <ChevronUpIcon size={18} aria-hidden="true" />
                   ) : (
-                    <ChevronDownIcon size={18} />
+                    <ChevronDownIcon size={18} aria-hidden="true" />
                   )}
                   Luotu
-                </div>
+                </button>
               </TableHead>
               <TableHead className="hidden sm:table-cell">Päivitetty</TableHead>
               <TableHead>Tuntiarvio</TableHead>
@@ -161,7 +122,7 @@ export function Library() {
             {loading ? (
               <TableRow>
                 <TableCell
-                  colSpan={4}
+                  colSpan={5}
                   className="text-left text-muted-foreground"
                 >
                   Ladataan...
@@ -171,7 +132,7 @@ export function Library() {
               paginated.map((l) => (
                 <TableRow key={l.id} className="text-xs sm:text-sm">
                   <TableCell className="truncate overflow-hidden whitespace-nowrap">{l.otsikko}</TableCell>
-                  <TableCell className="hidden truncate overflow-hidden whitespace-nowrap sm:block">{l.luoja}</TableCell>
+                  <TableCell className="hidden truncate overflow-hidden whitespace-nowrap sm:table-cell">{l.luoja}</TableCell>
                   <TableCell>{new Date(l.luotu).toLocaleDateString("fi-FI")}</TableCell>
                   <TableCell className="hidden sm:table-cell">{new Date(l.paivitetty).toLocaleDateString("fi-FI")}</TableCell>
                   <TableCell className="flex justify-between gap-2">{calculateKokonaistuntimäärä(l.tavoite,l.toteutus,l.skaalaus).toFixed(2)}
@@ -183,10 +144,7 @@ export function Library() {
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
                         <DropdownMenuItem
-                          onClick={() => {
-                            setSelectedId(l.id)
-                            setShowDeleteModal(true)
-                          }}
+                          onClick={() => openDeleteModal(l.id)}
                         >
                           Poista
                         </DropdownMenuItem>

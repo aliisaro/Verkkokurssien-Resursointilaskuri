@@ -19,13 +19,27 @@ interface ModalProps {
   showInput?: boolean
 }
 
-export function Modal(props: ModalProps) {
-  const { open, isOpen, alertTitle, description, confirmText, buttonIcon, buttonVariant, onConfirm, initialValue, placeholder, loading, loadingText, showInput } = props
+export function Modal({
+  open,
+  isOpen,
+  alertTitle,
+  description,
+  confirmText,
+  buttonIcon,
+  buttonVariant,
+  onConfirm,
+  initialValue,
+  placeholder,
+  loading,
+  loadingText,
+  showInput,
+}: ModalProps) {
   const [value, setValue] = useState(initialValue ?? "")
-  const [hasTriedConfirm, setHasTriedConfirm] = useState(false)
   const trimmedValue = value.trim()
+  const [hasTriedConfirm, setHasTriedConfirm] = useState(false)
   const [progress, setProgress] = useState(0)
 
+  // If loading is true, show progress bar and increment progress
   useEffect(() => {
     if (!loading) return
 

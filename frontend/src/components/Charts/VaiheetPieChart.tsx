@@ -8,13 +8,16 @@ import { useState } from "react"
 import { ChevronUpIcon, ChevronDownIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
-interface pieChartProps {
+interface PieChartProps {
   pieChartData: { otsikko: string; arvo: number; osuus: number }[]
-  chartConfig: ChartConfig
 }
 
-export function VaiheetPieChart({ pieChartData, chartConfig }: pieChartProps) {
+export function VaiheetPieChart({ pieChartData }: PieChartProps) {
   const [showEditSplit, setShowEditSplit] = useState(false)
+  
+  const chartConfig = Object.fromEntries(
+    pieChartData.map((item) => [item.otsikko, { label: item.otsikko }])
+  ) satisfies ChartConfig
 
   return (
     <Card className="flex flex-col shadow-md">

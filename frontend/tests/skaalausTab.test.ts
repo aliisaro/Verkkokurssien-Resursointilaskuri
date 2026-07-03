@@ -36,3 +36,7 @@ test('sidebar changes values in skaalaus tab', async ({ page }) => {
   })
   await expect(skaalauskerroinRow.locator('[data-slot="badge"]')).toHaveText('0.97')
 })
+
+test.skip('all skaalaus sliders update only their own labels and summary values', async () => {})
+test.skip('skaalaus sliders clamp to min/max values', async () => {})
+test.skip('multiple slider edits update average and sidebar consistently', async () => {})

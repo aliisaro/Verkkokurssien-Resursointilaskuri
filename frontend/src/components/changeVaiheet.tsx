@@ -34,6 +34,7 @@ export function ChangeVaiheet() {
             <ButtonGroup className="w-full sm:w-auto">
               <ButtonGroupText className="min-w-12">
                 <input
+                  aria-label={`Muokkaa vaiheen ${key} prosenttimäärää`}
                   type="number"
                   className="w-full [appearance:textfield] text-center text-xs [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                   value={vaihejako[key]}
@@ -44,7 +45,7 @@ export function ChangeVaiheet() {
               <Button
                 size="icon-xs"
                 variant="outline"
-                aria-label="Vähennä vaiheen prosenttimäärää"
+                aria-label={`Vähennä vaiheen ${key} prosenttimäärää`}
                 onClick={() => updateHours(key, vaihejako[key] - 1)}
               >
                 <MinusIcon className="size-4" />
@@ -52,7 +53,7 @@ export function ChangeVaiheet() {
               <Button
                 size="icon-xs"
                 variant="outline"
-                aria-label="Lisää vaiheen prosenttimäärää"
+                aria-label={`Lisää vaiheen ${key} prosenttimäärää`}
                 onClick={() => updateHours(key, vaihejako[key] + 1)}
               >
                 <PlusIcon className="size-4" />
