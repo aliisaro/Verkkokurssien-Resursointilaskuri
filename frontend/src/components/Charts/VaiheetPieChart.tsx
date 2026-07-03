@@ -3,7 +3,7 @@ import { Pie, PieChart, LabelList } from "recharts"
 import { ChartContainer, ChartLegend, ChartLegendContent, type ChartConfig} from "@/components/ui/chart"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip"
 import { InfoIcon } from "lucide-react"
-import { AdjustSplit } from "../AdjustVaiheet"
+import { ChangeVaiheet } from "../changeVaiheet"
 import { useState } from "react"
 import { ChevronUpIcon, ChevronDownIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -26,7 +26,7 @@ export function VaiheetPieChart({ pieChartData, chartConfig }: pieChartProps) {
               <button
                 type="button"
                 className="inline-flex items-center text-muted-foreground hover:text-foreground"
-                aria-label="Näytä min-max sijoittumisen kuvaus"
+                aria-label="Näytä vaiheiden kuvaukset"
               >
                 <InfoIcon size={18} className="shrink-0" />
               </button>
@@ -91,7 +91,7 @@ export function VaiheetPieChart({ pieChartData, chartConfig }: pieChartProps) {
           </PieChart>
         </ChartContainer>
 
-        {showEditSplit && <AdjustSplit />}
+        {showEditSplit && <ChangeVaiheet />}
       </CardContent>
     </Card>
   )

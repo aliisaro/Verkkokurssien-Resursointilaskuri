@@ -26,7 +26,7 @@ export function Yhteenveto() {
     {
       otsikko: "Skaalauskerroin",
       lasku: calculations.skaalauskerroin.toFixed(2),
-      kaava: "1 - ((KESKIARVO - 3) × 0.15).",
+      kaava: "1 - ((KESKIARVO - 3) × 0.15)",
     },
   ]
 
@@ -97,7 +97,7 @@ export function Yhteenveto() {
                   <button
                     type="button"
                     className="inline-flex items-center text-white/80 hover:text-white"
-                    aria-label="Näytä kokonaistuntimäärän kaava"
+                    aria-label="Näytä tuntiarvion kaava"
                   >
                     <InfoIcon size={18} className="shrink-0" />
                   </button>
@@ -125,7 +125,7 @@ export function Yhteenveto() {
                       <button
                         type="button"
                         className="inline-flex items-center text-muted-foreground hover:text-foreground"
-                        aria-label="Kuvaus/kaava"
+                        aria-label={`Näytä ${item.otsikko} kaava`}
                       >
                         <InfoIcon size={18} className="shrink-0" />
                       </button>

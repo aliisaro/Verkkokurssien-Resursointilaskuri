@@ -24,6 +24,9 @@ test('Navigate to laskelmat', async ({page}) => {
 test('Unsaved changes modal - leave without saving', async ({page}) => {
     await page.goto('/')
     await page.click('a[href="/resursointilaskuri"]');
+    const slider = page.getByRole('slider')
+    await slider.click()
+    await slider.press('ArrowRight')
     await page.click('a[href="/laskelmat"]');
     await page.getByText('Poistu tallentamatta').click()
 })
@@ -32,6 +35,9 @@ test('Unsaved changes modal - cancel', async ({page}) => {
     await page.goto('/')
     await page.click('a[href="/resursointilaskuri"]');
     await page.click('a[href="/laskelmat"]');
+    const slider = page.getByRole('slider')
+    await slider.click()
+    await slider.press('ArrowRight')
     await page.getByText('Peruuta').click()
 })
 

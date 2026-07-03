@@ -119,6 +119,7 @@ export function Library() {
         <InputGroup>
           <InputGroupInput
             className="text-xs sm:text-sm"
+            aria-label="Hae laskelmia otsikon perusteella"
             placeholder="Kirjoita laskelman otsikko..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -176,7 +177,9 @@ export function Library() {
                   <TableCell className="flex justify-between gap-2">{calculateKokonaistuntimäärä(l.tavoite,l.toteutus,l.skaalaus).toFixed(2)}
                     <DropdownMenu>
                       <DropdownMenuTrigger className="cursor-pointer" asChild>
-                        <EllipsisIcon size="18" className="opacity-50" />
+                        <button type="button" aria-label="Avaa pudotusvalikko" className="cursor-pointer">
+                          <EllipsisIcon size={18} className="opacity-50" />
+                        </button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
                         <DropdownMenuItem
@@ -187,7 +190,7 @@ export function Library() {
                         >
                           Poista
                         </DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => handleOpen(l.id)}>Avaa laskelma</DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => handleOpen(l.id)}>Avaa</DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableCell>

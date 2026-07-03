@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 
 type Key = "ennen" | "aikana" | "jälkeen"
 
-export function AdjustSplit() {
+export function ChangeVaiheet() {
   const context = useContext(CalculatorContext)
   if (!context) return null
 

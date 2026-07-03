@@ -15,7 +15,7 @@ export function Sidebar({ showSidebar, calculations }: SidebarProps) {
   const { kokonaistuntimäärä, maksimi, minimi, sijoittuminenMinMaxVälillä, perusvaikutus, skaalauskerroin } = calculations
 
   return (
-    <div className="sticky top-4 hidden w-48 self-start xl:block">
+    <aside aria-label="Tuntiarvion sivupalkki" className="sticky top-4 hidden w-48 self-start xl:block">
       <Card className="gap-3 p-3 text-center">
         <p className="text-sm font-medium">Tuntiarvio</p>
         <p className="text-2xl font-semibold">{kokonaistuntimäärä.toFixed(2)} h</p>
@@ -42,6 +42,6 @@ export function Sidebar({ showSidebar, calculations }: SidebarProps) {
           </div>
         </div>
       </Card>
-    </div>
+    </aside>
   )
 }
