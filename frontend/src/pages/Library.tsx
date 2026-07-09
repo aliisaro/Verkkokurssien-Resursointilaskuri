@@ -8,7 +8,7 @@ import { Modal } from "@/components/Modal"
 import { Search } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { useNavigate } from "react-router-dom"
-import { calculateKokonaistuntimäärä } from "@/utils/calculations"
+import { calculateKokonaistunnitFromData} from "@/utils/calculations"
 import { useLibraryData } from "@/hooks/useLibraryData"
 
 export function Library() {
@@ -135,7 +135,7 @@ export function Library() {
                   <TableCell className="hidden truncate overflow-hidden whitespace-nowrap sm:table-cell">{l.luoja}</TableCell>
                   <TableCell>{new Date(l.luotu).toLocaleDateString("fi-FI")}</TableCell>
                   <TableCell className="hidden sm:table-cell">{new Date(l.paivitetty).toLocaleDateString("fi-FI")}</TableCell>
-                  <TableCell className="flex justify-between gap-2">{calculateKokonaistuntimäärä(l.tavoite,l.toteutus,l.skaalaus).toFixed(2)}
+                  <TableCell className="flex justify-between gap-2">{calculateKokonaistunnitFromData(l.tavoite,l.toteutus,l.skaalaus).toFixed(2)}
                     <DropdownMenu>
                       <DropdownMenuTrigger className="cursor-pointer" asChild>
                         <button type="button" aria-label="Avaa pudotusvalikko" className="cursor-pointer">
@@ -168,7 +168,7 @@ export function Library() {
             <PaginationItem>
               <PaginationPrevious
                 text="Edellinen"
-                className={page === 1 ? "pointer-events-none opacity-50" : ""}
+                disabled={page === 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
               />
             </PaginationItem>
@@ -185,9 +185,7 @@ export function Library() {
             <PaginationItem>
               <PaginationNext
                 text="Seuraava"
-                className={
-                  page === totalPages ? "pointer-events-none opacity-50" : ""
-                }
+                disabled={page === totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               />
             </PaginationItem>

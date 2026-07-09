@@ -1,7 +1,7 @@
 import html2PDF from "jspdf-html2canvas"
 import { toast } from "sonner"
 
-export async function downloadPDF(setIsExportingPdf: (value: boolean) => void, fileName?: string): Promise<void> {
+export async function downloadPDF(setIsExportingPdf: (value: boolean) => void, fileName?: string): Promise<boolean> {
   setIsExportingPdf(true)
 
     try {
@@ -34,9 +34,11 @@ export async function downloadPDF(setIsExportingPdf: (value: boolean) => void, f
           left: 24,
         },
       })
+      return true
     } catch (err) {
       console.error(err)
       toast.error("PDF-vienti epäonnistui.", { position: "top-center" })
+      return false
     } finally {
       setIsExportingPdf(false)
     }

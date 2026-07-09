@@ -10,6 +10,7 @@ import { calculateTuntivaikutus } from "@/utils/calculations"
 
 export function Toteutus() {
   const { toteutusData, setToteutusData, tavoiteData } = useContext(CalculatorContext)!
+  const MIN_PERUSTUNTIMAARA = 1
 
   function handleSliderChange(key: string, value: number[]) {
     setToteutusData({
@@ -32,7 +33,10 @@ export function Toteutus() {
             <Button
               variant="outline"
               aria-label="Vähennä perustuntimäärää"
-              onClick={() => setToteutusData({...toteutusData, perustuntimäärä: toteutusData.perustuntimäärä - 1})}
+              disabled={toteutusData.perustuntimäärä <= MIN_PERUSTUNTIMAARA}
+              onClick={() =>
+                setToteutusData({...toteutusData, perustuntimäärä: Math.max(MIN_PERUSTUNTIMAARA,toteutusData.perustuntimäärä - 1)})
+              }
             >
               <MinusIcon className="size-4" />
             </Button>

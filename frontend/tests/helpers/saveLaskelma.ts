@@ -1,6 +1,6 @@
 import { expect, type Page } from '@playwright/test'
 
-export async function saveLaskelma(page: Page, filename: string) {
+export async function saveLaskelma(page: Page, filename: string): Promise<string> {
   await page.goto('/')
   await page.click('a[href="/resursointilaskuri"]')
   const nextButton = page.getByRole('button', { name: 'Siirry seuraavaan osioon' })
@@ -28,8 +28,11 @@ export async function saveLaskelma(page: Page, filename: string) {
   )
 
   await modal.getByRole('button', { name: 'Tallenna' }).click()
-  
-  await responsePromise
+
+  const response = await responsePromise
+  const createdCalculation = await response.json()
 
   await expect(page.getByText('Laskelma tallennettu!')).toBeVisible()
+
+  return createdCalculation.id
 }

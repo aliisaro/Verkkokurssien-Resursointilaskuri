@@ -34,12 +34,12 @@ test('laatutavoite slider clamps to min and max values', async ({page}) => {
 
   const slider = page.getByRole('slider')
   await slider.click()
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 5; i++) {
     await slider.press('ArrowLeft')
   }
   await expect(slider).toHaveAttribute('aria-valuenow', '1')
 
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 7; i++) {
     await slider.press('ArrowRight')
   }
   await expect(slider).toHaveAttribute('aria-valuenow', '5')
@@ -54,17 +54,39 @@ test('textarea changes value', async ({page}) => {
   await expect(textArea).toHaveValue('New value')
 })
 
-test('use calendar popover', async ({page}) => {
+test('test calendar popover', async ({page}) => {
   await page.clock.setFixedTime(new Date('2026-06-15T10:00:00'))
 
   await page.goto('/')
   await page.click('a[href="/resursointilaskuri"]')
 
-  await page.locator('[data-slot="popover-trigger"]').click()
-  await expect(page.locator('[data-slot="popover-content"]')).toBeVisible()
+  const calendarButton = page.getByRole('button', { name: 'Aseta suunniteltu toteutuspäivämäärä' })
+  await expect(calendarButton).toHaveText('Valitse päivämäärä')
+  await calendarButton.click()
+
+  await expect(page.locator('[data-slot="calendar"]')).toBeVisible()
   
   await page.locator('[data-day="2026-06-25"]').getByRole('button').click()
-  await expect(page.locator('[data-slot="popover-trigger"]')).toHaveText('25.6.2026')
+  await expect(calendarButton).toHaveText('25.6.2026')
+})
+
+test('calendar popover handles empty state correctly', async ({page}) => {
+  await page.clock.setFixedTime(new Date('2026-06-15T10:00:00'))
+
+  await page.goto('/')
+  await page.click('a[href="/resursointilaskuri"]')
+
+  const calendarButton = page.getByRole('button', { name: 'Aseta suunniteltu toteutuspäivämäärä' })
+  await expect(calendarButton).toHaveText('Valitse päivämäärä')
+  await calendarButton.click()
+
+  await expect(page.locator('[data-slot="calendar"]')).toBeVisible()
+  
+  await page.locator('[data-day="2026-06-25"]').getByRole('button').click()
+  await expect(calendarButton).toHaveText('25.6.2026')
+
+  await page.locator('[data-day="2026-06-25"]').getByRole('button').click()
+  await expect(calendarButton).toHaveText('Valitse päivämäärä')
 })
 
 test('test valid email input', async ({page}) => {
@@ -128,6 +150,3 @@ test('email input trims surrounding whitespace before save', async ({ page }) =>
   await expect(page.getByText('Osallistujamäärä: 1')).toBeVisible()
   await expect(page.getByText('test@example.com')).toBeVisible()
 })
-
-test.skip('date popover handles empty and re-selection states correctly', async () => {})
-test.skip('adding many participants keeps counter and badges consistent', async () => {})

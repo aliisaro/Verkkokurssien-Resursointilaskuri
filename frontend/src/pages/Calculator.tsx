@@ -209,10 +209,9 @@ export function Calculator() {
           buttonVariant="default"
           initialValue={otsikko}
           placeholder="Kirjoita tiedoston nimi..."
-          onConfirm={(fileName) => {
-            downloadPDF(setIsExportingPdf, fileName).then(() =>
-              setShowDownloadModal(false)
-            )
+          onConfirm={async (fileName) => {
+            const success = await downloadPDF(setIsExportingPdf, fileName)
+            if (success) setShowDownloadModal(false)
           }}
           loading={isExportingPdf}
           loadingText="PDF-tiedostoa luodaan..."

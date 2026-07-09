@@ -34,7 +34,7 @@ export function Sidebar({ showSidebar, calculations }: SidebarProps) {
           <p className="text-left text-xs font-medium">LASKENNAN ARVOT</p>
           <div className="flex items-center justify-between gap-2">
             <p className="text-xs font-medium text-foreground">Perusvaikutus</p>
-            <Badge variant="orange" className="shrink-0">{perusvaikutus.toFixed(1)} h</Badge>
+            <Badge variant="orange" className="shrink-0">{perusvaikutus.toFixed(2)} h</Badge>
           </div>
           <div className="flex items-center justify-between gap-2">
             <p className="text-xs font-medium text-foreground">Skaalauskerroin</p>
