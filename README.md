@@ -2,7 +2,7 @@
 Prototyyppisovellus opinnäytetyötä varten.
 
 ## Tausta
-Tämä prototyyppi korvaa Metropolian henkiöstön käyttämän Excel-pohjaisen työkalun. Alkuperäinen työkalu löytyy tiedostosta [`docs/Resursointilaskuri.xlsx`](docs/Resursointilaskuri.xlsx).
+Tämä prototyyppi korvaa Metropolian henkilöstön käyttämän Excel-pohjaisen työkalun. Alkuperäinen työkalu löytyy tiedostosta [`docs/Resursointilaskuri.xlsx`](docs/Resursointilaskuri.xlsx).
 
 ## Tech stack
 ### Frontend
