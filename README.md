@@ -4,20 +4,24 @@ Prototyyppisovellus opinnäytetyötä varten.
 ## Tausta
 Tämä prototyyppi korvaa Metropolian henkilöstön käyttämän Excel-pohjaisen työkalun. Alkuperäinen työkalu löytyy tiedostosta [`docs/Resursointilaskuri.xlsx`](docs/Resursointilaskuri.xlsx).
 
-## Tech stack
+## Teknologiat
+
 ### Frontend
-- Node.js
-- React + React router
-- Vite
-- shadcn/ui
+- React + React Router
 - TypeScript
+- Vite
+- Tailwind CSS
+- shadcn/ui
 
 ### Backend
 - Node.js
 - Express
+- TypeScript
 - Prisma
 - PostgreSQL
-- TypeScript
+
+### Testaus
+- Playwright
 
 ### Sovelluksen arkkitehtuuri
 ![Sovelluksen arkkitehtuurikaavio](docs/sovellusarkkitehtuuri.png)
