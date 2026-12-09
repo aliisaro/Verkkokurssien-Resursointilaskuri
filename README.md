@@ -25,14 +25,24 @@ Tämä prototyyppi korvaa Metropolian henkilöstön käyttämän Excel-pohjaisen
 
 ## Kuvakaappaukset
 
-<img src="docs/screenshots/etusivu.png" alt="Etusivu" width="400">
-<img src="docs/screenshots/laskuri-tavoite1.png" alt="Tavoite" width="400">
-<img src="docs/screenshots/laskuri-toteutus1.png" alt="Toteutus" width="400">
-<img src="docs/screenshots/laskuri-skaalaus.png" alt="Skaalaus" width="400">
-<img src="docs/screenshots/laskuri-yhteenveto1.png" alt="Yhteenveto" width="400">
-<img src="docs/screenshots/tallentaminen.png" alt="Tallentaminen" width="400">
-<img src="docs/screenshots/arkisto.png" alt="Arkisto" width="400">
-<img src="docs/screenshots/mobiilinäkymät.png" alt="Mobiili" width="400">
+<table>
+  <tr>
+    <td><img src="docs/screenshots/etusivu.png" alt="Etusivu" width="380"></td>
+    <td><img src="docs/screenshots/laskuri-tavoite1.png" alt="Tavoite" width="380"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/laskuri-toteutus1.png" alt="Toteutus" width="380"></td>
+    <td><img src="docs/screenshots/laskuri-skaalaus.png" alt="Skaalaus" width="380"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/laskuri-yhteenveto1.png" alt="Yhteenveto" width="380"></td>
+    <td><img src="docs/screenshots/tallentaminen.png" alt="Tallentaminen" width="380"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/arkisto.png" alt="Arkisto" width="380"></td>
+    <td><img src="docs/screenshots/mobiilinäkymät.png" alt="Mobiilinäkymät" width="380"></td>
+  </tr>
+</table>
 
 ### Sovelluksen arkkitehtuuri
 ![Sovelluksen arkkitehtuurikaavio](docs/sovellusarkkitehtuuri.png)
