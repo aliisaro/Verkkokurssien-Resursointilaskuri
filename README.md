@@ -2,7 +2,7 @@
 Prototyyppisovellus opinnäytetyötä varten.
 
 ## Tausta
-Prototyyppi-sovellus on luotu resursointilaskuri Excel-tiedoston pohjalta [`docs/Resursointilaskuri.xlsx`](docs/Resursointilaskuri.xlsx).
+Prototyyppi-sovellus on luotu resursointilaskuri Excel-tiedoston pohjalta ([docs/Resursointilaskuri.xlsx](https://github.com/aliisaro/Verkkokurssien-Resursointilaskuri/tree/b15830fe2322fc9e9ce53766d9d280d23399200b/docs)).
 
 ## Teknologiat
 
